@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+dist/
+build/
+out/
+tests/fixtures/out/
+
+# Local CAD, never committed: real assemblies often contain vendor models (McMaster, Misumi, HIWIN, ...)
+# whose licences do not allow redistribution. Put them here.
+local/
+*.STEP
+*.stp
+*.STP
+*.step
+!tests/fixtures/**/*.step

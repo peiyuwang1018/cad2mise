@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cad2mise"
+version = "0.1.0"
+description = "From a CAD assembly to mise en place for a human assembler: order constraints, steps, tools and explanations."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Peiyu Wang" }]
+keywords = ["assembly planning", "CAD", "STEP", "human-robot collaboration", "assembly sequence"]
+dependencies = [
+  "cadquery-ocp>=7.7",
+  "trimesh>=4",
+  "numpy",
+  "scipy",
+  "rtree",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jsonschema", "cadquery"]
+
+[project.scripts]
+cad2mise = "cad2mise.cli:main"
+
+[project.urls]
+Repository = "https://github.com/peiyuwang1018/cad2mise"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cad2mise"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/peiyuwang1018/cad2mise/schemas/assembly_plan.schema.json",
+  "title": "cad2mise assembly plan",
+  "description": "Output of cad2mise, read by the online system (task executive, assembler screen). Version 0.1: breaking changes bump the minor version until 1.0.",
+  "type": "object",
+  "required": ["schema", "version", "units", "base", "items", "constraints", "order", "steps", "warnings"],
+  "properties": {
+    "schema": {"const": "cad2mise/assembly_plan"},
+    "version": {"const": "0.1"},
+    "units": {"const": "mm"},
+    "source": {"type": "object", "properties": {"file": {"type": "string"}, "sha256": {"type": "string"}}},
+    "base": {"type": "string", "description": "id of the item placed first"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "kind", "parts", "touches"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string", "description": "name shown to people"},
+          "kind": {"enum": ["made", "purchased", "fastener"]},
+          "parts": {"type": "array", "items": {"type": "string"}, "description": "part ids in parts.json; more than one for a unit"},
+          "fastener": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {"enum": ["screw", "nut", "washer"]},
+              "thread": {"type": "number"}, "length": {"type": "number"},
+              "standard": {"type": "string"}, "tool": {"type": "string"}
+            }
+          },
+          "free_directions": {"type": "array", "items": {"type": "string"}, "description": "straight removal directions blocked by nothing in the full assembly"},
+          "touches": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "description": "every derived order constraint with its reason; 'before' goes in before 'after'",
+      "items": {
+        "type": "object",
+        "required": ["before", "after", "kind", "text"],
+        "properties": {
+          "before": {"type": "string"}, "after": {"type": "string"},
+          "kind": {"enum": ["blocking", "fastener", "nut", "support", "tool"]},
+          "directions": {"type": "array", "items": {"type": "string"}},
+          "tool": {"type": ["string", "null"]},
+          "text": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "order": {
+      "type": "array",
+      "description": "transitive reduction of the partial order, including base-first edges: pairs [before, after]",
+      "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}], "minItems": 2, "maxItems": 2}
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "item", "label", "fasteners", "tools", "after", "text"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 1},
+          "item": {"type": "string"}, "label": {"type": "string"},
+          "fasteners": {"type": "array", "items": {"type": "string"}},
+          "tools": {"type": "array", "items": {"type": "string"}},
+          "after": {"type": "array", "items": {"type": "integer"}, "description": "steps that must be finished first"},
+          "text": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "text": {"type": "object", "required": ["en", "zh"], "properties": {"en": {"type": "string"}, "zh": {"type": "string"}}}
+  }
+}

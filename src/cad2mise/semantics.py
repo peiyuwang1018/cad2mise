@@ -1,0 +1,180 @@
+"""Part semantics: fasteners, purchased parts, tools, and merging parts into units handled as one item.
+
+Everything here works from names and contacts only. Names are hints: a part named after a standard
+(ISO 4762, DIN 912, ...) or a supplier number (MGN7C, MSB04-10, 5909K1, ...) is almost certainly bought.
+"""
+from __future__ import annotations
+
+import fnmatch
+import re
+from dataclasses import dataclass, field
+
+import numpy as np
+import trimesh
+
+from .step_io import Part
+
+# Standards and words that identify fasteners. Order matters: nuts and washers before screws.
+_FASTENER_RULES = [
+    ("nut", re.compile(r"ISO\s*(4032|4035|7040|10511)|DIN\s*(934|985|439)|\bnut\b|mutter|螺母", re.I)),
+    ("washer", re.compile(r"ISO\s*(7089|7090|7092)|DIN\s*(125|433)|\bwasher\b|scheibe|垫圈", re.I)),
+    ("screw", re.compile(r"ISO\s*(4762|4014|4017|7380|10642|14579|7045|1207)|DIN\s*(912|933|931|7984|7991|965)"
+                         r"|\bscrew\b|\bbolt\b|schraube|螺钉|螺栓", re.I)),
+]
+# Socket head cap screws (ISO 4762 / DIN 912): hex key across flats in mm, by thread size.
+_HEX_KEY_ISO4762 = {1.6: 1.5, 2.0: 1.5, 2.5: 2.0, 3.0: 2.5, 4.0: 3.0, 5.0: 4.0, 6.0: 5.0,
+                    8.0: 6.0, 10.0: 8.0, 12.0: 10.0}
+_PURCHASED = re.compile(r"\b(ISO|DIN|EN)\s*\d|^MGN\d|^MSB\d|^\d{4,5}[A-Z]\d+|bearing|lager|轴承", re.I)
+_THREAD = re.compile(r"\bM\s*(\d+(?:\.\d+)?)", re.I)
+_LENGTH = re.compile(r"\bM\s*\d+(?:\.\d+)?\s*[x×]\s*(\d+(?:\.\d+)?)", re.I)
+
+
+@dataclass
+class FastenerInfo:
+    type: str                    # screw | nut | washer
+    thread: float | None         # nominal diameter, mm
+    length: float | None         # nominal length, mm (screws)
+    standard: str | None         # e.g. "ISO 4762"
+    tool: str | None             # e.g. "hex key 2.5 mm"
+
+    def to_dict(self) -> dict:
+        return {k: v for k, v in self.__dict__.items() if v is not None}
+
+
+@dataclass
+class Item:
+    """What a person handles in one go: a single part, or a unit of parts that stays together."""
+
+    id: str
+    parts: list[Part]
+    kind: str                    # made | purchased | fastener
+    fastener: FastenerInfo | None = None
+    label: str = ""              # name shown to people, e.g. "ISO 4762 - M3 x 12"
+    mesh: trimesh.Trimesh = field(default=None, repr=False)
+
+    def __post_init__(self):
+        if self.mesh is None:
+            meshes = [p.mesh for p in self.parts]
+            self.mesh = meshes[0] if len(meshes) == 1 else trimesh.util.concatenate(meshes)
+        if not self.label:
+            self.label = _strip_instance(self.parts[0].product if len(self.parts) == 1 else self.id)
+
+    @property
+    def axes(self) -> list[np.ndarray]:
+        return [a for p in self.parts for a in p.axes]
+
+    @property
+    def volume(self) -> float:
+        return float(sum(abs(p.mesh.volume) for p in self.parts))
+
+
+def _strip_instance(name: str) -> str:
+    return re.sub(r":\d+$", "", name)
+
+
+def _generic(name: str) -> bool:
+    return name in ("", "?", "SOLID") or name.startswith("=>")
+
+
+def _unit_label(members: list[Part]) -> str:
+    """Name of a unit: its largest member, or the enclosing sub-assembly when that name is generic."""
+    name = members[0].product
+    if _generic(name):
+        common = list(members[0].path)
+        for p in members[1:]:
+            n = 0
+            while n < min(len(common), len(p.path)) and common[n] == p.path[n]:
+                n += 1
+            common = common[:n]
+        name = common[-1] if common else name
+    name = _strip_instance(name)
+    return name if len(members) == 1 else f"{name} (unit of {len(members)})"
+
+
+def classify_fastener(name: str) -> FastenerInfo | None:
+    for ftype, rx in _FASTENER_RULES:
+        if rx.search(name):
+            m = _THREAD.search(name)
+            thread = float(m.group(1)) if m else None
+            m = _LENGTH.search(name)
+            length = float(m.group(1)) if m and ftype == "screw" else None
+            std = re.search(r"(ISO|DIN)\s*\d+", name, re.I)
+            standard = re.sub(r"\s+", " ", std.group(0)).upper() if std else None
+            tool = None
+            if ftype == "screw" and standard in ("ISO 4762", "DIN 912") and thread in _HEX_KEY_ISO4762:
+                tool = f"hex key {_HEX_KEY_ISO4762[thread]:g} mm"
+            elif ftype == "nut" and thread:
+                tool = "wrench"
+            return FastenerInfo(ftype, thread, length, standard, tool)
+    return None
+
+
+def is_purchased(name: str) -> bool:
+    return bool(_PURCHASED.search(name))
+
+
+def contact_pairs(meshes: list[trimesh.Trimesh], tol: float = 0.2, samples: int = 1500) -> set[tuple[int, int]]:
+    """Index pairs (a < b) whose surfaces come within `tol` mm of each other."""
+    pts = [m.sample(samples) if m.area > 0 else m.vertices for m in meshes]
+    pairs = set()
+    bounds = [m.bounds for m in meshes]
+    for a in range(len(meshes)):
+        for b in range(a + 1, len(meshes)):
+            lo = np.maximum(bounds[a][0], bounds[b][0]) - tol
+            hi = np.minimum(bounds[a][1], bounds[b][1]) + tol
+            if np.any(lo > hi):
+                continue
+            for src, dst in ((a, b), (b, a)):
+                p = pts[src]
+                p = p[np.all((p >= lo) & (p <= hi), axis=1)]
+                if len(p) == 0:
+                    continue
+                _, dist, _ = trimesh.proximity.closest_point(meshes[dst], p)
+                if np.min(dist) < tol:
+                    pairs.add((a, b))
+                    break
+    return pairs
+
+
+def build_items(parts: list[Part], unit_patterns: list[str] | None = None, contact_tol: float = 0.2) -> list[Item]:
+    """Group parts into items.
+
+    A part whose id matches one of `unit_patterns` (shell-style, e.g. "Servo:1/*" or "MGN7*") is merged
+    with the other matching parts it touches; each connected group becomes one purchased unit.
+    """
+    unit_patterns = unit_patterns or []
+    pattern_of = [next((k for k, pat in enumerate(unit_patterns) if fnmatch.fnmatch(p.id, pat)), None)
+                  for p in parts]
+    in_unit = [k is not None for k in pattern_of]
+    items: list[Item] = []
+    for k in range(len(unit_patterns)):  # parts matched by one pattern are grouped by contact
+        idx = [i for i, pk in enumerate(pattern_of) if pk == k]
+        if not idx:
+            continue
+        parent = list(range(len(idx)))
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        for a, b in contact_pairs([parts[i].mesh for i in idx], contact_tol):
+            parent[find(a)] = find(b)
+        groups: dict[int, list[Part]] = {}
+        for g, i in enumerate(idx):
+            groups.setdefault(find(g), []).append(parts[i])
+        for members in groups.values():
+            members.sort(key=lambda p: -abs(p.mesh.volume))
+            uid = members[0].id if len(members) == 1 else f"{members[0].id}+{len(members) - 1}"
+            items.append(Item(uid, members, "purchased", label=_unit_label(members)))
+    for p, u in zip(parts, in_unit):
+        if u:
+            continue
+        name = f"{p.product} {p.name}"
+        f = classify_fastener(name)
+        if f:
+            items.append(Item(p.id, [p], "fastener", f))
+        else:
+            items.append(Item(p.id, [p], "purchased" if is_purchased(name) else "made"))
+    return items
