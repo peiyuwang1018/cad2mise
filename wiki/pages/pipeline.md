@@ -18,6 +18,11 @@ summary: 当前版本从 STEP 到计划的五个环节：读取装配树、把�
 | 5. 排序 | `plan.py` | 约束 → 偏序 → 步骤；拆卸校验 |
 | 输出 | `export.py` | `parts.json`、`assembly_plan.json`、`model.glb` |
 
+<figure class="tfig">
+<img src="assets/tutorials/pipeline-v01_CN.svg" alt="0.1 的流程图：STEP、读取装配树、归成项、方向阻挡、五条先后规则；然后去环与传递约简、拓扑排序、分步、拆卸校验、输出。拓扑排序和分步两个框标成橙色，下面写着夹爪测试暴露的问题。">
+<figcaption><b>图 1.</b> 0.1 的流程。前四步算出带理由的两两约束，后四步把约束变成步骤。橙色的两步是夹爪测试中出问题的地方（<a href="gripper-findings.html#causes">夹爪测试 §3</a>）；0.2 的正向规划见 <a href="design-v02.html#search">0.2 设计 §2</a>。</figcaption>
+</figure>
+
 原理部分（方向阻挡、偏序、为什么不能只给一条顺序）写在 Remibot 手册的[协作装配演示 §3](https://peiyuwang1018.github.io/remibot/guides/assembly-demo_CN/#algorithm)。本页只说明代码怎样实现。
 
 ## 1. 读取装配树 {#read}

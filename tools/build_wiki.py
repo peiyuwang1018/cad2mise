@@ -17,6 +17,7 @@ Page front matter (YAML between --- lines):
     nav_order  order in the sidebar
     summary    one sentence under the title, also used by search and the home cards
     math       true to load Temml for $$ … $$
+    widget     list of extra scripts under assets/ to load (e.g. a data file and an interactive figure)
 A display equation has its opening and closing $$ on lines of their own; anything else is inline.
 """
 from __future__ import annotations

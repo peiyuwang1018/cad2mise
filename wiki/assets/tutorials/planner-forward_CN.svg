@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="860" height="380" font-family="Inter, 'Noto Sans SC', 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c2410c"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#9fb3c8;stroke-width:1.2}
+      .key{fill:#fdf6e9;stroke:#d9a441;stroke-width:1.3}
+      .chk{fill:#fff;stroke:#4f78a6;stroke-width:1.4}
+      .io{fill:#f6f8fb;stroke:#9fb3c8;stroke-width:1.2}
+      .bt{font-size:12.5px;font-weight:650;fill:#181b20}
+      .t{font-size:11px;fill:#3d4652}
+      .m{font-family:'IBM Plex Mono',Menlo,monospace;font-size:10px;fill:#7f5c1e}
+      .ln{stroke:#4a5563;stroke-width:1.3;fill:none}
+      .no{stroke:#c2410c;stroke-width:1.3;fill:none;stroke-dasharray:5 3}
+      .yes{stroke:#0f766e;stroke-width:1.4;fill:none}
+      .nt{font-size:11px;fill:#c2410c}
+      .yt{font-size:11px;fill:#0f766e;font-weight:600}
+      .zone{fill:#f6f8fb;stroke:#d6dde6}
+      .zt{font-size:11.5px;font-weight:650;fill:#56606d}
+    </style>
+  </defs>
+  <!-- inputs -->
+  <rect class="key" x="12" y="30" width="170" height="96" rx="8"/>
+  <text class="bt" x="26" y="52">关系图 + 经验条目</text>
+  <text class="t" x="26" y="70">接触、配合、运动、工具空间</text>
+  <text class="t" x="26" y="86">首选方向、紧固件归属</text>
+  <text class="t" x="26" y="102">配方：导轨、轴系、舵机</text>
+  <text class="m" x="26" y="118">离线算一次</text>
+  <path class="ln" d="M182 78 H214" marker-end="url(#ah)"/>
+
+  <!-- the loop -->
+  <rect class="zone" x="216" y="14" width="456" height="250" rx="12"/>
+  <text class="zt" x="232" y="36">正着装：每一步从当前状态往前选一个动作</text>
+  <rect class="box" x="232" y="50" width="176" height="74" rx="8"/>
+  <text class="bt" x="246" y="72">状态 (S, q, 朝向)</text>
+  <text class="t" x="246" y="90">已装的项 · 机构位形</text>
+  <text class="t" x="246" y="106">基件朝哪面朝上</text>
+  <text class="m" x="246" y="118">起点：只有基件</text>
+  <path class="ln" d="M408 87 H440" marker-end="url(#ah)"/>
+  <rect class="box" x="442" y="50" width="214" height="74" rx="8"/>
+  <text class="bt" x="456" y="72">规划器：提出候选动作</text>
+  <text class="t" x="456" y="90">规则：沿连线往外扩展 + 代价</text>
+  <text class="t" x="456" y="106">LLM：读关系图，附理由</text>
+  <text class="m" x="456" y="118">放入 · 穿销 · 拧紧 · 调位形 · 模块</text>
+  <path class="ln" d="M549 124 V150" marker-end="url(#ah)"/>
+  <rect class="chk" x="442" y="152" width="214" height="98" rx="8"/>
+  <text class="bt" x="456" y="174">检查器（确定性）</text>
+  <text class="t" x="456" y="192">沿方向放得进去 · 连成一体</text>
+  <text class="t" x="456" y="208">不会掉 · 工具够得到</text>
+  <text class="t" x="456" y="224">不堵死后面的零件</text>
+  <text class="m" x="456" y="242">失败时给出具体原因</text>
+  <path class="no" d="M656 200 H690 V87 H660" marker-end="url(#ahr)"/>
+  <text class="nt" x="696" y="140">不通过：</text>
+  <text class="nt" x="696" y="155">原因返回</text>
+  <text class="nt" x="696" y="170">规划器</text>
+  <path class="yes" d="M442 200 H410" marker-end="url(#ahg)"/>
+  <text class="yt" x="414" y="194">通过</text>
+  <rect class="box" x="232" y="168" width="176" height="64" rx="8"/>
+  <text class="bt" x="246" y="190">执行动作</text>
+  <text class="t" x="246" y="208">更新状态，记下这一步的</text>
+  <text class="t" x="246" y="224">理由（引用关系和检查）</text>
+  <path class="ln" d="M320 168 V126" marker-end="url(#ah)"/>
+  <text class="t" x="326" y="150">还有没装的</text>
+
+  <!-- exit -->
+  <path class="ln" d="M232 200 H200 V300 H232" marker-end="url(#ah)"/>
+  <text class="t" x="132" y="256">全部装完</text>
+  <rect class="box" x="234" y="270" width="200" height="64" rx="8"/>
+  <text class="bt" x="248" y="292">最终校验</text>
+  <text class="t" x="248" y="310">倒着拆一遍：每个零件都能</text>
+  <text class="t" x="248" y="326">沿记录的方向拆出</text>
+  <path class="ln" d="M434 302 H466" marker-end="url(#ah)"/>
+  <rect class="io" x="468" y="270" width="230" height="64" rx="8"/>
+  <text class="bt" x="482" y="292">计划 v2</text>
+  <text class="t" x="482" y="310">偏序 + 模块；每步：动作、方向、</text>
+  <text class="t" x="482" y="326">位形、工具、理由</text>
+  <path class="ln" d="M698 302 H730" marker-end="url(#ah)"/>
+  <rect class="io" x="732" y="250" width="116" height="104" rx="8"/>
+  <text class="bt" x="744" y="272">在线</text>
+  <text class="t" x="744" y="290">人偏离计划时，</text>
+  <text class="t" x="744" y="306">从实际状态</text>
+  <text class="t" x="744" y="322">回到同一个循环</text>
+  <text class="t" x="744" y="338">继续规划</text>
+</svg>

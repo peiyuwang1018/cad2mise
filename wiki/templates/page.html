@@ -26,6 +26,8 @@
   <script src="{{ root }}assets/search-index.js?v={{ built }}" defer></script>
   <script src="{{ root }}assets/portal.js" defer></script>
   <script src="{{ root }}assets/handbook.js?v={{ built }}" defer></script>
+  {% for w in (page.widget or []) %}<script src="{{ root }}assets/{{ w }}?v={{ built }}" defer></script>
+  {% endfor %}
 </head>
 <body data-home="{{ 'true' if page.key == 'home' else 'false' }}" data-root="{{ root }}">
 <a class="skip" href="#main">{{ ui.skip }}</a>

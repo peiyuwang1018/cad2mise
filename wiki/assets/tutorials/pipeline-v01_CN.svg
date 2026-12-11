@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Inter, 'Noto Sans SC', 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#9fb3c8;stroke-width:1.2}
+      .io{fill:#f6f8fb;stroke:#9fb3c8;stroke-width:1.2}
+      .bad{fill:#fff4ea;stroke:#d9731f;stroke-width:1.4}
+      .bt{font-size:12.5px;font-weight:650;fill:#181b20}
+      .t{font-size:11px;fill:#3d4652}
+      .m{font-family:'IBM Plex Mono',Menlo,monospace;font-size:10px;fill:#7f5c1e}
+      .w{font-size:10.5px;fill:#b45309;font-weight:600}
+      .ln{stroke:#4a5563;stroke-width:1.3;fill:none}
+      .zone{fill:none;stroke:#d6dde6;stroke-dasharray:4 3}
+      .zt{font-size:11px;fill:#56606d}
+    </style>
+  </defs>
+  <!-- row 1: from STEP to constraints -->
+  <rect class="io" x="12" y="40" width="92" height="66" rx="8"/>
+  <text class="bt" x="26" y="66">STEP</text><text class="t" x="26" y="84">装配体文件</text>
+  <path class="ln" d="M104 73 H124" marker-end="url(#ah)"/>
+  <rect class="box" x="126" y="40" width="150" height="66" rx="8"/>
+  <text class="bt" x="140" y="62">1 读取装配树</text><text class="t" x="140" y="80">零件、位姿、网格、孔轴</text><text class="m" x="140" y="97">step_io.py</text>
+  <path class="ln" d="M276 73 H296" marker-end="url(#ah)"/>
+  <rect class="box" x="298" y="40" width="160" height="66" rx="8"/>
+  <text class="bt" x="312" y="62">2 归成项</text><text class="t" x="312" y="80">紧固件 · 外购单元 · 自制件</text><text class="m" x="312" y="97">semantics.py</text>
+  <path class="ln" d="M458 73 H478" marker-end="url(#ah)"/>
+  <rect class="box" x="480" y="40" width="168" height="66" rx="8"/>
+  <text class="bt" x="494" y="62">3 方向阻挡 B_d(i, j)</text><text class="t" x="494" y="80">6 个坐标方向 + 孔轴，射线</text><text class="m" x="494" y="97">blocking.py</text>
+  <path class="ln" d="M648 73 H668" marker-end="url(#ah)"/>
+  <rect class="box" x="670" y="40" width="178" height="66" rx="8"/>
+  <text class="bt" x="684" y="62">4 五条先后规则</text><text class="t" x="684" y="80">阻挡 · 紧固件 · 螺母 · 支撑 · 工具</text><text class="m" x="684" y="97">plan.py · 带理由的约束</text>
+  <path class="ln" d="M759 106 V136 H759" marker-end="url(#ah)"/>
+  <!-- row 2: from constraints to the plan (right to left) -->
+  <rect class="box" x="670" y="138" width="178" height="66" rx="8"/>
+  <text class="bt" x="684" y="160">5 去环 + 传递约简</text><text class="t" x="684" y="178">矛盾的约束整组丢掉</text><text class="t" x="684" y="194">剩下的是偏序</text>
+  <path class="ln" d="M670 171 H650" marker-end="url(#ah)"/>
+  <rect class="bad" x="480" y="138" width="168" height="66" rx="8"/>
+  <text class="bt" x="494" y="160">6 拓扑排序</text><text class="t" x="494" y="178">偏序只含“必须”的关系</text><text class="t" x="494" y="194">并列时按体积挑</text>
+  <path class="ln" d="M480 171 H460" marker-end="url(#ah)"/>
+  <rect class="bad" x="298" y="138" width="160" height="66" rx="8"/>
+  <text class="bt" x="312" y="160">7 分步</text><text class="t" x="312" y="178">每个零件一步；紧固件挂在</text><text class="t" x="312" y="194">最后一个依赖上</text>
+  <path class="ln" d="M298 171 H278" marker-end="url(#ah)"/>
+  <rect class="box" x="126" y="138" width="150" height="66" rx="8"/>
+  <text class="bt" x="140" y="160">8 拆卸校验</text><text class="t" x="140" y="178">倒着逐个拆，记下拆出</text><text class="t" x="140" y="194">方向（优先 +z）</text>
+  <path class="ln" d="M126 171 H106" marker-end="url(#ah)"/>
+  <rect class="io" x="12" y="138" width="92" height="66" rx="8"/>
+  <text class="bt" x="26" y="160">输出</text><text class="t" x="26" y="178">计划、零件表、</text><text class="t" x="26" y="194">模型（见 §5）</text>
+  <!-- what the gripper test exposed -->
+  <text class="w" x="480" y="226">夹爪测试暴露的问题（橙色框）：</text>
+  <text class="t" x="480" y="244">6：连接件和导轨之间没有“必须”的关系，连接件因体积大</text>
+  <text class="t" x="480" y="259">被排在前面，悬空；导轨只剩沿轴向插入这一个方向。</text>
+  <text class="t" x="480" y="276">7：连接件的 M2×6 被并进导轨那一步。</text>
+  <text class="zt" x="12" y="236">先算出所有两两约束，再排序：</text>
+  <text class="zt" x="12" y="252">状态上的要求（已装部分连成一体、不会掉）无法表达。</text>
+</svg>
