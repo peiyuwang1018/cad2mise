@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/cad2mise-mark.svg">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="读过的论文和资料：每篇做了什么、对 cad2mise 有什么用，以及读到了什么程度。分为经典装配规划、物理仿真规划、LLM 与装配和 CAD、零件连接学习四组。">
+  <title>参考资料 · cad2mise 手册</title>
+  <link rel="stylesheet" href="assets/handbook.css?v=2026-12-11">
+  <link rel="stylesheet" href="assets/project.css?v=2026-12-11">
+<script src="assets/math/temml.min.js" defer></script>
+  <script src="assets/math.js" defer></script>  <script src="assets/search-index.js?v=2026-12-11" defer></script>
+  <script src="assets/portal.js" defer></script>
+  <script src="assets/handbook.js?v=2026-12-11" defer></script>
+</head>
+<body data-home="false" data-root="">
+<a class="skip" href="#main">跳至正文</a>
+<div class="shell">
+  <aside class="side" aria-label="手册章节">
+    <div class="side-top">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/cad2mise-mark.svg" width="38" height="38" alt=""><span>cad2mise<small>装配规划手册</small></span></a>
+      <button class="menu" type="button" aria-controls="side-body" aria-expanded="false" hidden>目录</button>
+    </div>
+    <div id="side-body">
+      <div class="search" hidden>
+        <label for="query">搜索手册</label>
+        <div class="search-field"><span class="lens" aria-hidden="true"></span><input id="query" type="search" placeholder="搜索手册" autocomplete="off"><kbd>/</kbd></div>
+        <div class="results" hidden><span class="count" role="status"></span><ul></ul></div>
+      </div>
+      <nav aria-label="手册章节">
+        <a class="nav-item" href="index.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="nav-text">首页</span></a>
+        <details class="nav-group" data-section="start-here" data-theme="start-here" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="group-name">从这里开始</span><span class="group-count" aria-label="1 页">1</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="quick-start.html" title="快速开始">
+            <span class="nav-emoji" aria-hidden="true">🚀</span>
+            <span class="nav-text">快速开始</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="method" data-theme="method" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span class="group-name">方法参考</span><span class="group-count" aria-label="1 页">1</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="pipeline.html" title="0.1 流程总览">
+            <span class="nav-emoji" aria-hidden="true">⚙️</span>
+            <span class="nav-text">0.1 流程总览</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="design-notes" data-theme="design-notes" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="gripper-findings.html" title="夹爪测试：0.1 版的问题">
+            <span class="nav-emoji" aria-hidden="true">🔬</span>
+            <span class="nav-text">夹爪测试：0.1 的问题</span>
+          </a>
+          <a class="nav-item" data-chapter href="design-v02.html" title="0.2 设计：经验知识与安装稳定性">
+            <span class="nav-emoji" aria-hidden="true">💡</span>
+            <span class="nav-text">0.2 设计：经验与稳定性</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="project" data-theme="project" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span class="group-name">项目</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="roadmap-log.html" title="路线图与工作日志">
+            <span class="nav-emoji" aria-hidden="true">📅</span>
+            <span class="nav-text">路线图与日志</span>
+          </a>
+          <a class="nav-item" data-chapter href="references.html" title="参考资料" aria-current="page">
+            <span class="nav-emoji" aria-hidden="true">🔭</span>
+            <span class="nav-text">参考资料</span>
+          </a>
+        </details>
+      </nav>
+      <footer class="side-footer"><span>手册上次更新</span><time datetime="2026-12-11">2026-12-11</time><a class="license" href="https://github.com/peiyuwang1018/cad2mise/blob/main/LICENSE" rel="license">MIT 许可</a></footer>
+    </div>
+  </aside>
+  <div class="reading">
+    <header class="top">
+      <div class="crumb"><a href="index.html">装配规划手册</a><span aria-hidden="true">/</span><span>项目</span></div>
+      <div class="top-right">
+      <nav class="sections" aria-label="手册分区">        <div class="section-menu">
+          <a class="section-tab" href="quick-start.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span>从这里开始</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="pipeline.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>方法</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="gripper-findings.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>设计</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="roadmap-log.html" aria-current="true"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span>项目</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="roadmap-log.html"><span aria-hidden="true">📅</span><span>路线图与日志</span></a><a class="panel-link" href="references.html"><span aria-hidden="true">🔭</span><span>参考资料</span></a></div></div>
+        </div>      </nav>
+      <div class="tools"><a class="repository" href="https://github.com/peiyuwang1018/cad2mise" title="GitHub 上的源码"><svg class="gh-mark" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="reading-grid">
+      <aside id="outline" hidden><details><summary>本页目录</summary><nav></nav></details></aside>
+      <article>
+        <header class="article-intro"><h1><span class="heading-icon" aria-hidden="true">🔭</span>参考资料</h1><p>读过的论文和资料：每篇做了什么、对 cad2mise 有什么用，以及读到了什么程度。分为经典装配规划、物理仿真规划、LLM 与装配和 CAD、零件连接学习四组。</p></header>
+        <div class="prose"><h2 id="about">0. 说明</h2>
+<p>每条注明阅读程度：<strong>正文</strong>表示读过全文的方法部分；<strong>摘要</strong>表示只读了摘要、项目页或页面上的概述，结论以原文为准。新读的资料加在对应分组的末尾，并在<a href="roadmap-log.html">工作日志</a>里记一笔。</p>
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th>回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#classic">1. 经典装配规划</a></td>
+<td>先后关系从哪里来，怎样表示所有可行的计划</td>
+</tr>
+<tr>
+<td><a href="#physics">2. 物理仿真规划</a></td>
+<td>怎样保证计划在几何和物理上可行</td>
+</tr>
+<tr>
+<td><a href="#llm">3. LLM 与装配、CAD</a></td>
+<td>语言模型在哪个环节有用，怎样和确定性的检查配合</td>
+</tr>
+<tr>
+<td><a href="#joints">4. 零件连接与其他</a></td>
+<td>怎样从 CAD 认出零件之间的连接方式</td>
+</tr>
+</tbody>
+</table>
+<h2 id="classic">1. 经典装配规划</h2>
+<h3 id="ndbg">Wilson &amp; Latombe：非方向阻挡图</h3>
+<p>R. H. Wilson, J.-C. Latombe, <em>Geometric reasoning about mechanical assembly</em>, Artificial Intelligence 71(2), 1994。阅读程度：摘要。</p>
+<ul>
+<li><strong>做了什么：</strong> 指出零件几何加相对位置并不直接给出装拆运动所需的信息，提出非方向阻挡图（NDBG）描述装配体的内部结构，并给出从几何模型计算它的方法。</li>
+<li><strong>对本项目：</strong> cad2mise 的方向阻挡 \(B_d(i,j)\) 就是这一思路的简化版（只取有限个候选方向）。0.2 的“首选方向上的阻挡”是在它上面加了经验。</li>
+</ul>
+<h3 id="andor">Homem de Mello &amp; Sanderson：AND/OR 图</h3>
+<p>L. S. Homem de Mello, A. C. Sanderson, <em>AND/OR graph representation of assembly plans</em>, IEEE Transactions on Robotics and Automation 6(2), 1990。阅读程度：摘要。</p>
+<ul>
+<li><strong>做了什么：</strong> 用 AND/OR 图紧凑地表示一个产品所有可能的装配计划，节点是子装配体，超边是把两个子装配体合在一起的操作。</li>
+<li><strong>对本项目：</strong> 0.2 输出的“偏序加模块”是 AND/OR 图里的一条路径。装配者不按计划顺序装时，监测要判断的是有没有违反先后关系，而不是有没有偏离某条固定顺序。</li>
+</ul>
+<h2 id="physics">2. 物理仿真规划</h2>
+<h3 id="atl">Assemble Them All</h3>
+<p>Y. Tian 等，<em>Assemble Them All: Physics-Based Planning for Generalizable Assembly by Disassembly</em>，ACM TOG（SIGGRAPH Asia）2022。<a href="https://arxiv.org/abs/2211.03977">arXiv</a>。阅读程度：摘要。</p>
+<ul>
+<li><strong>做了什么：</strong> 在物理仿真里用拆卸法规划，处理平移和旋转装配（螺钉、榫卯），并公开了一个由数千个真实 CAD 装配体组成的基准。</li>
+<li><strong>对本项目：</strong> 几何可行性的参照和评估基准。它的输出是机器人可执行的路径，不考虑人的习惯和工具空间。</li>
+</ul>
+<h3 id="asap">ASAP</h3>
+<p>Y. Tian 等，<em>ASAP: Automated Sequence Planning for Complex Robotic Assembly with Physical Feasibility</em>，ICRA 2024。<a href="https://arxiv.org/abs/2309.16909">arXiv</a>。阅读程度：摘要。</p>
+<ul>
+<li><strong>做了什么：</strong> 在 Assemble Them All 的基础上加入重力稳定性：每个中间子装配体在支撑面和有限个夹持零件的条件下要保持稳定；用树搜索加图神经网络引导，提高效率。</li>
+<li><strong>对本项目：</strong> 0.2 §5.1 的稳定性检查来自同一个问题。我们用线性规划近似，它用物理仿真。学习只用来给搜索排序，可行性仍由检查保证，这个分工和 0.2 一致。</li>
+</ul>
+<h3 id="vonarx">End-to-End Autonomous Generation of Human Assembly Plans</h3>
+<p>F. A. von Arx, M. Schlafly, M. D. Fuge，2026-10。<a href="https://arxiv.org/abs/2610.09781">arXiv:2610.09781</a>。阅读程度：摘要。</p>
+<ul>
+<li><strong>做了什么：</strong> 输入只有网格装配体，没有连接信息和紧固件标注；输出分步装配手册，或者装不出来时的失败报告和设计建议。序列由物理仿真中的拆卸得到，用体现装配友好性（DfA）原则的代价函数打分；多模态 LLM 负责写手册、标注工具和给出设计反馈。在 136 个 5–30 个零件的装配体上，比“总是先拆最外面的零件”的基线减少 35% 的模拟装配时间；工具选对的步骤占 88.6%。</li>
+<li><strong>对本项目：</strong> <strong>目标和我们最接近，需要优先读全文。</strong> 从摘要看，它没有提到活动件、安装位形和在线引导，这三点可能是 cad2mise 的差异所在，要读完正文再下结论。</li>
+</ul>
+<h2 id="llm">3. LLM 与装配、CAD</h2>
+<h3 id="gopr">GOPR-CAD</h3>
+<p>Y. Pang, Y. Li, X. Yue, L. Zheng，<em>GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation</em>，AAAI 2027。<a href="https://arxiv.org/abs/2611.11470">arXiv:2611.11470</a>，<a href="https://pangyt233.github.io/GOPR-CAD/">项目页</a>，<a href="https://github.com/pangyt233/GOPR-CAD">代码</a>。阅读程度：摘要和项目页。</p>
+<ul>
+<li><strong>做了什么：</strong> 文本生成 CAD。语言模型作为决策者，在封装好的 CAD 操作上逐步搭出一张可执行的操作图；确定性编译器把操作图转换成 CAD 模型。不需要额外训练，可以换用不同的语言模型。在 300 个来自《机械手册》的标准零件需求（MHCAD）上结构成功率 82.7%。</li>
+<li><strong>对本项目：</strong> 分工可以直接借鉴：LLM 在封装好的装配动作上做规划，确定性的检查器负责验证几何和物理（<a href="design-v02.html#llm">0.2 设计 §11.3</a>）。它的“特征—关系—参数—验证”分步过程，对应我们的“零件角色—关系图—装配动作—检查”。</li>
+</ul>
+<h3 id="cadmate">CADMate</h3>
+<p>J. Chen 等，<em>CADMate: Generating CAD Assembly Plan with Geometric Chain-of-Thought and Spatial Physical Rewards</em>，ACL 2026。<a href="https://aclanthology.org/2026.acl-long.834/">ACL Anthology</a>。阅读程度：摘要。</p>
+<ul>
+<li><strong>做了什么：</strong> 把 CAD 装配定义为参数化动作预测：给定参考设计图和拆散的零件，多模态 LLM 逐个预测零件的 6 自由度变换。分三阶段训练（CAD 领域适应、几何思维链、空间与物理奖励），并构建了 4.5 万个装配体的数据集，效果超过 GPT-5 等通用模型。</li>
+<li><strong>对本项目：</strong> 端到端学习路线的代表。它预测的是零件放到哪里（位姿），不是人按什么顺序、用什么工具装，可以作为对照。</li>
+</ul>
+<h3 id="timmermann">Timmermann：相似产品的 AI 装配与拆卸规划</h3>
+<p>D. Timmermann，<em>KI-basierte dynamische Montageplanung und Demontageplanung von ähnlichen Produkten</em>，KIT 博士论文（FZI，评阅人 Dillmann、Fleischer），2026。<a href="https://publikationen.bibliothek.kit.edu/1000193182/181010895">KITopen</a>。阅读程度：前言和概述。</p>
+<ul>
+<li><strong>做了什么：</strong> 从 STEP AP214 自动建立知识图谱（几何、尺寸、公差、材料），LLM 据此为新的产品变体生成无碰撞的装配序列；验证算法和视觉语言定位模块检查结果并反馈给 LLM。提出“装配可供性”（affordance，按 DIN 8580 的接合方式分类），由语义规划器把序列细化成机器人单元可执行的符号计划。前提假设包括：要求可行但不要求最优；只针对已知产品的变体。</li>
+<li><strong>对本项目：</strong> “知识图谱 + LLM + 验证反馈”和 0.2 §11 的思路很接近，而且同在卡尔斯鲁厄。差别在于它面向机器人单元和已知产品的变体，我们面向人和没见过的产品。值得读第 5、6 章，并考虑联系作者或 FZI 的相关组。</li>
+</ul>
+<h3 id="llm-other">其他 LLM 装配工作</h3>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>要点</th>
+<th>阅读程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2408.11761">D-RMGPT</a>（2024）</td>
+<td>GPT-4V 识别当前装配状态，GPT-4 规划下一个零件并让机器人递送；装配者偏离建议顺序时能调整。先后关系人工给出</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.11461">CoViLLM</a>（MSEC 2026）</td>
+<td>深度相机定位 + 识别新零件 + LLM 按操作员的自然语言指令动态生成装配序列，在 NIST 装配板上验证</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.11896">Automated Assembly Instruction Generation from CAD Models Using Grounded LLMs</a>（2026-10）</td>
+<td>人在回路的装配说明生成；顺序来自约束记录建的先后图加一次拓扑排序，几何干涉留作补充验证</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.26238">Procedura</a>（2026）</td>
+<td>智能体生成 3D 模型：每个零件带有与已放零件之间的类型化配合，零件列表按装配图的拓扑顺序排列</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.05469">BrickGPT</a>（2025）</td>
+<td>自回归生成乐高模型，推理时做有效性检查和物理感知的回滚，保证可搭建、稳定</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<p>共同的经验是：LLM 单独一次给出的计划常常不可行，配上外部验证和反馈修正后好得多。</p>
+<h2 id="joints">4. 零件连接与其他</h2>
+<h3 id="joinable">JoinABLe</h3>
+<p>K. D. D. Willis 等，<em>JoinABLe: Learning Bottom-up Assembly of Parametric CAD Joints</em>，CVPR 2022。阅读程度：摘要。</p>
+<ul>
+<li><strong>做了什么：</strong> 利用参数化 CAD 文件里本来就有的弱监督，学习两个零件之间怎样连接，不需要类别标签或人工指导；同时发布 Fusion 360 Gallery 装配数据集，包含配合、接触面、孔和装配图结构。</li>
+<li><strong>对本项目：</strong> 0.2 关系图的“配合层”（螺钉固定、压装、销–孔、导轨–滑块）目前靠规则识别。这类方法和数据集可以在以后替代或补充规则。</li>
+</ul></div>
+      </article>
+      </div>
+      <div class="article-foot"><a href="https://github.com/peiyuwang1018/cad2mise/edit/main/wiki/pages/references.md">编辑本页 ↗</a></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
