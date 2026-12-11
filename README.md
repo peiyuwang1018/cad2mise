@@ -42,6 +42,21 @@ Outputs in `out/`:
 | `assembly_plan.json` | items, order constraints with reasons, the reduced partial order, steps, warnings; format in [`schemas/assembly_plan.schema.json`](schemas/assembly_plan.schema.json) |
 | `model.glb` | one node per item, coloured by kind (made, purchased, fastener) |
 
+## View the plan
+
+`viewer/index.html` plays the plan step by step: the parts of the current step fly in from their
+removal direction, earlier parts stay, later parts are faded, and the panel shows the step, the
+tools and the reason for every constraint on it. It needs a local web server (browsers do not load
+files from `file://`) and an internet connection for three.js:
+
+```bash
+cad2mise tests/fixtures/out/housing_example.step -o out/housing_example
+python -m http.server 8000
+# then open http://localhost:8000/viewer/?dir=../out/housing_example/
+```
+
+← / → change steps; drag to rotate, right-drag to pan, scroll to zoom.
+
 ## How the order is derived
 
 Parts are first grouped into **items**, the things a person handles in one go: fasteners are recognised
@@ -99,7 +114,7 @@ pytest
 1. Visibility checkpoints: render after each step from the camera pose, find the last step at which
    each screw is visible.
 2. Error-prone spots: look-alike fasteners, mirror pairs, near-symmetric parts.
-3. A step player in the browser (three.js) reading `model.glb` and `assembly_plan.json`.
+3. Step player: fasteners after their part instead of together with it, exploded overview.
 4. Backend adapter for Assemble Them All / ASAP; evaluation on their benchmark.
 
 ## Licence

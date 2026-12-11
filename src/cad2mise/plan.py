@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .blocking import BlockingAnalyzer, candidate_directions, tool_blockers
+from .blocking import BlockingAnalyzer, candidate_directions, screw_axis, tool_blockers
 from .semantics import Item, contact_pairs
 
 SCHEMA = "cad2mise/assembly_plan"
@@ -267,14 +267,23 @@ def make_plan(items: list[Item], base: str | None = None, source: str | Path | N
             st["text"] = {"en": f"Fit {st['label']}" + (f", then fasten with {fx_en}{tool_en}." if groups else "."),
                           "zh": f"装上 {st['label']}" + (f"，再用 {fx_en} 固定{tool_en}。" if groups else "。")}
 
-    # Check: the reversed order must be a sequence of straight removals.
+    # Check: the reversed order must be a sequence of straight removals. The first free direction found
+    # is kept as the item's removal direction (the viewer flies the part in from that side).
+    removal: dict[int, np.ndarray] = {}
+    for f, it in enumerate(items):
+        if it.kind == "fastener":
+            removal[f] = screw_axis(it.mesh, it.axes)[0]
     remaining = [k for k in order if items[k].kind != "fastener"]
-    for k in reversed(remaining):
+    for k in reversed(list(remaining)):
         remaining.remove(k)
         if k == b:
             continue
         dirs = candidate_directions(items[k].axes)
-        if not any(all(not analyzer.blocked(k, j, d) for j in remaining) for d in dirs):
+        free = [d for d in dirs if all(not analyzer.blocked(k, j, d) for j in remaining)]
+        free.sort(key=lambda d: -d[2])  # people place parts from above when they can
+        if free:
+            removal[k] = free[0]
+        else:
             warnings.append(f"{ids[k]}: no straight removal path in the planned order; the plan needs a "
                             f"disjunctive constraint or a sub-assembly (check with a full planner).")
 
@@ -288,6 +297,7 @@ def make_plan(items: list[Item], base: str | None = None, source: str | Path | N
             "id": it.id, "label": it.label, "kind": it.kind, "parts": [p.id for p in it.parts],
             **({"fastener": it.fastener.to_dict()} if it.fastener else {}),
             **({"free_directions": free_dirs[k]} if k in free_dirs else {}),
+            **({"removal_direction": [round(float(c), 4) for c in removal[k]]} if k in removal else {}),
             "touches": sorted(ids[c] for c in touching[k]),
         } for k, it in enumerate(items)],
         "constraints": [constraints[e] for e in sorted(constraints, key=lambda e: (pos[e[0]], pos[e[1]]))],

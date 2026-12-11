@@ -31,6 +31,7 @@
             }
           },
           "free_directions": {"type": "array", "items": {"type": "string"}, "description": "straight removal directions blocked by nothing in the full assembly"},
+          "removal_direction": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "unit vector along which the item leaves in the planned disassembly (fasteners: out of the head); a part is fitted from this side"},
           "touches": {"type": "array", "items": {"type": "string"}}
         }
       }

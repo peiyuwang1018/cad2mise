@@ -35,6 +35,18 @@ cad2mise gripper.step -o out/ --only "*Gripper_New:1/*" \
 | `assembly_plan.json` | 项、带理由的先后约束、约简后的偏序、步骤、警告；格式见 [`schemas/assembly_plan.schema.json`](schemas/assembly_plan.schema.json) |
 | `model.glb` | 每个项一个节点，按类别着色（自制件、外购件、紧固件） |
 
+## 查看计划
+
+`viewer/index.html` 逐步播放计划：当前步骤的零件沿拆出方向飞入，已装的零件保留，未装的半透明；右侧面板显示步骤说明、所需工具和这一步每条先后约束的理由。它需要一个本地网页服务器（浏览器不允许直接读取 `file://` 下的文件），并需要联网加载 three.js：
+
+```bash
+cad2mise tests/fixtures/out/housing_example.step -o out/housing_example
+python -m http.server 8000
+# 然后在浏览器打开 http://localhost:8000/viewer/?dir=../out/housing_example/
+```
+
+← / → 切换步骤；拖动旋转，右键拖动平移，滚轮缩放。
+
 ## 先后约束怎么来
 
 先把零件归成**项**，也就是人一次拿起、处理的东西：紧固件按名称中的标准号识别（ISO 4762、ISO 4032、DIN 912 等）；被 `--unit` 匹配且彼此接触的零件合并成一个外购单元（导轨和滑块、舵机）。
@@ -78,7 +90,7 @@ pytest
 
 1. 可见性检查点：从相机位姿渲染每一步的结果，找出每颗螺钉最后一次可见的步骤。
 2. 易错点：易混紧固件、镜像件、近似对称件。
-3. 浏览器里的分步播放器（three.js），读取 `model.glb` 和 `assembly_plan.json`。
+3. 分步播放器：紧固件在零件就位之后再飞入，并加一个爆炸总览。
 4. Assemble Them All / ASAP 后端适配，并在它们的基准上评估。
 
 ## 许可
