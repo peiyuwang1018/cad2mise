@@ -199,7 +199,11 @@ python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class=
 <h2 id="gripper">5. 在夹爪上运行</h2>
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nb">local</span>
 cp<span class="w"> </span>../Remibot/kitchen_arm_ws/sim/cad/remibot_simplified_with_gripper.step<span class="w"> </span>local/
-cad2mise<span class="w"> </span>local/remibot_simplified_with_gripper.step<span class="w"> </span>-o<span class="w"> </span>local/out<span class="w"> </span><span class="se">\</span>
+cad2mise<span class="w"> </span>local/remibot_simplified_with_gripper.step<span class="w"> </span>-o<span class="w"> </span>local/out<span class="w"> </span>--config<span class="w"> </span>eval/gripper/config.yaml
+cad2mise-eval<span class="w"> </span>local/out<span class="w"> </span>eval/gripper/reference.yaml
+</code></pre></div></div>
+<p>第一条生成计划和关系图，第二条把计划和标准答案对比，打印先后关系违反、悬空步数等指标。<code>--config</code> 读入项目配置 <code>eval/gripper/config.yaml</code>，它等价于下面这些参数，另外还带着胶粘、舵机输出这类几何看不出来的连接：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cad2mise<span class="w"> </span>local/remibot_simplified_with_gripper.step<span class="w"> </span>-o<span class="w"> </span>local/out<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--only<span class="w"> </span><span class="s2">"*Gripper_New:1/*"</span><span class="w"> </span>--unit<span class="w"> </span><span class="s2">"*Servo:1/*"</span><span class="w"> </span>--unit<span class="w"> </span><span class="s2">"*MGN7*"</span><span class="w"> </span>--base<span class="w"> </span><span class="s2">"零部件1"</span>
 </code></pre></div></div>
 <table>
@@ -224,7 +228,7 @@ cad2mise<span class="w"> </span>local/remibot_simplified_with_gripper.step<span 
 </tr>
 </tbody>
 </table>
-<p><code>local/</code> 在 <code>.gitignore</code> 里，放进去的 STEP 不会被提交。大约一分半钟后输出 27 步和 5 条警告，然后打开 <a href="http://localhost:8000/viewer/?dir=../local/out/">http://localhost:8000/viewer/?dir=../local/out/</a>。这份结果里有不少明显不合理的地方，逐条分析见<a href="gripper-findings.html">夹爪测试</a>。</p>
+<p><code>local/</code> 在 <code>.gitignore</code> 里，放进去的 STEP 不会被提交。大约一分半钟后输出各类连接的数量、27 步和 5 条警告，然后打开 <a href="http://localhost:8000/viewer/?dir=../local/out/">http://localhost:8000/viewer/?dir=../local/out/</a>。这份结果里有不少明显不合理的地方，逐条分析见<a href="gripper-findings.html">夹爪测试</a>。</p>
 <h2 id="wiki">6. 修改这份手册</h2>
 <p>手册网址：<a href="https://peiyuwang1018.github.io/cad2mise/">https://peiyuwang1018.github.io/cad2mise/</a>。源文件在 <code>main</code> 分支的 <code>wiki/</code>，网页发布在 <code>gh-pages</code> 分支。</p>
 <table>

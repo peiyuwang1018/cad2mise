@@ -101,7 +101,7 @@
       <article>
         <header class="article-intro"><h1><span class="heading-icon" aria-hidden="true">🕸️</span>夹爪关系图</h1><p>把 Remibot 夹爪画成一张关系图：节点是零件、外购单元和轴系，连线是螺钉固定、转动副、移动副和仅接触。可以按标准答案逐步查看，并对照图的结构理解装配顺序。</p></header>
         <div class="prose"><h2 id="about">0. 说明</h2>
-<p>这张图是 0.2 关系图（<a href="design-v02.html#layers-graph">0.2 设计 §11.1</a>）在夹爪上的第一个样本，用来检查关系图应该长什么样，也为规划器提供一个具体的对象。</p>
+<p>这张图由 cad2mise 自己识别出来（12-11 起，<code>relations.py</code>），是 0.2 关系图（<a href="design-v02.html#layers-graph">0.2 设计 §11.1</a>）在夹爪上的结果。最初的版本是手工标注的，用来确定关系图应该长什么样；现在除了图上的位置和标准答案，所有连线都来自程序。</p>
 <table>
 <thead>
 <tr>
@@ -112,27 +112,89 @@
 <tbody>
 <tr>
 <td>节点：15 个零件或外购单元，加 4 个轴系</td>
-<td>零件来自 cad2mise 0.1 的归项；轴系按共同轴线把销轴、滚针保持架、铜衬套和防松螺母合在一起</td>
+<td>零件来自归项；轴系是程序按同轴圆柱面合在一起的销轴、推力滚针保持架、铜衬套和防松螺母</td>
 </tr>
 <tr>
-<td>螺钉固定：哪颗螺钉把哪两个零件连在一起</td>
-<td>几何计算：只取螺杆经过的零件，按从钉头到螺尾的顺序连接相邻的两个；螺母并入它所在螺钉的连线</td>
+<td>螺钉固定</td>
+<td>几何：沿螺杆从钉头到螺尾，连接相邻的两个零件；螺母并入它的螺钉</td>
 </tr>
 <tr>
-<td>仅接触：有面接触但没有紧固件</td>
-<td>几何计算</td>
+<td>转动副（4 个轴系）</td>
+<td>几何：销轴和套在 B-rep 圆柱面上同轴、半径相同，把两个没有螺钉相连的零件连起来</td>
 </tr>
 <tr>
-<td>胶粘：外层接触层粘在中间层上</td>
-<td>人工标注（12-11 确认的计划，CAD 里看不出来）</td>
+<td>移动副</td>
+<td>几何：导轨和滑块之间接触法向的零空间只剩导轨方向；拧在滑块上的零件随之移动</td>
 </tr>
 <tr>
-<td>转动副、移动副，零件的作用，图上的位置，标准答案</td>
-<td>人工标注，依据 12-11 确定的标准答案和零件作用</td>
+<td>压入（轴系里的铜衬套）</td>
+<td>几何给出候选（套在同尺寸的孔里），项目标注确认</td>
+</tr>
+<tr>
+<td>舵机输出的转动副、外层胶粘</td>
+<td>项目标注 <code>eval/gripper/config.yaml</code>：CAD 里没有舵盘，也看不出胶</td>
+</tr>
+<tr>
+<td>仅接触</td>
+<td>几何：接触但没有别的连接</td>
+</tr>
+<tr>
+<td>图上的位置、每一步的说明、标准答案</td>
+<td>手写，只用于展示和评价</td>
 </tr>
 </tbody>
 </table>
-<p>人工标注的部分正是 0.2 要让程序自己识别的内容。生成脚本是 <code>tools/gripper_graph.py</code>，需要本地的夹爪 STEP。</p>
+<p>生成方式：先运行 <code>cad2mise ... --config eval/gripper/config.yaml</code> 得到 <code>graph.json</code>，再用 <code>tools/gripper_graph.py</code> 转成本页的数据。</p>
+<h3 id="compare">0.1 自动识别和手工标注的对比</h3>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>手工标注</th>
+<th>自动识别</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>螺钉固定（零件对）</td>
+<td>12</td>
+<td>12</td>
+<td>全部一致，规格和数量也一致</td>
+</tr>
+<tr>
+<td>轴系（转动副）</td>
+<td>4</td>
+<td>4</td>
+<td>成员和两侧零件一致</td>
+</tr>
+<tr>
+<td>移动副</td>
+<td>4</td>
+<td>4</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>压入</td>
+<td>—</td>
+<td>4 个候选</td>
+<td>手工版没有单独标出；按 12-11 的确认在配置里标为已确认</td>
+</tr>
+<tr>
+<td>舵机输出转动副</td>
+<td>1</td>
+<td>来自标注</td>
+<td>几何上无法识别</td>
+</tr>
+<tr>
+<td>胶粘</td>
+<td>2</td>
+<td>来自标注</td>
+<td>几何上无法识别</td>
+</tr>
+</tbody>
+</table>
+<p>识别中遇到的两个问题，已经修好：<code>5909K1</code> 是扁平的推力滚针保持架，最初被当成了套，现在单独作为“环”；舵机曲柄的 M2.5 螺钉拧进舵机板，但简化模型里没有螺纹孔，现在螺尾落在零件内部也算拧入。</p>
 <div class="gg" data-gripper-graph></div>
 
 <h2 id="reading">1. 从图上能读出什么</h2>

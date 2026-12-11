@@ -1,8 +1,12 @@
 {
- "source": "remibot_simplified_with_gripper.step",
+ "source": {
+  "file": "remibot_simplified_with_gripper.step",
+  "sha256": "3e16b3c7cbdce3a4e9700b3a6774333ef75c761b0d29153614f2a8edbb78d047"
+ },
  "nodes": [
   {
    "id": "base",
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
    "label": "零部件1",
    "kind": "base",
    "x": 0,
@@ -13,6 +17,7 @@
   },
   {
    "id": "servo",
+   "item": "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
    "label": "Servo",
    "kind": "purchased",
    "x": 0,
@@ -23,26 +28,29 @@
   },
   {
    "id": "railA",
+   "item": "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
    "label": "MGN7R · A",
    "kind": "purchased",
    "x": -150,
    "y": 455,
    "step": 3,
-   "role": "MGN7 导轨 A（上），连同两个滑块按一件处理",
+   "role": "MGN7 导轨 A，连同两个滑块按一件处理",
    "source": "geometry"
   },
   {
    "id": "railB",
+   "item": "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
    "label": "MGN7R · B",
    "kind": "purchased",
    "x": 150,
    "y": 455,
    "step": 3,
-   "role": "MGN7 导轨 B（下），连同两个滑块按一件处理",
+   "role": "MGN7 导轨 B，连同两个滑块按一件处理",
    "source": "geometry"
   },
   {
    "id": "crank",
+   "item": "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
    "label": "Servo_Crank_Arm",
    "kind": "made",
    "x": 0,
@@ -53,6 +61,7 @@
   },
   {
    "id": "connL",
+   "item": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
    "label": "Slider_Connector",
    "kind": "made",
    "x": -330,
@@ -63,6 +72,7 @@
   },
   {
    "id": "connR",
+   "item": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
    "label": "Slider_Connector",
    "kind": "made",
    "x": 330,
@@ -73,6 +83,7 @@
   },
   {
    "id": "linkL",
+   "item": "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
    "label": "Middle_Link",
    "kind": "made",
    "x": -175,
@@ -83,6 +94,7 @@
   },
   {
    "id": "linkR",
+   "item": "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
    "label": "Middle_Link",
    "kind": "made",
    "x": 175,
@@ -93,6 +105,7 @@
   },
   {
    "id": "fbL",
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
    "label": "Finger_Base",
    "kind": "made",
    "x": -330,
@@ -103,6 +116,7 @@
   },
   {
    "id": "fbR",
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
    "label": "Finger_Base",
    "kind": "made",
    "x": 330,
@@ -113,6 +127,7 @@
   },
   {
    "id": "fmL",
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
    "label": "Finger_Middle_Layer",
    "kind": "made",
    "x": -330,
@@ -123,6 +138,7 @@
   },
   {
    "id": "fmR",
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
    "label": "Finger_Middle_Layer",
    "kind": "made",
    "x": 330,
@@ -133,6 +149,7 @@
   },
   {
    "id": "fL",
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_:2",
    "label": "Finger_",
    "kind": "made",
    "x": -330,
@@ -143,6 +160,7 @@
   },
   {
    "id": "fR",
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_:1",
    "label": "Finger_",
    "kind": "made",
    "x": 330,
@@ -152,7 +170,7 @@
    "source": "geometry"
   },
   {
-   "id": "pCR",
+   "id": "pcranklinkR",
    "label": "右曲柄轴系",
    "kind": "pivot",
    "x": 80,
@@ -160,27 +178,27 @@
    "step": 5,
    "members": [
     {
+     "label": "零部件4",
+     "role": "带法兰的铜衬套；压入曲柄（已确认）"
+    },
+    {
      "label": "5909K1",
-     "role": "滚针轴承的滚动体组件（滚针保持架）"
+     "role": "滚针轴承的滚动体组件（推力滚针保持架）"
     },
     {
      "label": "MSB04-10",
      "role": "台阶螺钉，作转轴"
     },
     {
-     "label": "零部件4",
-     "role": "带法兰的铜衬套，压入曲柄或连接件"
-    },
-    {
-     "label": "有效力矩型六角普通螺母 ISO 7040 - M3",
+     "label": "ISO 7040 - M3",
      "role": "防松螺母"
     }
    ],
-   "role": "轴系：销轴、滚针保持架、铜衬套和防松螺母共用一根轴线，构成曲柄与连杆之间的转动副",
-   "source": "manual"
+   "role": "轴系：销轴、推力滚针保持架、铜衬套和防松螺母共用一根轴线，构成两个零件之间的转动副。由同轴圆柱面自动识别。",
+   "source": "geometry"
   },
   {
-   "id": "pCL",
+   "id": "pcranklinkL",
    "label": "左曲柄轴系",
    "kind": "pivot",
    "x": -80,
@@ -188,55 +206,27 @@
    "step": 5,
    "members": [
     {
-     "label": "5909K1",
-     "role": "滚针轴承的滚动体组件（滚针保持架）"
+     "label": "零部件4",
+     "role": "带法兰的铜衬套；压入曲柄（已确认）"
     },
     {
      "label": "MSB04-10",
      "role": "台阶螺钉，作转轴"
     },
     {
-     "label": "零部件4",
-     "role": "带法兰的铜衬套，压入曲柄或连接件"
-    },
-    {
-     "label": "有效力矩型六角普通螺母 ISO 7040 - M3",
-     "role": "防松螺母"
-    }
-   ],
-   "role": "轴系：销轴、滚针保持架、铜衬套和防松螺母共用一根轴线，构成曲柄与连杆之间的转动副",
-   "source": "manual"
-  },
-  {
-   "id": "pSR",
-   "label": "右连接件轴系",
-   "kind": "pivot",
-   "x": 260,
-   "y": 285,
-   "step": 5,
-   "members": [
-    {
      "label": "5909K1",
-     "role": "滚针轴承的滚动体组件（滚针保持架）"
+     "role": "滚针轴承的滚动体组件（推力滚针保持架）"
     },
     {
-     "label": "MSB04-10",
-     "role": "台阶螺钉，作转轴"
-    },
-    {
-     "label": "零部件4",
-     "role": "带法兰的铜衬套，压入曲柄或连接件"
-    },
-    {
-     "label": "有效力矩型六角普通螺母 ISO 7040 - M3",
+     "label": "ISO 7040 - M3",
      "role": "防松螺母"
     }
    ],
-   "role": "轴系：销轴、滚针保持架、铜衬套和防松螺母共用一根轴线，构成连杆与连接件之间的转动副",
-   "source": "manual"
+   "role": "轴系：销轴、推力滚针保持架、铜衬套和防松螺母共用一根轴线，构成两个零件之间的转动副。由同轴圆柱面自动识别。",
+   "source": "geometry"
   },
   {
-   "id": "pSL",
+   "id": "pconnLlinkL",
    "label": "左连接件轴系",
    "kind": "pivot",
    "x": -260,
@@ -244,24 +234,52 @@
    "step": 5,
    "members": [
     {
+     "label": "MSB04-10",
+     "role": "台阶螺钉，作转轴"
+    },
+    {
+     "label": "零部件4",
+     "role": "带法兰的铜衬套；压入左连接件（已确认）"
+    },
+    {
      "label": "5909K1",
-     "role": "滚针轴承的滚动体组件（滚针保持架）"
+     "role": "滚针轴承的滚动体组件（推力滚针保持架）"
+    },
+    {
+     "label": "ISO 7040 - M3",
+     "role": "防松螺母"
+    }
+   ],
+   "role": "轴系：销轴、推力滚针保持架、铜衬套和防松螺母共用一根轴线，构成两个零件之间的转动副。由同轴圆柱面自动识别。",
+   "source": "geometry"
+  },
+  {
+   "id": "pconnRlinkR",
+   "label": "右连接件轴系",
+   "kind": "pivot",
+   "x": 260,
+   "y": 285,
+   "step": 5,
+   "members": [
+    {
+     "label": "零部件4",
+     "role": "带法兰的铜衬套；压入右连接件（已确认）"
     },
     {
      "label": "MSB04-10",
      "role": "台阶螺钉，作转轴"
     },
     {
-     "label": "零部件4",
-     "role": "带法兰的铜衬套，压入曲柄或连接件"
+     "label": "5909K1",
+     "role": "滚针轴承的滚动体组件（推力滚针保持架）"
     },
     {
-     "label": "有效力矩型六角普通螺母 ISO 7040 - M3",
+     "label": "ISO 7040 - M3",
      "role": "防松螺母"
     }
    ],
-   "role": "轴系：销轴、滚针保持架、铜衬套和防松螺母共用一根轴线，构成连杆与连接件之间的转动副",
-   "source": "manual"
+   "role": "轴系：销轴、推力滚针保持架、铜衬套和防松螺母共用一根轴线，构成两个零件之间的转动副。由同轴圆柱面自动识别。",
+   "source": "geometry"
   }
  ],
  "edges": [
@@ -274,6 +292,13 @@
    "source": "geometry"
   },
   {
+   "type": "prismatic",
+   "a": "connR",
+   "b": "railA",
+   "label": "随滑块沿导轨移动",
+   "source": "geometry"
+  },
+  {
    "type": "fastened",
    "a": "connR",
    "b": "railB",
@@ -282,6 +307,13 @@
    "source": "geometry"
   },
   {
+   "type": "prismatic",
+   "a": "connR",
+   "b": "railB",
+   "label": "随滑块沿导轨移动",
+   "source": "geometry"
+  },
+  {
    "type": "fastened",
    "a": "connL",
    "b": "railB",
@@ -290,6 +322,13 @@
    "source": "geometry"
   },
   {
+   "type": "prismatic",
+   "a": "connL",
+   "b": "railB",
+   "label": "随滑块沿导轨移动",
+   "source": "geometry"
+  },
+  {
    "type": "fastened",
    "a": "connL",
    "b": "railA",
@@ -298,25 +337,32 @@
    "source": "geometry"
   },
   {
-   "type": "fastened",
-   "a": "base",
+   "type": "prismatic",
+   "a": "connL",
    "b": "railA",
+   "label": "随滑块沿导轨移动",
+   "source": "geometry"
+  },
+  {
+   "type": "fastened",
+   "a": "railA",
+   "b": "base",
    "label": "3 × M2×12",
    "count": 3,
    "source": "geometry"
   },
   {
    "type": "fastened",
-   "a": "base",
-   "b": "railB",
+   "a": "railB",
+   "b": "base",
    "label": "2 × M2×12",
    "count": 2,
    "source": "geometry"
   },
   {
    "type": "fastened",
-   "a": "base",
-   "b": "servo",
+   "a": "servo",
+   "b": "base",
    "label": "4 × M4×10",
    "count": 4,
    "source": "geometry"
@@ -325,7 +371,7 @@
    "type": "fastened",
    "a": "connL",
    "b": "fbL",
-   "label": "2 × M3 防松螺母 + 2 × M3×12 + 2 × M3×16 + 2 × M3×20",
+   "label": "2 × ISO 7040 - M3 + 2 × M3×12 + 2 × M3×20 + 2 × M3×16",
    "count": 8,
    "source": "geometry"
   },
@@ -333,7 +379,7 @@
    "type": "fastened",
    "a": "connR",
    "b": "fbR",
-   "label": "2 × M3 防松螺母 + 2 × M3×12 + 2 × M3×16 + 2 × M3×20",
+   "label": "2 × ISO 7040 - M3 + 2 × M3×12 + 2 × M3×20 + 2 × M3×16",
    "count": 8,
    "source": "geometry"
   },
@@ -347,131 +393,103 @@
   },
   {
    "type": "fastened",
-   "a": "fbL",
-   "b": "fmL",
-   "label": "5 × M3 螺母 + 2 × M3×10 + 3 × M3×12",
+   "a": "fmL",
+   "b": "fbL",
+   "label": "2 × M3×10 + 3 × M3×12 + 5 × 六角普通螺母 ISO 4032 - M3",
    "count": 10,
    "source": "geometry"
   },
   {
    "type": "fastened",
-   "a": "fbR",
-   "b": "fmR",
-   "label": "5 × M3 螺母 + 2 × M3×10 + 3 × M3×12",
+   "a": "fmR",
+   "b": "fbR",
+   "label": "2 × M3×10 + 3 × M3×12 + 5 × 六角普通螺母 ISO 4032 - M3",
    "count": 10,
    "source": "geometry"
   },
   {
    "type": "revolute",
-   "a": "servo",
-   "b": "crank",
-   "label": "舵机输出轴，主动转动副",
-   "source": "manual"
-  },
-  {
-   "type": "prismatic",
-   "a": "connL",
-   "b": "railA",
-   "label": "滑块沿导轨 A 移动",
-   "source": "manual"
-  },
-  {
-   "type": "prismatic",
-   "a": "connL",
-   "b": "railB",
-   "label": "滑块沿导轨 B 移动",
-   "source": "manual"
-  },
-  {
-   "type": "prismatic",
-   "a": "connR",
-   "b": "railA",
-   "label": "滑块沿导轨 A 移动",
-   "source": "manual"
-  },
-  {
-   "type": "prismatic",
-   "a": "connR",
-   "b": "railB",
-   "label": "滑块沿导轨 B 移动",
-   "source": "manual"
-  },
-  {
-   "type": "revolute",
-   "a": "pCR",
+   "a": "pcranklinkR",
    "b": "crank",
    "label": "转动副（轴系）",
-   "source": "manual"
+   "source": "geometry"
   },
   {
    "type": "revolute",
-   "a": "pCR",
+   "a": "pcranklinkR",
    "b": "linkR",
    "label": "转动副（轴系）",
-   "source": "manual"
+   "source": "geometry"
   },
   {
    "type": "revolute",
-   "a": "pCL",
+   "a": "pcranklinkL",
    "b": "crank",
    "label": "转动副（轴系）",
-   "source": "manual"
+   "source": "geometry"
   },
   {
    "type": "revolute",
-   "a": "pCL",
+   "a": "pcranklinkL",
    "b": "linkL",
    "label": "转动副（轴系）",
-   "source": "manual"
+   "source": "geometry"
   },
   {
    "type": "revolute",
-   "a": "pSR",
-   "b": "linkR",
-   "label": "转动副（轴系）",
-   "source": "manual"
-  },
-  {
-   "type": "revolute",
-   "a": "pSR",
-   "b": "connR",
-   "label": "转动副（轴系）",
-   "source": "manual"
-  },
-  {
-   "type": "revolute",
-   "a": "pSL",
-   "b": "linkL",
-   "label": "转动副（轴系）",
-   "source": "manual"
-  },
-  {
-   "type": "revolute",
-   "a": "pSL",
+   "a": "pconnLlinkL",
    "b": "connL",
    "label": "转动副（轴系）",
-   "source": "manual"
+   "source": "geometry"
+  },
+  {
+   "type": "revolute",
+   "a": "pconnLlinkL",
+   "b": "linkL",
+   "label": "转动副（轴系）",
+   "source": "geometry"
+  },
+  {
+   "type": "revolute",
+   "a": "pconnRlinkR",
+   "b": "connR",
+   "label": "转动副（轴系）",
+   "source": "geometry"
+  },
+  {
+   "type": "revolute",
+   "a": "pconnRlinkR",
+   "b": "linkR",
+   "label": "转动副（轴系）",
+   "source": "geometry"
+  },
+  {
+   "type": "contact",
+   "a": "servo",
+   "b": "railB",
+   "label": "只有面接触，没有紧固件",
+   "source": "geometry"
   },
   {
    "type": "bonded",
    "a": "fmL",
    "b": "fL",
    "label": "胶粘（计划）：外层是软的高摩擦接触层，粘在中间层上",
-   "source": "manual"
+   "source": "annotation"
   },
   {
    "type": "bonded",
    "a": "fmR",
    "b": "fR",
    "label": "胶粘（计划）：外层是软的高摩擦接触层，粘在中间层上",
-   "source": "manual"
+   "source": "annotation"
   },
   {
-   "type": "contact",
-   "a": "railB",
-   "b": "servo",
-   "label": "只有面接触，没有紧固件",
-   "source": "geometry"
+   "type": "revolute",
+   "a": "servo",
+   "b": "crank",
+   "label": "舵机输出轴，主动转动副（CAD 里没有舵盘，来自项目标注）",
+   "source": "annotation"
   }
  ],
  "reference": [
@@ -503,12 +521,20 @@
   [
    6,
    "Finger_Base",
-   "在主体上装"
+   "在连杆之后：否则连接件轴系的螺母只能用钳子夹"
   ],
   [
    7,
    "Finger_Middle_Layer",
    "同上"
   ]
- ]
+ ],
+ "counts": {
+  "threaded": 14,
+  "prismatic": 4,
+  "press": 4,
+  "revolute": 5,
+  "contact": 1,
+  "bonded": 2
+ }
 }
