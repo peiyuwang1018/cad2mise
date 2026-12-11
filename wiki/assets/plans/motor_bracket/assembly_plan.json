@@ -1,0 +1,325 @@
+{
+  "schema": "cad2mise/assembly_plan",
+  "version": "0.1",
+  "units": "mm",
+  "source": {
+    "file": "motor_bracket.step",
+    "sha256": "9e69ac78120811e972f2022972a3497f7d9c822fd620e3bab2b449170bee2daa"
+  },
+  "base": "bracket",
+  "items": [
+    {
+      "id": "bracket",
+      "label": "bracket",
+      "kind": "made",
+      "parts": [
+        "bracket"
+      ],
+      "touches": [
+        "ISO 4762 - M3 x 8:1",
+        "ISO 4762 - M3 x 8:2",
+        "ISO 4762 - M3 x 8:3",
+        "ISO 4762 - M3 x 8:4",
+        "motor"
+      ]
+    },
+    {
+      "id": "motor",
+      "label": "motor",
+      "kind": "made",
+      "parts": [
+        "motor"
+      ],
+      "free_directions": [
+        "+y"
+      ],
+      "removal_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "touches": [
+        "GT2 pulley 20T",
+        "ISO 4762 - M3 x 8:1",
+        "ISO 4762 - M3 x 8:2",
+        "ISO 4762 - M3 x 8:3",
+        "ISO 4762 - M3 x 8:4",
+        "bracket"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 8:1",
+      "label": "ISO 4762 - M3 x 8",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 8:1"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 8.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "touches": [
+        "bracket",
+        "motor"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 8:2",
+      "label": "ISO 4762 - M3 x 8",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 8:2"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 8.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "touches": [
+        "bracket",
+        "motor"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 8:3",
+      "label": "ISO 4762 - M3 x 8",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 8:3"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 8.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "touches": [
+        "bracket",
+        "motor"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 8:4",
+      "label": "ISO 4762 - M3 x 8",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 8:4"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 8.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "touches": [
+        "bracket",
+        "motor"
+      ]
+    },
+    {
+      "id": "GT2 pulley 20T",
+      "label": "GT2 pulley 20T",
+      "kind": "made",
+      "parts": [
+        "GT2 pulley 20T"
+      ],
+      "free_directions": [
+        "-y"
+      ],
+      "removal_direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "touches": [
+        "motor"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "before": "bracket",
+      "after": "ISO 4762 - M3 x 8:4",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 8 goes in after bracket: it fastens bracket.",
+        "zh": "ISO 4762 - M3 x 8 要在 bracket 之后装：它用来固定 bracket。"
+      }
+    },
+    {
+      "before": "bracket",
+      "after": "ISO 4762 - M3 x 8:2",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 8 goes in after bracket: it fastens bracket.",
+        "zh": "ISO 4762 - M3 x 8 要在 bracket 之后装：它用来固定 bracket。"
+      }
+    },
+    {
+      "before": "bracket",
+      "after": "ISO 4762 - M3 x 8:1",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 8 goes in after bracket: it fastens bracket.",
+        "zh": "ISO 4762 - M3 x 8 要在 bracket 之后装：它用来固定 bracket。"
+      }
+    },
+    {
+      "before": "bracket",
+      "after": "ISO 4762 - M3 x 8:3",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 8 goes in after bracket: it fastens bracket.",
+        "zh": "ISO 4762 - M3 x 8 要在 bracket 之后装：它用来固定 bracket。"
+      }
+    },
+    {
+      "before": "motor",
+      "after": "GT2 pulley 20T",
+      "kind": "support",
+      "text": {
+        "en": "GT2 pulley 20T goes in after motor: motor is the only part it rests on.",
+        "zh": "GT2 pulley 20T 要在 motor 之后装：motor 是它唯一的支撑。"
+      }
+    },
+    {
+      "before": "motor",
+      "after": "ISO 4762 - M3 x 8:4",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 8 goes in after motor: it fastens motor.",
+        "zh": "ISO 4762 - M3 x 8 要在 motor 之后装：它用来固定 motor。"
+      }
+    },
+    {
+      "before": "motor",
+      "after": "ISO 4762 - M3 x 8:2",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 8 goes in after motor: it fastens motor.",
+        "zh": "ISO 4762 - M3 x 8 要在 motor 之后装：它用来固定 motor。"
+      }
+    },
+    {
+      "before": "motor",
+      "after": "ISO 4762 - M3 x 8:1",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 8 goes in after motor: it fastens motor.",
+        "zh": "ISO 4762 - M3 x 8 要在 motor 之后装：它用来固定 motor。"
+      }
+    },
+    {
+      "before": "motor",
+      "after": "ISO 4762 - M3 x 8:3",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 8 goes in after motor: it fastens motor.",
+        "zh": "ISO 4762 - M3 x 8 要在 motor 之后装：它用来固定 motor。"
+      }
+    }
+  ],
+  "order": [
+    [
+      "bracket",
+      "motor"
+    ],
+    [
+      "motor",
+      "GT2 pulley 20T"
+    ],
+    [
+      "motor",
+      "ISO 4762 - M3 x 8:4"
+    ],
+    [
+      "motor",
+      "ISO 4762 - M3 x 8:2"
+    ],
+    [
+      "motor",
+      "ISO 4762 - M3 x 8:1"
+    ],
+    [
+      "motor",
+      "ISO 4762 - M3 x 8:3"
+    ]
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "item": "bracket",
+      "label": "bracket",
+      "fasteners": [],
+      "tools": [],
+      "after": [],
+      "text": {
+        "en": "Place bracket as the base.",
+        "zh": "放好基件 bracket。"
+      }
+    },
+    {
+      "index": 2,
+      "item": "motor",
+      "label": "motor",
+      "fasteners": [
+        "ISO 4762 - M3 x 8:1",
+        "ISO 4762 - M3 x 8:2",
+        "ISO 4762 - M3 x 8:3",
+        "ISO 4762 - M3 x 8:4"
+      ],
+      "tools": [
+        "hex key 2.5 mm"
+      ],
+      "after": [
+        1
+      ],
+      "text": {
+        "en": "Fit motor, then fasten with 4 × ISO 4762 - M3 x 8 (hex key 2.5 mm).",
+        "zh": "装上 motor，再用 4 × ISO 4762 - M3 x 8 固定 (hex key 2.5 mm)。"
+      }
+    },
+    {
+      "index": 3,
+      "item": "GT2 pulley 20T",
+      "label": "GT2 pulley 20T",
+      "fasteners": [],
+      "tools": [],
+      "after": [
+        2
+      ],
+      "text": {
+        "en": "Fit GT2 pulley 20T.",
+        "zh": "装上 GT2 pulley 20T。"
+      }
+    }
+  ],
+  "warnings": []
+}

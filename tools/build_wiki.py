@@ -17,6 +17,7 @@ Page front matter (YAML between --- lines):
     nav_order  order in the sidebar
     summary    one sentence under the title, also used by search and the home cards
     math       true to load Temml for $$ … $$
+    The 3D step player is embedded with an iframe (see main()); it needs http, not file://.
     Figures are HTML: flowcharts with <div class="flow"> (see assets/flow.js), drawings with
     <!-- include: assets/tutorials/x.svg --> which inlines the SVG markup into the page.
     widget     list of extra scripts under assets/ to load (e.g. a data file and an interactive figure)
@@ -111,6 +112,10 @@ def main() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
+    # the step player from viewer/ (single source), embedded in pages with
+    # <iframe class="viewer-embed" src="assets/viewer/index.html?dir=../plans/NAME/">; plans live in wiki/assets/plans/
+    (OUT / "assets/viewer").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "viewer/index.html", OUT / "assets/viewer/index.html")
     (OUT / ".nojekyll").write_text("")
 
     env = Environment(loader=FileSystemLoader(SRC / "templates"), autoescape=False, trim_blocks=True, lstrip_blocks=True)

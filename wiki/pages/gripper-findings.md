@@ -35,6 +35,13 @@ cad2mise local/remibot_simplified_with_gripper.step -o local/out \
 
 ## 2. 现象 {#symptoms}
 
+下面是 0.1 版在夹爪上算出的计划，可以直接在页面里逐步查看。
+
+<figure class="tfig">
+<iframe class="viewer-embed" src="assets/viewer/index.html?dir=../plans/gripper-v01/" title="0.1 版夹爪计划的分步播放器" loading="lazy"></iframe>
+<figcaption><b>交互.</b> 0.1 版的 27 步。点一下画面后用 ← / → 切换步骤，拖动旋转，滚轮缩放。第 3–4 步是悬空的滑块连接件，第 5–6 步是沿轴向插入的导轨，右侧面板底部是 5 条警告。这是旧算法的结果，0.2 的规划器实现后，这里会换成新的计划并保留旧的作对照。</figcaption>
+</figure>
+
 ### 2.1 零件悬在空中 {#floating}
 
 <figure class="tfig narrow">
@@ -125,7 +132,7 @@ cad2mise local/remibot_simplified_with_gripper.step -o local/out \
 | 零件 | 作用 | 0.1 的识别 |
 | --- | --- | --- |
 | `5909K1` | 滚针轴承的滚动体组件（滚针保持架） | 外购件 ✓，但不知道它属于轴系 |
-| `零部件4` | 带法兰的铜衬套 | 自制件 ✗ |
+| `零部件4` | 带法兰的铜衬套，压入曲柄和连接件（12-11 确认） | 自制件 ✗ |
 | `MSB04-10` | 台阶螺钉，作连杆的转轴 | 外购件，不知道它是销轴 |
 
 这份答案带来三点修正：

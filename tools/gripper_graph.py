@@ -51,7 +51,7 @@ PIVOTS = {
     "pSR": ("右连接件轴系", "linkR", "connR", ("x", "max"), 260, 285),
     "pSL": ("左连接件轴系", "linkL", "connL", ("x", "min"), -260, 285),
 }
-ROLES = {"5909K1": "滚针轴承的滚动体组件（滚针保持架）", "零部件4": "带法兰的铜衬套",
+ROLES = {"5909K1": "滚针轴承的滚动体组件（滚针保持架）", "零部件4": "带法兰的铜衬套，压入曲柄或连接件",
          "MSB04-10": "台阶螺钉，作转轴", "ISO 7040": "防松螺母"}
 # Kinematic joints (hand annotation): type, a, b, note.
 JOINTS = [

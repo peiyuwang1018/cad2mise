@@ -89,6 +89,8 @@ python3 -m http.server 8000
 | 只看已装部分 | 取消勾选“显示未装的零件” |
 | 中英文 | 右上角 EN / 中 |
 
+手册里也嵌了同一个播放器：[0.1 流程总览 §5](pipeline.html#outputs) 是箱体例子，[夹爪测试 §2](gripper-findings.html#symptoms) 是夹爪。手册页面要通过网址或本地网页服务器打开，播放器才能读到模型；直接双击 `site/index.html` 时，这两个播放器会提示打不开。
+
 颜色：橙色是当前步骤，灰蓝是自制件，浅黄是外购件，深灰是紧固件，半透明是还没装的零件。用完在服务器窗口按 `Ctrl + C` 关掉。
 
 ## 5. 在夹爪上运行 {#gripper}
@@ -129,7 +131,7 @@ python tools/build_wiki.py
 open site/index.html
 ```
 
-`site/` 在 `.gitignore` 里，不会提交到 `main`。页面只用相对链接，直接双击打开就能看。
+`site/` 在 `.gitignore` 里，不会提交到 `main`。页面只用相对链接，直接双击打开就能看；但嵌入的 3D 播放器需要网页服务器：`python -m http.server -d site 8001`，然后打开 <http://localhost:8001/>。
 
 发布：
 

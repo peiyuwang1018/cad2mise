@@ -81,6 +81,11 @@ summary: 当前版本从 STEP 到计划的五个环节：读取装配树、把�
 4. **分步。** 每个非紧固件一步；紧固件并入它所依赖的零件里最后装的那一个的步骤。
 5. **拆卸校验。** 把顺序倒过来逐个拆，检查每个零件能否沿直线拆出，记下第一个可行方向，作为播放器里零件飞入的方向（优先 $$+z$$）。拆不出的零件写进警告。
 
+<figure class="tfig">
+<iframe class="viewer-embed" src="assets/viewer/index.html?dir=../plans/housing_example/" title="箱体例子的分步播放器" loading="lazy"></iframe>
+<figcaption><b>交互.</b> 箱体例子的计划，由下表的 <code>assembly_plan.json</code> 和 <code>model.glb</code> 驱动。第 3 步端盖和螺钉从上方飞入，右侧“为什么在这一步”是阻挡约束的理由；第 4 步铭牌只依赖第 1 步。</figcaption>
+</figure>
+
 | 文件 | 内容 |
 | --- | --- |
 | `parts.json` | 每个零件实例：id、装配路径、尺寸、体积、所属的项 |
