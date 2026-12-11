@@ -31,10 +31,14 @@
       <nav aria-label="手册章节">
         <a class="nav-item" href="index.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="nav-text">首页</span></a>
         <details class="nav-group" data-section="start-here" data-theme="start-here" open>
-          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="group-name">从这里开始</span><span class="group-count" aria-label="1 页">1</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="group-name">从这里开始</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
           <a class="nav-item" data-chapter href="quick-start.html" title="快速开始">
             <span class="nav-emoji" aria-hidden="true">🚀</span>
             <span class="nav-text">快速开始</span>
+          </a>
+          <a class="nav-item" data-chapter href="player.html" title="分步播放器">
+            <span class="nav-emoji" aria-hidden="true">▶️</span>
+            <span class="nav-text">分步播放器</span>
           </a>
         </details>
         <details class="nav-group" data-section="method" data-theme="method" open>
@@ -80,7 +84,7 @@
       <div class="top-right">
       <nav class="sections" aria-label="手册分区">        <div class="section-menu">
           <a class="section-tab" href="quick-start.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span>从这里开始</span><span class="tab-chevron" aria-hidden="true"></span></a>
-          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a></div></div>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a><a class="panel-link" href="player.html"><span aria-hidden="true">▶️</span><span>分步播放器</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="pipeline.html" aria-current="true"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>方法</span><span class="tab-chevron" aria-hidden="true"></span></a>
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a></div></div>
@@ -238,7 +242,7 @@
 </ol>
 <figure class="tfig">
 <iframe class="viewer-embed" src="assets/viewer/index.html?dir=../plans/housing_example/" title="箱体例子的分步播放器" loading="lazy"></iframe>
-<figcaption><b>交互.</b> 箱体例子的计划，由下表的 <code>assembly_plan.json</code> 和 <code>model.glb</code> 驱动。第 3 步端盖和螺钉从上方飞入，右侧“为什么在这一步”是阻挡约束的理由；第 4 步铭牌只依赖第 1 步。</figcaption>
+<figcaption><b>交互.</b> 箱体例子的计划，由下表的 <code>assembly_plan.json</code> 和 <code>model.glb</code> 驱动。第 3 步端盖和螺钉从上方飞入，右侧“为什么在这一步”是阻挡约束的理由；第 4 步铭牌只依赖第 1 步。 <a href="player.html">在播放器页面查看</a>，或<a href="assets/viewer/index.html?dir=../plans/housing_example/">全屏打开</a>。</figcaption>
 </figure>
 
 <table>

@@ -30,10 +30,14 @@
       <nav aria-label="手册章节">
         <a class="nav-item" href="index.html" aria-current="page"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="nav-text">首页</span></a>
         <details class="nav-group" data-section="start-here" data-theme="start-here" open>
-          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="group-name">从这里开始</span><span class="group-count" aria-label="1 页">1</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="group-name">从这里开始</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
           <a class="nav-item" data-chapter href="quick-start.html" title="快速开始">
             <span class="nav-emoji" aria-hidden="true">🚀</span>
             <span class="nav-text">快速开始</span>
+          </a>
+          <a class="nav-item" data-chapter href="player.html" title="分步播放器">
+            <span class="nav-emoji" aria-hidden="true">▶️</span>
+            <span class="nav-text">分步播放器</span>
           </a>
         </details>
         <details class="nav-group" data-section="method" data-theme="method" open>
@@ -79,7 +83,7 @@
       <div class="top-right">
       <nav class="sections" aria-label="手册分区">        <div class="section-menu">
           <a class="section-tab" href="quick-start.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span>从这里开始</span><span class="tab-chevron" aria-hidden="true"></span></a>
-          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a></div></div>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a><a class="panel-link" href="player.html"><span aria-hidden="true">▶️</span><span>分步播放器</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="pipeline.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>方法</span><span class="tab-chevron" aria-hidden="true"></span></a>
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a></div></div>
@@ -101,7 +105,7 @@
             <span class="hero-subtitle">装配规划手册</span>
           </h1>
           <p class="hero-lead"><span>cad2mise 读入一个 STEP 装配体，为没见过这个产品的装配者准备好 mise en place：零件之间的先后约束、分步计划、每一步的工具，以及每条约束的理由。它是 Remibot 协作装配演示的离线部分。</span></p>
-          <div class="actions"><a class="button primary" href="quick-start.html"><span class="btn-emoji" aria-hidden="true">🚀</span>快速开始&nbsp;→</a><a class="button" href="design-v02.html"><span class="btn-emoji" aria-hidden="true">💡</span>0.2 设计</a><a class="button" href="roadmap-log.html"><span class="btn-emoji" aria-hidden="true">📅</span>工作日志</a></div>
+          <div class="actions"><a class="button primary" href="quick-start.html"><span class="btn-emoji" aria-hidden="true">🚀</span>快速开始&nbsp;→</a><a class="button" href="player.html"><span class="btn-emoji" aria-hidden="true">▶️</span>分步播放器</a><a class="button" href="design-v02.html"><span class="btn-emoji" aria-hidden="true">💡</span>0.2 设计</a></div>
         </div>
         <figure class="assembly hero-shot">
           <img src="assets/viewer-housing-step3.png" width="1220" height="720" alt="分步播放器：箱体例子第 3 步，端盖和四颗螺钉从上方飞入，右侧面板列出这一步的说明、工具和先后约束的理由">
@@ -124,9 +128,9 @@
         <div class="home-head"><h2 id="handbook-guides">手册目录</h2></div>
         <div class="section-cards">
           <div class="section-card" data-theme="start-here">
-            <a class="section-card-head" href="quick-start.html"><span class="section-card-icon"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span><strong>从这里开始</strong><span class="section-card-count">1</span></a>
+            <a class="section-card-head" href="quick-start.html"><span class="section-card-icon"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span><strong>从这里开始</strong><span class="section-card-count">2</span></a>
             <p>安装、在测试件上跑一次、在浏览器里逐步查看计划。</p>
-            <div class="section-chips"><a href="quick-start.html" title="安装 cad2mise，跑通测试，在三个测试装配体和夹爪上生成计划，并在浏览器里逐步查看。命令都在 macOS 的终端里执行，每一步说明它做了什么、应该看到什么。"><span aria-hidden="true">🚀</span>快速开始</a></div>
+            <div class="section-chips"><a href="quick-start.html" title="安装 cad2mise，跑通测试，在三个测试装配体和夹爪上生成计划，并在浏览器里逐步查看。命令都在 macOS 的终端里执行，每一步说明它做了什么、应该看到什么。"><span aria-hidden="true">🚀</span>快速开始</a><a href="player.html" title="在手册里直接查看 cad2mise 生成的分步计划：零件沿拆出方向飞入，右侧是每一步的说明、工具和先后约束的理由。可以在几个示例之间切换。"><span aria-hidden="true">▶️</span>分步播放器</a></div>
           </div>
           <div class="section-card" data-theme="method">
             <a class="section-card-head" href="pipeline.html"><span class="section-card-icon"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><strong>方法参考</strong><span class="section-card-count">1</span></a>
