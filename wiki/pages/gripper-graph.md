@@ -22,7 +22,7 @@ summary: 把 Remibot 夹爪画成一张关系图：节点是零件、外购单�
 | 仅接触 | 几何：接触但没有别的连接 |
 | 图上的位置、每一步的说明、标准答案 | 手写，只用于展示和评价 |
 
-生成方式：先运行 `cad2mise ... --config eval/gripper/config.yaml` 得到 `graph.json`，再用 `tools/gripper_graph.py` 转成本页的数据。
+生成方式：先运行 `cad2mise ... --config eval/gripper/config.yaml` 得到 `graph.json`，再用 `tools/gripper_graph.py` 转成本页的数据。在终端里逐条查看：`python tools/show_graph.py local/out`。
 
 ### 0.1 自动识别和手工标注的对比 {#compare}
 
