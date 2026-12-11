@@ -110,12 +110,33 @@ cad2mise local/remibot_simplified_with_gripper.step -o local/out \
 
 ## 6. 修改这份手册 {#wiki}
 
-手册的源文件在 `wiki/pages/*.md`，构建脚本把它们生成到 `docs/`：
+手册网址：<https://peiyuwang1018.github.io/cad2mise/>。源文件在 `main` 分支的 `wiki/`，网页发布在 `gh-pages` 分支。
+
+| 文件 | 内容 |
+| --- | --- |
+| `wiki/pages/*.md` | 每一页的正文，开头是标题、分区、侧栏顺序等信息 |
+| `wiki/data/labels.yml`、`icons.yml` | 界面文字、分区名称、每页的图标 |
+| `wiki/templates/page.html` | 页面模板 |
+| `wiki/assets/` | 样式、脚本、图片 |
+| `tools/build_wiki.py` | 把上面的文件生成为网页，输出到 `site/` |
+| `tools/publish_wiki.sh` | 生成网页，并把它作为一个新提交放到 `gh-pages` 分支 |
+
+本地预览：
 
 ```bash
 pip install jinja2 markdown pygments pyyaml    # 第一次需要
 python tools/build_wiki.py
-open docs/index.html
+open site/index.html
 ```
 
-`docs/` 里的页面只用相对链接，直接双击打开就能看。GitHub Pages 从 `main` 分支的 `docs/` 文件夹发布。改了 `wiki/` 里的东西以后，要重新运行构建脚本，并把 `docs/` 一起提交。
+`site/` 在 `.gitignore` 里，不会提交到 `main`。页面只用相对链接，直接双击打开就能看。
+
+发布：
+
+```bash
+git add wiki tools && git commit -m "Handbook: ..."   # 先提交源文件
+tools/publish_wiki.sh                                 # 生成网页，提交到 gh-pages
+git push origin main gh-pages
+```
+
+`publish_wiki.sh` 不会切换分支，也不会动你正在改的文件：它把 `site/` 的内容直接写成 `gh-pages` 上的一个新提交。推送后一两分钟，网页就会更新。

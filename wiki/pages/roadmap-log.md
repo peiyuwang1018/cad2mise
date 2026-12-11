@@ -15,11 +15,15 @@ summary: cad2mise 各版本要做的事和当前状态，以及按日期记录�
 | 0.1 | STEP 读取；紧固件与外购单元；方向阻挡；五条先后规则；三个答案已知的测试 | <span class="tag done">完成 12-08</span> |
 | 0.1 | 浏览器分步播放器 | <span class="tag done">完成 12-09</span> |
 | 0.1 | 在夹爪上测试，找出问题 | <span class="tag done">完成 12-11</span> |
-| 0.2 | 夹爪标准答案和评价脚本 | <span class="tag open">等夹爪装配顺序</span> |
+| 0.2 | 夹爪标准答案 | <span class="tag done">完成 12-11</span> |
+| 0.2 | 评价脚本；0.1 基线 | <span class="tag plan">计划</span> |
+| 0.2 | 多层关系图（配合、运动、外部空间）与检查器接口 | <span class="tag plan">计划</span> |
 | 0.2 | 首选装入方向、紧固件归属、基件朝向 | <span class="tag plan">计划</span> |
 | 0.2 | 拆卸束搜索；连通性；安装稳定性 | <span class="tag plan">计划</span> |
 | 0.2 | 模块识别与装配树；播放器支持模块 | <span class="tag plan">计划</span> |
-| 0.2 | 组件配方：线轨、销轴、舵机 | <span class="tag plan">计划</span> |
+| 0.2 | 组件配方：线轨、轴系、舵机 | <span class="tag plan">计划</span> |
+| 0.2 | 安装位形：闭环闭合、工具可达时的位形搜索 | <span class="tag plan">计划</span> |
+| 研究 | LLM 规划器 + 检查器反馈，与规则搜索对比 | <span class="tag open">讨论中</span> |
 | 0.3 | 可见性检查点；易错件（易混紧固件、镜像件） | <span class="tag plan">计划</span> |
 | 0.3 | 与 Assemble Them All / ASAP 对接，在它们的基准上评估 | <span class="tag plan">计划</span> |
 | 手册 | 英文版；理论教程（方向阻挡、AND/OR 图、稳定性） | <span class="tag plan">计划</span> |
@@ -33,6 +37,12 @@ summary: cad2mise 各版本要做的事和当前状态，以及按日期记录�
 **结论：** 这些都不是单独的 bug。0.1 的偏序只记录几何上必须的先后关系，拓扑排序在并列时只看体积，连接件比导轨大，被排在了前面，导轨于是只剩轴向这一个方向。0.2 要补上经验层（首选方向、紧固件归属、组件配方）和物理层（连通、稳定、活动件），并把规划改成拆卸搜索。在夹爪数据上验证了首选方向的效果：两根导轨都排到了连接件、曲柄和手指基座之前；唯一的矛盾出现在两片 `Finger_Middle_Layer` 之间，正是需要子装配体的地方。
 
 详细记录：[夹爪测试](gripper-findings.html)、[0.2 设计](design-v02.html)。同一天建立了这份手册，样式与 Remibot 手册一致，主题色换成黄色。
+
+下午根据实际装配经验确定了夹爪的标准答案和零件作用（`5909K1` 是滚针保持架，`零部件4` 是带法兰的铜衬套），见[夹爪测试 §5](gripper-findings.html#reference)。
+
+**结论（下午）：** 目标是找到可行而合理的顺序，不求最优。两侧手指在主体上逐层装，不需要预先组成模块；首选方向分析里两片中间层的矛盾来自首选方向判错，不是缺少子装配体。问题要分四层看：空间、配合、运动、外部工具空间；有的零件只能在机构的特定位形下安装。是否引入 LLM 作为规划器还在讨论，共同的基础是多层关系图和检查器接口（[0.2 设计 §11](design-v02.html#graph)）。
+
+傍晚把这一轮读到的资料整理成[参考资料](references.html)页：GOPR-CAD、CADMate、Timmermann 的博士论文、von Arx 等人的人工装配计划生成，以及经典和物理仿真规划的工作。其中 von Arx 等人的目标与本项目最接近，要优先读全文。手册改为发布在 `gh-pages` 分支，网址 <https://peiyuwang1018.github.io/cad2mise/>；Remibot 手册的协作装配演示页、项目看板和参考页加上了指向本仓库和本手册的链接。
 
 ### 2026-12-09 · 分步播放器；第一次跑夹爪 {#log-1209}
 

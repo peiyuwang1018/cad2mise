@@ -100,7 +100,7 @@ pytest
 
 ## 手册
 
-手册在 `docs/` 文件夹，由 `wiki/` 里的源文件用 `python tools/build_wiki.py` 生成，直接双击 `docs/index.html` 就能打开。内容包括快速开始、0.1 流程总览、夹爪测试、0.2 设计和按日期记录的工作日志。目前只有中文，英文版随后补上。
+手册网址：<https://peiyuwang1018.github.io/cad2mise/>。内容包括快速开始、0.1 流程总览、夹爪测试、0.2 设计、参考资料和按日期记录的工作日志，目前只有中文，英文版随后补上。源文件在 `wiki/`；`python tools/build_wiki.py` 生成到 `site/`，`tools/publish_wiki.sh` 把生成结果提交到 `gh-pages` 分支。
 
 ## 许可
 

@@ -125,9 +125,10 @@ The analysis and the design are in the handbook (below).
 
 ## Handbook
 
-The handbook is in `docs/` (built from `wiki/` with `python tools/build_wiki.py`; it opens straight
-from disk). It covers a quick start, the 0.1 pipeline, the gripper findings, the 0.2 design and a
-dated work log. Chinese for now; English to follow.
+The handbook is at <https://peiyuwang1018.github.io/cad2mise/>: quick start, the 0.1 pipeline, the
+gripper findings, the 0.2 design, references and a dated work log (Chinese for now; English to
+follow). Its sources are in `wiki/`; `python tools/build_wiki.py` builds it into `site/`, and
+`tools/publish_wiki.sh` commits the build to the `gh-pages` branch.
 
 ## Licence
 

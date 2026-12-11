@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Build the cad2mise wiki: wiki/pages/*.md -> docs/*.html.
+"""Build the cad2mise wiki: wiki/pages/*.md -> site/*.html.
 
 The pages share the layout and styles of the Remibot handbook (sidebar, section tabs, outline,
 search, copy buttons, Temml maths), rebuilt without Jekyll so the site also opens straight from
-disk. Every link is relative, so docs/index.html works on file:// and on GitHub Pages alike.
+disk. Every link is relative, so site/index.html works on file:// and on GitHub Pages alike.
 
-    python tools/build_wiki.py          # writes docs/
-    open docs/index.html                # or: python -m http.server -d docs 8001
+    python tools/build_wiki.py          # writes site/ (not committed on main)
+    open site/index.html                # or: python -m http.server -d site 8001
+    tools/publish_wiki.sh               # builds and commits site/ to the gh-pages branch
 
 Page front matter (YAML between --- lines):
     key        translation key, also the file name (key.html); `home` for the start page
@@ -37,7 +38,7 @@ from pygments.lexers import TextLexer, get_lexer_by_name
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "wiki"
-OUT = ROOT / "docs"
+OUT = ROOT / "site"
 REPO = "https://github.com/peiyuwang1018/cad2mise"
 
 FENCE = re.compile(r"^(?P<indent>[ \t]*)```(?P<lang>[\w+-]*)[^\n]*\n(?P<code>.*?)^(?P=indent)```[ \t]*$", re.M | re.S)
@@ -93,6 +94,9 @@ def render_markdown(body: str) -> str:
 
 
 def main() -> int:
+    global OUT
+    if len(sys.argv) > 2 and sys.argv[1] == "--out":
+        OUT = Path(sys.argv[2]).resolve()
     labels = yaml.safe_load((SRC / "data/labels.yml").read_text(encoding="utf-8"))
     icons = yaml.safe_load((SRC / "data/icons.yml").read_text(encoding="utf-8"))
     pages = [read_page(p) for p in sorted((SRC / "pages").glob("*.md"))]
@@ -137,7 +141,7 @@ def main() -> int:
                                "html": "" if page["key"] == "home" else page["html"]})
 
     (OUT / "assets/search-index.js").write_text("window.SEARCH_INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print(f"built {len(pages)} pages -> {OUT.relative_to(ROOT)}/")
+    print(f"built {len(pages)} pages -> {OUT}")
     return 0
 
 

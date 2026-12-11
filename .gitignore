@@ -5,6 +5,7 @@ __pycache__/
 dist/
 build/
 out/
+site/
 tests/fixtures/out/
 
 # Local CAD, never committed: real assemblies often contain vendor models (McMaster, Misumi, HIWIN, ...)
