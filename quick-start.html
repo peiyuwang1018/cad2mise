@@ -194,6 +194,7 @@ python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class=
 </tr>
 </tbody>
 </table>
+<p>手册里也嵌了同一个播放器：<a href="pipeline.html#outputs">0.1 流程总览 §5</a> 是箱体例子，<a href="gripper-findings.html#symptoms">夹爪测试 §2</a> 是夹爪。手册页面要通过网址或本地网页服务器打开，播放器才能读到模型；直接双击 <code>site/index.html</code> 时，这两个播放器会提示打不开。</p>
 <p>颜色：橙色是当前步骤，灰蓝是自制件，浅黄是外购件，深灰是紧固件，半透明是还没装的零件。用完在服务器窗口按 <code>Ctrl + C</code> 关掉。</p>
 <h2 id="gripper">5. 在夹爪上运行</h2>
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nb">local</span>
@@ -265,7 +266,7 @@ cad2mise<span class="w"> </span>local/remibot_simplified_with_gripper.step<span 
 python<span class="w"> </span>tools/build_wiki.py
 open<span class="w"> </span>site/index.html
 </code></pre></div></div>
-<p><code>site/</code> 在 <code>.gitignore</code> 里，不会提交到 <code>main</code>。页面只用相对链接，直接双击打开就能看。</p>
+<p><code>site/</code> 在 <code>.gitignore</code> 里，不会提交到 <code>main</code>。页面只用相对链接，直接双击打开就能看；但嵌入的 3D 播放器需要网页服务器：<code>python -m http.server -d site 8001</code>，然后打开 <a href="http://localhost:8001/">http://localhost:8001/</a>。</p>
 <p>发布：</p>
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git<span class="w"> </span>add<span class="w"> </span>wiki<span class="w"> </span>tools<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Handbook: ..."</span><span class="w">   </span><span class="c1"># 先提交源文件</span>
 tools/publish_wiki.sh<span class="w">                                 </span><span class="c1"># 生成网页，提交到 gh-pages</span>

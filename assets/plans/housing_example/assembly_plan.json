@@ -1,0 +1,426 @@
+{
+  "schema": "cad2mise/assembly_plan",
+  "version": "0.1",
+  "units": "mm",
+  "source": {
+    "file": "housing_example.step",
+    "sha256": "94bcbf2b1a96fc1bd7d1f488ff7dbba234a3434a61d27613144873c8008ca25f"
+  },
+  "base": "housing",
+  "items": [
+    {
+      "id": "housing",
+      "label": "housing",
+      "kind": "made",
+      "parts": [
+        "housing"
+      ],
+      "touches": [
+        "ISO 4762 - M3 x 10:1",
+        "ISO 4762 - M3 x 12:1",
+        "ISO 4762 - M3 x 12:2",
+        "ISO 4762 - M3 x 12:3",
+        "ISO 4762 - M3 x 12:4",
+        "bearing",
+        "end_cap",
+        "plate"
+      ]
+    },
+    {
+      "id": "bearing",
+      "label": "bearing",
+      "kind": "purchased",
+      "parts": [
+        "bearing"
+      ],
+      "free_directions": [],
+      "removal_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "touches": [
+        "end_cap",
+        "housing"
+      ]
+    },
+    {
+      "id": "end_cap",
+      "label": "end_cap",
+      "kind": "made",
+      "parts": [
+        "end_cap"
+      ],
+      "free_directions": [
+        "+x",
+        "-x",
+        "+y",
+        "-y",
+        "+z"
+      ],
+      "removal_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "touches": [
+        "ISO 4762 - M3 x 12:1",
+        "ISO 4762 - M3 x 12:2",
+        "ISO 4762 - M3 x 12:3",
+        "ISO 4762 - M3 x 12:4",
+        "bearing",
+        "housing"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 12:1",
+      "label": "ISO 4762 - M3 x 12",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 12:1"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 12.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "touches": [
+        "end_cap",
+        "housing"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 12:2",
+      "label": "ISO 4762 - M3 x 12",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 12:2"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 12.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "touches": [
+        "end_cap",
+        "housing"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 12:3",
+      "label": "ISO 4762 - M3 x 12",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 12:3"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 12.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "touches": [
+        "end_cap",
+        "housing"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 12:4",
+      "label": "ISO 4762 - M3 x 12",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 12:4"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 12.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "touches": [
+        "end_cap",
+        "housing"
+      ]
+    },
+    {
+      "id": "ISO 4762 - M3 x 10:1",
+      "label": "ISO 4762 - M3 x 10",
+      "kind": "fastener",
+      "parts": [
+        "ISO 4762 - M3 x 10:1"
+      ],
+      "fastener": {
+        "type": "screw",
+        "thread": 3.0,
+        "length": 10.0,
+        "standard": "ISO 4762",
+        "tool": "hex key 2.5 mm"
+      },
+      "removal_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "touches": [
+        "housing",
+        "plate"
+      ]
+    },
+    {
+      "id": "plate",
+      "label": "plate",
+      "kind": "made",
+      "parts": [
+        "plate"
+      ],
+      "free_directions": [
+        "+x",
+        "+y",
+        "-y",
+        "+z",
+        "-z"
+      ],
+      "removal_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "touches": [
+        "ISO 4762 - M3 x 10:1",
+        "housing"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "before": "housing",
+      "after": "ISO 4762 - M3 x 12:2",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 12 goes in after housing: it fastens housing.",
+        "zh": "ISO 4762 - M3 x 12 要在 housing 之后装：它用来固定 housing。"
+      }
+    },
+    {
+      "before": "housing",
+      "after": "ISO 4762 - M3 x 12:1",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 12 goes in after housing: it fastens housing.",
+        "zh": "ISO 4762 - M3 x 12 要在 housing 之后装：它用来固定 housing。"
+      }
+    },
+    {
+      "before": "housing",
+      "after": "ISO 4762 - M3 x 12:4",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 12 goes in after housing: it fastens housing.",
+        "zh": "ISO 4762 - M3 x 12 要在 housing 之后装：它用来固定 housing。"
+      }
+    },
+    {
+      "before": "housing",
+      "after": "ISO 4762 - M3 x 12:3",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 12 goes in after housing: it fastens housing.",
+        "zh": "ISO 4762 - M3 x 12 要在 housing 之后装：它用来固定 housing。"
+      }
+    },
+    {
+      "before": "housing",
+      "after": "ISO 4762 - M3 x 10:1",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 10 goes in after housing: it fastens housing.",
+        "zh": "ISO 4762 - M3 x 10 要在 housing 之后装：它用来固定 housing。"
+      }
+    },
+    {
+      "before": "bearing",
+      "after": "end_cap",
+      "kind": "blocking",
+      "directions": [
+        "+z"
+      ],
+      "text": {
+        "en": "bearing goes in before end_cap: once end_cap is in place, it blocks bearing in every direction the base leaves open (+z).",
+        "zh": "bearing 要在 end_cap 之前装：end_cap 装上后，会挡住 bearing 在基件之外剩下的所有拆出方向（+z）。"
+      }
+    },
+    {
+      "before": "end_cap",
+      "after": "ISO 4762 - M3 x 12:2",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 12 goes in after end_cap: it fastens end_cap.",
+        "zh": "ISO 4762 - M3 x 12 要在 end_cap 之后装：它用来固定 end_cap。"
+      }
+    },
+    {
+      "before": "end_cap",
+      "after": "ISO 4762 - M3 x 12:1",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 12 goes in after end_cap: it fastens end_cap.",
+        "zh": "ISO 4762 - M3 x 12 要在 end_cap 之后装：它用来固定 end_cap。"
+      }
+    },
+    {
+      "before": "end_cap",
+      "after": "ISO 4762 - M3 x 12:4",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 12 goes in after end_cap: it fastens end_cap.",
+        "zh": "ISO 4762 - M3 x 12 要在 end_cap 之后装：它用来固定 end_cap。"
+      }
+    },
+    {
+      "before": "end_cap",
+      "after": "ISO 4762 - M3 x 12:3",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 12 goes in after end_cap: it fastens end_cap.",
+        "zh": "ISO 4762 - M3 x 12 要在 end_cap 之后装：它用来固定 end_cap。"
+      }
+    },
+    {
+      "before": "plate",
+      "after": "ISO 4762 - M3 x 10:1",
+      "kind": "fastener",
+      "text": {
+        "en": "ISO 4762 - M3 x 10 goes in after plate: it fastens plate.",
+        "zh": "ISO 4762 - M3 x 10 要在 plate 之后装：它用来固定 plate。"
+      }
+    }
+  ],
+  "order": [
+    [
+      "housing",
+      "bearing"
+    ],
+    [
+      "housing",
+      "plate"
+    ],
+    [
+      "bearing",
+      "end_cap"
+    ],
+    [
+      "end_cap",
+      "ISO 4762 - M3 x 12:2"
+    ],
+    [
+      "end_cap",
+      "ISO 4762 - M3 x 12:1"
+    ],
+    [
+      "end_cap",
+      "ISO 4762 - M3 x 12:4"
+    ],
+    [
+      "end_cap",
+      "ISO 4762 - M3 x 12:3"
+    ],
+    [
+      "plate",
+      "ISO 4762 - M3 x 10:1"
+    ]
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "item": "housing",
+      "label": "housing",
+      "fasteners": [],
+      "tools": [],
+      "after": [],
+      "text": {
+        "en": "Place housing as the base.",
+        "zh": "放好基件 housing。"
+      }
+    },
+    {
+      "index": 2,
+      "item": "bearing",
+      "label": "bearing",
+      "fasteners": [],
+      "tools": [],
+      "after": [
+        1
+      ],
+      "text": {
+        "en": "Fit bearing.",
+        "zh": "装上 bearing。"
+      }
+    },
+    {
+      "index": 3,
+      "item": "end_cap",
+      "label": "end_cap",
+      "fasteners": [
+        "ISO 4762 - M3 x 12:1",
+        "ISO 4762 - M3 x 12:2",
+        "ISO 4762 - M3 x 12:3",
+        "ISO 4762 - M3 x 12:4"
+      ],
+      "tools": [
+        "hex key 2.5 mm"
+      ],
+      "after": [
+        2
+      ],
+      "text": {
+        "en": "Fit end_cap, then fasten with 4 × ISO 4762 - M3 x 12 (hex key 2.5 mm).",
+        "zh": "装上 end_cap，再用 4 × ISO 4762 - M3 x 12 固定 (hex key 2.5 mm)。"
+      }
+    },
+    {
+      "index": 4,
+      "item": "plate",
+      "label": "plate",
+      "fasteners": [
+        "ISO 4762 - M3 x 10:1"
+      ],
+      "tools": [
+        "hex key 2.5 mm"
+      ],
+      "after": [
+        1
+      ],
+      "text": {
+        "en": "Fit plate, then fasten with 1 × ISO 4762 - M3 x 10 (hex key 2.5 mm).",
+        "zh": "装上 plate，再用 1 × ISO 4762 - M3 x 10 固定 (hex key 2.5 mm)。"
+      }
+    }
+  ],
+  "warnings": []
+}

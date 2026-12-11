@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cad2mise · step player</title>
+<style>
+  :root { --ink:#181b20; --muted:#5b6470; --line:#dfe4ea; --blue:#244d79; --wash:#f6f8fb; --accent:#d9731f; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font-family: Inter, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; color:var(--ink); }
+  body { display:grid; grid-template-columns: 1fr 380px; }
+  #view { position:relative; background: linear-gradient(#fbfcfd, #eef1f5); }
+  #view canvas { display:block; width:100%; height:100%; }
+  #legend { position:absolute; left:14px; bottom:12px; font-size:12px; color:var(--muted); display:flex; gap:14px; }
+  #legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  #hint { position:absolute; left:14px; top:12px; font-size:12px; color:var(--muted); }
+  aside { border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; background:#fff; }
+  header { padding:16px 18px 10px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0 0 2px; }
+  header .src { font-size:12px; color:var(--muted); word-break:break-all; }
+  .bar { display:flex; align-items:center; gap:6px; padding:10px 18px; border-bottom:1px solid var(--line); }
+  .bar button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; font-size:13px; }
+  .bar button:hover { border-color:var(--blue); color:var(--blue); }
+  .bar input[type=range] { flex:1; }
+  .bar .lang { margin-left:4px; }
+  main { padding:14px 18px; overflow:auto; flex:1; }
+  .count { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .step { font-size:17px; line-height:1.45; font-weight:600; margin:0 0 10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .chip { font-size:12px; border-radius:999px; padding:3px 9px; background:var(--wash); border:1px solid var(--line); }
+  .chip.tool { background:#fff4ea; border-color:#f1c9a5; color:#8a4a12; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:16px 0 6px; font-weight:650; }
+  ul { margin:0; padding-left:18px; } li { margin:4px 0; font-size:13.5px; line-height:1.5; }
+  .kind { font-size:11px; color:var(--blue); background:#eaf2fc; border-radius:4px; padding:1px 5px; margin-right:6px; }
+  .warn li { color:#8a4a12; font-size:12.5px; }
+  .empty { color:var(--muted); font-size:13px; }
+  label.ghost { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; margin-left:auto; }
+  #error { padding:24px; color:#a12; white-space:pre-wrap; font-size:13px; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="view">
+  <div id="hint"></div>
+  <div id="legend"><span><i style="background:#9fb3c8"></i><span data-t="made"></span></span><span><i style="background:#d8bd86"></i><span data-t="purchased"></span></span><span><i style="background:#6f7783"></i><span data-t="fastener"></span></span><span><i style="background:#d9731f"></i><span data-t="current"></span></span></div>
+</div>
+<aside>
+  <header><h1>cad2mise · <span data-t="title"></span></h1><div class="src" id="src"></div></header>
+  <div class="bar">
+    <button id="prev" title="←">◀</button>
+    <button id="play">▶︎</button>
+    <button id="next" title="→">▶</button>
+    <input id="slider" type="range" min="0" value="0">
+    <button id="lang" class="lang">EN</button>
+  </div>
+  <div class="bar"><label class="ghost"><input type="checkbox" id="ghost" checked><span data-t="ghost"></span></label></div>
+  <main id="panel"></main>
+</aside>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+
+const T = {
+  zh: { title:"分步播放", made:"自制件", purchased:"外购件", fastener:"紧固件", current:"当前步骤", ghost:"显示未装的零件（半透明）",
+        step:(i,n)=>`第 ${i} 步，共 ${n} 步`, after:"需先完成", why:"为什么在这一步", none:"这一步没有额外的先后约束。",
+        warnings:"警告", tools:"工具", hint:"拖动旋转 · 右键平移 · 滚轮缩放 · ←/→ 切换步骤",
+        kinds:{blocking:"阻挡", fastener:"紧固件", nut:"螺母", support:"支撑", tool:"工具"} },
+  en: { title:"step player", made:"made", purchased:"purchased", fastener:"fastener", current:"current step", ghost:"show parts not yet fitted (faded)",
+        step:(i,n)=>`Step ${i} of ${n}`, after:"after step", why:"Why this step comes here", none:"No further order constraint on this step.",
+        warnings:"Warnings", tools:"Tools", hint:"drag to rotate · right-drag to pan · wheel to zoom · ←/→ steps",
+        kinds:{blocking:"blocking", fastener:"fastener", nut:"nut", support:"support", tool:"tool"} },
+};
+let lang = "zh";
+const COLOURS = { made:0x9fb3c8, purchased:0xd8bd86, fastener:0x6f7783 };
+const ACCENT = 0xd9731f;
+
+const params = new URLSearchParams(location.search);
+const dir = (params.get("dir") || "../out/housing_example/").replace(/\/?$/, "/");
+document.getElementById("src").textContent = dir;
+
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(window.devicePixelRatio);
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 1e5);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c2cc, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(1, 2, 1.5); scene.add(sun);
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD z-up -> three y-up
+
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize);
+
+let plan, nodes = {}, kindOf = {}, stepOfItem = {}, current = 0, anim = null, playing = null, travel = 100;
+
+function material(kind, accent, ghost) {
+  return new THREE.MeshStandardMaterial({ color: accent ? ACCENT : COLOURS[kind], roughness:0.55, metalness:kind === "fastener" ? 0.4 : 0.05,
+    transparent: ghost, opacity: ghost ? 0.12 : 1, depthWrite: !ghost });
+}
+
+function show(k, animate = true) {
+  current = Math.max(0, Math.min(plan.steps.length - 1, k));
+  document.getElementById("slider").value = current;
+  const ghost = document.getElementById("ghost").checked;
+  const moving = [];
+  for (const [id, obj] of Object.entries(nodes)) {
+    const s = stepOfItem[id];
+    obj.position.set(0, 0, 0);
+    if (s < current) { obj.visible = true; obj.material = material(kindOf[id], false, false); }
+    else if (s === current) { obj.visible = true; obj.material = material(kindOf[id], true, false); moving.push(id); }
+    else { obj.visible = ghost; obj.material = material(kindOf[id], false, true); }
+  }
+  if (animate && current > 0) {
+    const t0 = performance.now();
+    anim = { t0, moving };
+  } else anim = null;
+  panel();
+}
+
+function tick(now) {
+  if (anim) {
+    const u = Math.min(1, (now - anim.t0) / 900), e = 1 - Math.pow(1 - u, 3);
+    for (const id of anim.moving) {
+      const d = plan._items[id].removal_direction;
+      if (d) nodes[id].position.set(d[0], d[1], d[2]).multiplyScalar(travel * (1 - e));
+    }
+    if (u >= 1) anim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+
+function esc(s) { return s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c])); }
+
+function panel() {
+  const t = T[lang], st = plan.steps[current], n = plan.steps.length;
+  const inStep = new Set([st.item, ...st.fasteners]);
+  // constraints that put this step after earlier ones; "fastens the base" adds nothing once the base is down
+  const why = plan.constraints.filter(c => inStep.has(c.after) && !inStep.has(c.before)
+                                       && !(c.kind === "fastener" && c.before === plan.base && st.item !== plan.base));
+  // one line per (kind, before label, after label): four screws do not need four lines
+  const seen = new Set(), lines = [];
+  for (const c of why) {
+    const key = c.kind + "|" + plan._items[c.before].label + "|" + plan._items[c.after].label;
+    if (seen.has(key)) continue; seen.add(key);
+    lines.push(`<li><span class="kind">${t.kinds[c.kind] || c.kind}</span>${esc(c.text[lang])}</li>`);
+  }
+  let html = `<div class="count">${t.step(current + 1, n)}</div><p class="step">${esc(st.text[lang])}</p><div class="chips">`;
+  for (const tool of st.tools) html += `<span class="chip tool">${esc(tool)}</span>`;
+  for (const a of st.after) html += `<span class="chip">${t.after} ${a}</span>`;
+  html += `</div><h2>${t.why}</h2>` + (lines.length ? `<ul>${lines.join("")}</ul>` : `<p class="empty">${t.none}</p>`);
+  if (plan.warnings.length) html += `<h2>${t.warnings}</h2><ul class="warn">${plan.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
+  document.getElementById("panel").innerHTML = html;
+  for (const el of document.querySelectorAll("[data-t]")) el.textContent = t[el.dataset.t];
+  document.getElementById("hint").textContent = t.hint;
+  document.getElementById("lang").textContent = lang === "zh" ? "EN" : "中";
+}
+
+async function main() {
+  plan = await (await fetch(dir + "assembly_plan.json")).json();
+  plan._items = Object.fromEntries(plan.items.map(it => [it.id, it]));
+  plan.steps.forEach((st, k) => { stepOfItem[st.item] = k; st.fasteners.forEach(f => stepOfItem[f] = k); });
+  const gltf = await new GLTFLoader().loadAsync(dir + "model.glb");
+  root.add(gltf.scene);
+  for (const it of plan.items) {
+    const obj = gltf.scene.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(it.id));
+    if (!obj) { console.warn("no node for", it.id); continue; }
+    const mesh = obj.isMesh ? obj : obj.getObjectByProperty("isMesh", true);
+    mesh.geometry.deleteAttribute("normal");
+    mesh.geometry = toCreasedNormals(mesh.geometry, Math.PI / 6);   // smooth cylinders, sharp CAD edges
+    nodes[it.id] = mesh; kindOf[it.id] = it.kind;
+  }
+  const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
+  travel = 0.7 * size.length();
+  controls.target.copy(centre);
+  camera.position.copy(centre).add(new THREE.Vector3(1, 0.8, 1.2).normalize().multiplyScalar(2.2 * size.length()));
+  const slider = document.getElementById("slider"); slider.max = plan.steps.length - 1;
+  slider.oninput = () => show(+slider.value);
+  document.getElementById("prev").onclick = () => show(current - 1, false);
+  document.getElementById("next").onclick = () => show(current + 1);
+  document.getElementById("ghost").onchange = () => show(current, false);
+  document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; panel(); };
+  document.getElementById("play").onclick = () => {
+    if (playing) { clearInterval(playing); playing = null; document.getElementById("play").textContent = "▶︎"; return; }
+    if (current >= plan.steps.length - 1) show(0, false);
+    document.getElementById("play").textContent = "❚❚";
+    playing = setInterval(() => { if (current >= plan.steps.length - 1) document.getElementById("play").click(); else show(current + 1); }, 1800);
+  };
+  window.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(current + 1); if (e.key === "ArrowLeft") show(current - 1, false); });
+  resize();
+  show(0, false);
+  requestAnimationFrame(tick);
+}
+main().catch(err => {
+  document.getElementById("panel").innerHTML = `<div id="error">${esc(String(err))}\n\n${location.protocol === "file:" ?
+    "Open this page through a local server, e.g. `python -m http.server` in the repository, then http://localhost:8000/viewer/" :
+    "Check that ?dir= points to a folder with assembly_plan.json and model.glb (written by cad2mise -o)."}</div>`;
+});
+</script>
+</body>
+</html>

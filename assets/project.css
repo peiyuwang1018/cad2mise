@@ -466,3 +466,7 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
 @media (max-width: 760px) { .prose .flow { overflow-x: auto; grid-template-columns: repeat(var(--cols, 4), minmax(150px, 1fr)); } }
 /* Drawings inlined as SVG markup (<!-- include: ... -->) */
 .prose .tfig > svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+/* Embedded step player (viewer/index.html) */
+.prose .viewer-embed { display: block; width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 8px; background: #f6f8fb; }
+.prose .viewer-hint { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 760px) { .prose .viewer-embed { height: 80vh; } }
