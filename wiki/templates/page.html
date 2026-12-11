@@ -26,6 +26,7 @@
   <script src="{{ root }}assets/search-index.js?v={{ built }}" defer></script>
   <script src="{{ root }}assets/portal.js" defer></script>
   <script src="{{ root }}assets/handbook.js?v={{ built }}" defer></script>
+  {% if '<div class="flow"' in page.html %}<script src="{{ root }}assets/flow.js?v={{ built }}" defer></script>{% endif %}
   {% for w in (page.widget or []) %}<script src="{{ root }}assets/{{ w }}?v={{ built }}" defer></script>
   {% endfor %}
 </head>

@@ -17,6 +17,8 @@ Page front matter (YAML between --- lines):
     nav_order  order in the sidebar
     summary    one sentence under the title, also used by search and the home cards
     math       true to load Temml for $$ … $$
+    Figures are HTML: flowcharts with <div class="flow"> (see assets/flow.js), drawings with
+    <!-- include: assets/tutorials/x.svg --> which inlines the SVG markup into the page.
     widget     list of extra scripts under assets/ to load (e.g. a data file and an interactive figure)
 A display equation has its opening and closing $$ on lines of their own; anything else is inline.
 """
@@ -84,6 +86,8 @@ def render_markdown(body: str) -> str:
                                          f'<pre class="highlight"><code>{inner}</code></pre></div></div>')
 
     body = FENCE.sub(code, body)
+    # <!-- include: assets/x.svg --> puts the file's markup into the page (figures stay HTML/SVG, not images)
+    body = re.sub(r"<!-- include: (\S+) -->", lambda m: stash(re.sub(r"<\?xml[^>]*\?>\s*", "", (SRC / m.group(1)).read_text(encoding="utf-8")).strip()), body)
     body = DISPLAY.sub(lambda m: "\n" + stash("\\[" + html.escape(m.group("tex").strip(), quote=False) + "\\]") + "\n", body)
     body = INLINE.sub(lambda m: stash("\\(" + html.escape(m.group("tex").strip(), quote=False) + "\\)"), body)
     out = markdown.markdown(body, extensions=["extra", "sane_lists", "smarty"],

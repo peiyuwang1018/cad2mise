@@ -19,8 +19,20 @@ summary: 当前版本从 STEP 到计划的五个环节：读取装配树、把�
 | 输出 | `export.py` | `parts.json`、`assembly_plan.json`、`model.glb` |
 
 <figure class="tfig">
-<img src="assets/tutorials/pipeline-v01_CN.svg" alt="0.1 的流程图：STEP、读取装配树、归成项、方向阻挡、五条先后规则；然后去环与传递约简、拓扑排序、分步、拆卸校验、输出。拓扑排序和分步两个框标成橙色，下面写着夹爪测试暴露的问题。">
-<figcaption><b>图 1.</b> 0.1 的流程。前四步算出带理由的两两约束，后四步把约束变成步骤。橙色的两步是夹爪测试中出问题的地方（<a href="gripper-findings.html#causes">夹爪测试 §3</a>）；0.2 的正向规划见 <a href="design-v02.html#search">0.2 设计 §2</a>。</figcaption>
+<div class="flow" style="--cols:5" data-edges="step -> read; read -> items; items -> block; block -> rules; rules -> cyc; cyc -> topo; topo -> steps; steps -> check; check -> out">
+<div class="fnode io" data-id="step" style="grid-area:1/1" data-note="一个 STEP 装配体文件。可以用 --only 只取其中一个子装配体。"><b>STEP</b><span>装配体文件</span></div>
+<div class="fnode" data-id="read" style="grid-area:1/2" data-note="用 OpenCascade 的 XCAF 接口遍历装配树，累乘每一层的位姿，把零件划分成三角网格，并记下所有圆柱面的轴线（孔、轴、销）。见 §1。"><b>1 读取装配树</b><span>零件、位姿、网格、孔轴</span><code>step_io.py</code></div>
+<div class="fnode" data-id="items" style="grid-area:1/3" data-note="把零件归成“项”：按标准号认出紧固件并给出所需扳手；被 --unit 匹配且互相接触的零件合成一个外购单元；其余是自制件。见 §2。"><b>2 归成项</b><span>紧固件 · 外购单元 · 自制件</span><code>semantics.py</code></div>
+<div class="fnode" data-id="block" style="grid-area:1/4" data-note="对每个项和每个候选方向（6 个坐标方向加孔轴），用表面采样点发射线，判断它沿这个方向移动会不会撞上别的项。采样点先往内收 0.25 mm，避免重合曲面被误判。见 §3。"><b>3 方向阻挡</b><span>B<sub>d</sub>(i, j)，射线检测</span><code>blocking.py</code></div>
+<div class="fnode" data-id="rules" style="grid-area:1/5" data-note="阻挡、紧固件、螺母、支撑、工具五条规则，每条约束都带一句中英文理由。见 §4。"><b>4 五条先后规则</b><span>每条约束带理由</span><code>plan.py</code></div>
+<div class="fnode" data-id="cyc" style="grid-area:2/5" data-note="规则之间可能互相矛盾形成循环：找出强连通分量，把其中的约束整组丢掉并写进警告；再去掉能由别的约束推出的边，剩下的是偏序。"><b>5 去环 + 传递约简</b><span>剩下的是偏序</span></div>
+<div class="fnode warn" data-id="topo" style="grid-area:2/4" data-note="对偏序做一次拓扑排序，并列时非紧固件优先、体积大的优先。偏序里只有“必须”的先后关系，所以连接件可以排在导轨前面，悬空。夹爪测试 §3.1。"><b>6 拓扑排序</b><span>并列时按体积挑</span></div>
+<div class="fnode warn" data-id="steps" style="grid-area:2/3" data-note="每个非紧固件一步；紧固件并入它所接触的零件里最后装的那个的步骤。所以连接件的 M2×6 跟着导轨走了，手指叠层一步十几颗螺钉。夹爪测试 §3.3。"><b>7 分步</b><span>紧固件挂在最后一个依赖上</span></div>
+<div class="fnode" data-id="check" style="grid-area:2/2" data-note="把顺序倒过来逐个拆，检查每个零件能否沿直线拆出，记下第一个可行方向（优先 +z），作为播放器里零件飞入的方向。拆不出的写进警告。"><b>8 拆卸校验</b><span>记下拆出方向</span></div>
+<div class="fnode io" data-id="out" style="grid-area:2/1" data-note="parts.json（零件表）、assembly_plan.json（项、约束、偏序、步骤、警告）、model.glb（播放器用的模型）。见 §5。"><b>输出</b><span>计划、零件表、模型</span></div>
+<p class="flow-note">把鼠标移到某一步上查看说明。前四步算出带理由的两两约束，后四步把约束变成步骤；橙色两步是夹爪测试中出问题的地方。</p>
+</div>
+<figcaption><b>图 1.</b> 0.1 的流程。先算出所有两两约束再排序，所以“已装部分连成一体、不会掉”这类对状态的要求无法表达（<a href="gripper-findings.html#causes">夹爪测试 §3</a>）。0.2 的正向规划见 <a href="design-v02.html#search">0.2 设计 §2</a>。</figcaption>
 </figure>
 
 原理部分（方向阻挡、偏序、为什么不能只给一条顺序）写在 Remibot 手册的[协作装配演示 §3](https://peiyuwang1018.github.io/remibot/guides/assembly-demo_CN/#algorithm)。本页只说明代码怎样实现。

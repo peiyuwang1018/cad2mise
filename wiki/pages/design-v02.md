@@ -39,8 +39,18 @@ summary: 0.1 只回答“几何上能不能装进去”。0.2 要回答“人会
 几何和物理检查决定一个动作**能不能做**，经验只决定在能做的动作里**先做哪个**。经验条目写错了，计划会变得别扭，但不会给出装不上的步骤。
 
 <figure class="tfig">
-<img src="assets/tutorials/planner-layers_CN.svg" alt="0.2 的结构：STEP 经过零件与特征提取，进入正向搜索；搜索中每个动作先过几何和物理两层硬约束，再按经验代价排序；输出装配树。下方的经验知识库同时向特征提取和代价提供条目。">
-<figcaption><b>图 1.</b> 0.2 的结构。蓝色实线框是硬约束，不满足的动作直接剪掉；黄色虚线框是代价，只影响排序。经验知识库里的每条条目都会在讲解里被引用，人可以看到某一步“为什么这样装”。</figcaption>
+<div class="flow" style="--cols:4; --gap-y:16px" data-edges="step -> feat; feat -> phys; phys -> tree; kb -> feat; kb -> soft">
+<div class="fzone" style="grid-area:1/3/4/4"><span>搜索中的每个动作</span></div>
+<div class="fnode io" data-id="step" style="grid-area:2/1" data-note="一个 STEP 装配体文件。"><b>STEP</b><span>装配体</span></div>
+<div class="fnode" data-id="feat" style="grid-area:1/2/4/3" data-note="从几何得到的事实：哪些零件接触、哪颗螺钉压住谁拧进谁、哪些零件共用一根轴线、候选方向有哪些。0.1 已有前两项的一部分。"><b>零件与特征</b><span>项：零件、紧固件、外购单元</span><span>接触图</span><span>夹紧：螺钉压住谁、拧进谁</span><span>候选方向：坐标轴 + 孔轴</span><code>step_io · semantics</code></div>
+<div class="fnode hard" data-id="geo" style="grid-area:1/3" data-note="不满足就直接剪掉这个动作。方向阻挡（0.1 已有）加上连通性检查。"><span class="tag plan">几何 · 硬约束</span><span>沿方向放得进去；装后连成一体</span></div>
+<div class="fnode hard" data-id="phys" style="grid-area:2/3" data-note="不满足就直接剪掉，或者标为需要人扶。§5。"><span class="tag plan">物理 · 硬约束</span><span>不会掉；活动件位置有交代</span></div>
+<div class="fnode soft" data-id="soft" style="grid-area:3/3" data-note="只影响先做哪个，不决定能不能做。经验条目写错了，计划会别扭，但不会给出装不上的步骤。§7。"><span class="tag open">经验 · 代价</span><span>首选方向、连贯、翻面、紧固件归属</span></div>
+<div class="fnode io" data-id="tree" style="grid-area:1/4/4/5" data-note="模块和总装步骤；每步的放入方向和工具；每条决定都能追溯到一项几何检查或一条经验条目，讲解由这些记录生成。"><b>装配树</b><span>模块与总装步骤</span><span>每步的方向、工具</span><span>每条决定的理由</span><code>assembly_plan.json</code></div>
+<div class="fnode key" data-id="kb" style="grid-area:4/2/5/4" data-note="可读、可改、可追溯。通用规则对所有装配体成立；配方只对某类标准件成立；人确认过的结果写回项目配置。以后可以由视觉语言模型提议、人确认（§9）。"><b>经验知识库</b><span>通用规则：首选方向、紧固件归属、基件朝向 · 配方：导轨、轴系、舵机</span></div>
+<p class="flow-note">把鼠标移到方框上查看说明。蓝框是硬约束，不满足的动作直接剪掉；黄色虚线框是代价，只影响排序。</p>
+</div>
+<figcaption><b>图 1.</b> 0.2 的结构。每条经验条目都会在讲解里被引用，人可以看到某一步“为什么这样装”。</figcaption>
 </figure>
 
 ## 2. 规划：正着装（12-11 确定） {#search}
@@ -58,8 +68,19 @@ summary: 0.1 只回答“几何上能不能装进去”。0.2 要回答“人会
 12-11 确定采用**正着装**。主要理由是在线引导：人不按计划装时，系统要从“现在实际装好了哪些”往下规划，这本身就是正向的，离线和在线可以共用一个规划器。
 
 <figure class="tfig">
-<img src="assets/tutorials/planner-forward_CN.svg" alt="正向规划的流程：关系图和经验条目输入；循环中，状态交给规划器提出候选动作，检查器判断能否执行，不通过时把原因返回规划器，通过时执行动作、更新状态并记下理由；全部装完后倒着拆一遍做最终校验，输出计划 v2；在线时从实际状态回到同一个循环。">
-<figcaption><b>图 2.</b> 正向规划的流程。规划器只提出候选动作，能不能做由检查器决定；规则规划器和 LLM 规划器用的是同一个检查器。全部装完后再倒着拆一遍，作为对死胡同和遗漏的最终检查。</figcaption>
+<div class="flow" style="--cols:4" data-edges="kb -> state; state -> planner; planner -> checker; checker => exec | 通过; checker ~> planner | 不通过：原因返回 | right; exec -> state | 还有没装的; exec -> final | 全部装完 | down; final -> plan; plan -> online">
+<div class="fzone" style="grid-area:1/2/3/4"><span>正着装：每一步从当前状态往前选一个动作</span></div>
+<div class="fnode key" data-id="kb" style="grid-area:1/1" data-note="离线算一次：接触、配合、运动和工具空间四层关系（§11.1），以及首选方向、紧固件归属等通用规则和导轨、轴系、舵机等配方（§3、§4、§6）。"><b>关系图 + 经验条目</b><span>四层关系 · 规则 · 配方</span></div>
+<div class="fnode" data-id="state" style="grid-area:1/2" data-note="已装的项 S、机构位形 q（滑块位置、舵机角度）、基件朝哪面朝上。起点是只有基件；在线时是相机看到的实际状态。"><b>状态 (S, q, 朝向)</b><span>起点：只有基件</span></div>
+<div class="fnode" data-id="planner" style="grid-area:1/3" data-note="提出几个候选动作：放入零件、穿入销轴、拧紧、调整位形、装入模块。规则规划器沿关系图往外扩展并按代价排序；LLM 规划器读关系图，每个动作附理由。"><b>规划器</b><span>规则 / LLM：提出候选动作</span></div>
+<div class="fnode hard" data-id="checker" style="grid-area:2/3" data-note="确定性的检查（§2.1）：沿方向放得进去、已装部分连成一体、不会掉、工具够得到、不会把还没装的零件堵死。不通过时给出具体原因，例如“沿 −y 被滑块连接件挡住”。"><b>检查器</b><span>放得进 · 连成一体 · 不会掉 · 够得到 · 不堵死</span></div>
+<div class="fnode" data-id="exec" style="grid-area:2/2" data-note="执行通过检查的动作，更新状态，并记下这一步的理由：引用了哪条关系、哪条经验条目、哪项检查。这些记录就是给装配者看的讲解。"><b>执行动作</b><span>更新状态，记下理由</span></div>
+<div class="fnode" data-id="final" style="grid-area:3/2" data-note="全部装完后，把计划倒着拆一遍：每个零件都要能沿记录的方向拆出。这是对死胡同和遗漏的最终检查，失败时回溯。"><b>最终校验</b><span>倒着拆一遍</span></div>
+<div class="fnode io" data-id="plan" style="grid-area:3/3" data-note="偏序加模块；每一步写清动作、方向、位形、工具和理由。没有先后关系的支路可以并行，左右相同的模块复用一份计划。"><b>计划 v2</b><span>偏序 + 模块 + 理由</span></div>
+<div class="fnode io" data-id="online" style="grid-area:3/4" data-note="演示时，人偏离计划，系统就从实际装好的状态回到同一个循环继续规划。这是选择正着装的主要理由。"><b>在线</b><span>从实际状态继续规划</span></div>
+<p class="flow-note">把鼠标移到方框上查看说明。规划器只提出动作，能不能做由检查器决定；规则规划器和 LLM 规划器共用同一个检查器。</p>
+</div>
+<figcaption><b>图 2.</b> 正向规划的流程。橙色虚线是检查不通过时的反馈，绿色是通过。</figcaption>
 </figure>
 
 ### 2.1 一步能不能做 {#feasible}
@@ -120,7 +141,7 @@ $$
 意思是：$$j$$ 装上以后，$$i$$ 就不能再按正常方式放进去了，所以 $$i$$ 应当先装。这条关系不是几何上必须的（$$i$$ 也许还能从别的方向勉强塞进去），所以作为强代价而不是硬约束：违反一次，代价加 $$w_{\text{pref}}$$。
 
 <figure class="tfig">
-<img src="assets/tutorials/rail-preferred-direction_CN.svg" alt="左：0.1 的结果，连接件悬空先装，导轨沿轴线从侧面推进来。右：0.2 的预期，导轨连同滑块沿螺钉轴线放到基件上，拧导轨螺钉，再装连接件并拧 M2×6。右下写着：连接件挡住了导轨唯一的首选方向，所以导轨先于连接件。">
+<!-- include: assets/tutorials/rail-preferred-direction_CN.svg -->
 <figcaption><b>图 3.</b> 夹爪导轨的例子。导轨被 2 颗 M2×12 压在舵机座上，钉头朝 CAD 的 $$-y$$，所以 $$D^\ast_{\text{导轨}}=\{-y\}$$。连接件骑在滑块上，正好挡住这个方向，于是得到 导轨 $$\prec_{\text{pref}}$$ 连接件。在夹爪数据上验证过，见<a href="gripper-findings.html#check">夹爪测试 §4</a>。</figcaption>
 </figure>
 
