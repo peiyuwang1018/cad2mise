@@ -13,7 +13,7 @@
   <script src="assets/math.js" defer></script>  <script src="assets/search-index.js?v=2026-12-11" defer></script>
   <script src="assets/portal.js" defer></script>
   <script src="assets/handbook.js?v=2026-12-11" defer></script>
-</head>
+<script src="assets/flow.js?v=2026-12-11" defer></script></head>
 <body data-home="false" data-root="">
 <a class="skip" href="#main">跳至正文</a>
 <div class="shell">
@@ -170,8 +170,18 @@
 </ol>
 <p>几何和物理检查决定一个动作<strong>能不能做</strong>，经验只决定在能做的动作里<strong>先做哪个</strong>。经验条目写错了，计划会变得别扭，但不会给出装不上的步骤。</p>
 <figure class="tfig">
-<img src="assets/tutorials/planner-layers_CN.svg" alt="0.2 的结构：STEP 经过零件与特征提取，进入正向搜索；搜索中每个动作先过几何和物理两层硬约束，再按经验代价排序；输出装配树。下方的经验知识库同时向特征提取和代价提供条目。">
-<figcaption><b>图 1.</b> 0.2 的结构。蓝色实线框是硬约束，不满足的动作直接剪掉；黄色虚线框是代价，只影响排序。经验知识库里的每条条目都会在讲解里被引用，人可以看到某一步“为什么这样装”。</figcaption>
+<div class="flow" style="--cols:4; --gap-y:16px" data-edges="step -> feat; feat -> phys; phys -> tree; kb -> feat; kb -> soft">
+<div class="fzone" style="grid-area:1/3/4/4"><span>搜索中的每个动作</span></div>
+<div class="fnode io" data-id="step" style="grid-area:2/1" data-note="一个 STEP 装配体文件。"><b>STEP</b><span>装配体</span></div>
+<div class="fnode" data-id="feat" style="grid-area:1/2/4/3" data-note="从几何得到的事实：哪些零件接触、哪颗螺钉压住谁拧进谁、哪些零件共用一根轴线、候选方向有哪些。0.1 已有前两项的一部分。"><b>零件与特征</b><span>项：零件、紧固件、外购单元</span><span>接触图</span><span>夹紧：螺钉压住谁、拧进谁</span><span>候选方向：坐标轴 + 孔轴</span><code>step_io · semantics</code></div>
+<div class="fnode hard" data-id="geo" style="grid-area:1/3" data-note="不满足就直接剪掉这个动作。方向阻挡（0.1 已有）加上连通性检查。"><span class="tag plan">几何 · 硬约束</span><span>沿方向放得进去；装后连成一体</span></div>
+<div class="fnode hard" data-id="phys" style="grid-area:2/3" data-note="不满足就直接剪掉，或者标为需要人扶。§5。"><span class="tag plan">物理 · 硬约束</span><span>不会掉；活动件位置有交代</span></div>
+<div class="fnode soft" data-id="soft" style="grid-area:3/3" data-note="只影响先做哪个，不决定能不能做。经验条目写错了，计划会别扭，但不会给出装不上的步骤。§7。"><span class="tag open">经验 · 代价</span><span>首选方向、连贯、翻面、紧固件归属</span></div>
+<div class="fnode io" data-id="tree" style="grid-area:1/4/4/5" data-note="模块和总装步骤；每步的放入方向和工具；每条决定都能追溯到一项几何检查或一条经验条目，讲解由这些记录生成。"><b>装配树</b><span>模块与总装步骤</span><span>每步的方向、工具</span><span>每条决定的理由</span><code>assembly_plan.json</code></div>
+<div class="fnode key" data-id="kb" style="grid-area:4/2/5/4" data-note="可读、可改、可追溯。通用规则对所有装配体成立；配方只对某类标准件成立；人确认过的结果写回项目配置。以后可以由视觉语言模型提议、人确认（§9）。"><b>经验知识库</b><span>通用规则：首选方向、紧固件归属、基件朝向 · 配方：导轨、轴系、舵机</span></div>
+<p class="flow-note">把鼠标移到方框上查看说明。蓝框是硬约束，不满足的动作直接剪掉；黄色虚线框是代价，只影响排序。</p>
+</div>
+<figcaption><b>图 1.</b> 0.2 的结构。每条经验条目都会在讲解里被引用，人可以看到某一步“为什么这样装”。</figcaption>
 </figure>
 
 <h2 id="search">2. 规划：正着装（12-11 确定）</h2>
@@ -214,8 +224,19 @@
 </table>
 <p>12-11 确定采用<strong>正着装</strong>。主要理由是在线引导：人不按计划装时，系统要从“现在实际装好了哪些”往下规划，这本身就是正向的，离线和在线可以共用一个规划器。</p>
 <figure class="tfig">
-<img src="assets/tutorials/planner-forward_CN.svg" alt="正向规划的流程：关系图和经验条目输入；循环中，状态交给规划器提出候选动作，检查器判断能否执行，不通过时把原因返回规划器，通过时执行动作、更新状态并记下理由；全部装完后倒着拆一遍做最终校验，输出计划 v2；在线时从实际状态回到同一个循环。">
-<figcaption><b>图 2.</b> 正向规划的流程。规划器只提出候选动作，能不能做由检查器决定；规则规划器和 LLM 规划器用的是同一个检查器。全部装完后再倒着拆一遍，作为对死胡同和遗漏的最终检查。</figcaption>
+<div class="flow" style="--cols:4" data-edges="kb -> state; state -> planner; planner -> checker; checker => exec | 通过; checker ~> planner | 不通过：原因返回 | right; exec -> state | 还有没装的; exec -> final | 全部装完 | down; final -> plan; plan -> online">
+<div class="fzone" style="grid-area:1/2/3/4"><span>正着装：每一步从当前状态往前选一个动作</span></div>
+<div class="fnode key" data-id="kb" style="grid-area:1/1" data-note="离线算一次：接触、配合、运动和工具空间四层关系（§11.1），以及首选方向、紧固件归属等通用规则和导轨、轴系、舵机等配方（§3、§4、§6）。"><b>关系图 + 经验条目</b><span>四层关系 · 规则 · 配方</span></div>
+<div class="fnode" data-id="state" style="grid-area:1/2" data-note="已装的项 S、机构位形 q（滑块位置、舵机角度）、基件朝哪面朝上。起点是只有基件；在线时是相机看到的实际状态。"><b>状态 (S, q, 朝向)</b><span>起点：只有基件</span></div>
+<div class="fnode" data-id="planner" style="grid-area:1/3" data-note="提出几个候选动作：放入零件、穿入销轴、拧紧、调整位形、装入模块。规则规划器沿关系图往外扩展并按代价排序；LLM 规划器读关系图，每个动作附理由。"><b>规划器</b><span>规则 / LLM：提出候选动作</span></div>
+<div class="fnode hard" data-id="checker" style="grid-area:2/3" data-note="确定性的检查（§2.1）：沿方向放得进去、已装部分连成一体、不会掉、工具够得到、不会把还没装的零件堵死。不通过时给出具体原因，例如“沿 −y 被滑块连接件挡住”。"><b>检查器</b><span>放得进 · 连成一体 · 不会掉 · 够得到 · 不堵死</span></div>
+<div class="fnode" data-id="exec" style="grid-area:2/2" data-note="执行通过检查的动作，更新状态，并记下这一步的理由：引用了哪条关系、哪条经验条目、哪项检查。这些记录就是给装配者看的讲解。"><b>执行动作</b><span>更新状态，记下理由</span></div>
+<div class="fnode" data-id="final" style="grid-area:3/2" data-note="全部装完后，把计划倒着拆一遍：每个零件都要能沿记录的方向拆出。这是对死胡同和遗漏的最终检查，失败时回溯。"><b>最终校验</b><span>倒着拆一遍</span></div>
+<div class="fnode io" data-id="plan" style="grid-area:3/3" data-note="偏序加模块；每一步写清动作、方向、位形、工具和理由。没有先后关系的支路可以并行，左右相同的模块复用一份计划。"><b>计划 v2</b><span>偏序 + 模块 + 理由</span></div>
+<div class="fnode io" data-id="online" style="grid-area:3/4" data-note="演示时，人偏离计划，系统就从实际装好的状态回到同一个循环继续规划。这是选择正着装的主要理由。"><b>在线</b><span>从实际状态继续规划</span></div>
+<p class="flow-note">把鼠标移到方框上查看说明。规划器只提出动作，能不能做由检查器决定；规则规划器和 LLM 规划器共用同一个检查器。</p>
+</div>
+<figcaption><b>图 2.</b> 正向规划的流程。橙色虚线是检查不通过时的反馈，绿色是通过。</figcaption>
 </figure>
 
 <h3 id="feasible">2.1 一步能不能做</h3>
@@ -274,7 +295,92 @@
 \[i \prec_{\text{pref}} j \iff D_i^\ast \neq \varnothing\ \wedge\ \forall d\in D_i^\ast:\ B_d(i,j)=1 .\]
 <p>意思是：\(j\) 装上以后，\(i\) 就不能再按正常方式放进去了，所以 \(i\) 应当先装。这条关系不是几何上必须的（\(i\) 也许还能从别的方向勉强塞进去），所以作为强代价而不是硬约束：违反一次，代价加 \(w_{\text{pref}}\)。</p>
 <figure class="tfig">
-<img src="assets/tutorials/rail-preferred-direction_CN.svg" alt="左：0.1 的结果，连接件悬空先装，导轨沿轴线从侧面推进来。右：0.2 的预期，导轨连同滑块沿螺钉轴线放到基件上，拧导轨螺钉，再装连接件并拧 M2×6。右下写着：连接件挡住了导轨唯一的首选方向，所以导轨先于连接件。">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" font-family="Inter, 'Noto Sans SC', 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c2410c"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+    <style>
+      .zone{fill:#f6f8fb;stroke:#d6dde6;stroke-width:1}
+      .ttl{font-size:13px;font-weight:650;fill:#181b20}
+      .sub{font-size:11px;fill:#56606d}
+      .t{font-size:12px;fill:#26303b}
+      .m{font-family:'IBM Plex Mono',Menlo,monospace;font-size:10.5px;fill:#7f5c1e}
+      .base{fill:#e9edf2;stroke:#6b7785;stroke-width:1.2}
+      .rail{fill:#f3ead7;stroke:#a5885a;stroke-width:1.2}
+      .ghost{fill:none;stroke:#a5885a;stroke-width:1.2;stroke-dasharray:4 3}
+      .conn{fill:#dbe7f5;stroke:#4f78a6;stroke-width:1.2}
+      .scr{fill:#c9ced6;stroke:#4a5563;stroke-width:1}
+      .bad{stroke:#c2410c;stroke-width:1.6;fill:none}
+      .wt{font-size:11px;fill:#c2410c}
+      .ok{stroke:#0f766e;stroke-width:1.6;fill:none}
+      .gt{font-size:11px;fill:#0f766e}
+      .num{fill:#0f766e}
+      .numt{font-size:10.5px;font-weight:700;fill:#fff}
+    </style>
+  </defs>
+
+  <!-- left: what 0.1 did -->
+  <rect class="zone" x="10" y="10" width="415" height="352" rx="10"/>
+  <text class="ttl" x="26" y="33">0.1：连接件先装，导轨只能沿轴向插进去</text>
+  <text class="sub" x="26" y="50">侧视图，导轨轴线 x 水平；CAD 的 −y 方向朝上</text>
+
+  <rect class="base" x="60" y="268" width="320" height="40" rx="3"/>
+  <text class="t" x="176" y="293">基件（零部件1）</text>
+  <!-- rail at its final place, not there yet -->
+  <rect class="ghost" x="44" y="250" width="352" height="18" rx="2"/>
+  <rect class="ghost" x="96" y="232" width="60" height="18" rx="2"/>
+  <rect class="ghost" x="284" y="232" width="60" height="18" rx="2"/>
+  <!-- connectors already "fitted", hanging in the air -->
+  <rect class="conn" x="90" y="152" width="72" height="80" rx="3"/>
+  <rect class="conn" x="278" y="152" width="72" height="80" rx="3"/>
+  <text class="t" x="96" y="146">连接件</text>
+  <text class="t" x="284" y="146">连接件</text>
+  <text class="wt" x="172" y="190">第 3–4 步：</text>
+  <text class="wt" x="172" y="205">下面没有零件，</text>
+  <text class="wt" x="172" y="220">连接件悬空</text>
+  <!-- rail slides in along its axis -->
+  <path class="bad" d="M30 330 H230" marker-end="url(#ahr)"/>
+  <text class="wt" x="30" y="350">第 5 步：导轨连同滑块沿 x 推进来，同一步拧 9 颗螺钉</text>
+  <text class="sub" x="246" y="334">虚线：导轨的目标位置</text>
+
+  <!-- right: what it should be -->
+  <rect class="zone" x="435" y="10" width="415" height="352" rx="10"/>
+  <text class="ttl" x="451" y="33">0.2：沿首选方向装，先导轨后连接件</text>
+  <text class="sub" x="451" y="50">首选方向 = 夹紧这个零件的螺钉轴线（从钉头一侧放入）</text>
+
+  <rect class="base" x="485" y="268" width="320" height="40" rx="3"/>
+  <text class="t" x="601" y="293">基件（零部件1）</text>
+  <rect class="rail" x="469" y="250" width="352" height="18" rx="2"/>
+  <rect class="rail" x="521" y="232" width="60" height="18" rx="2"/>
+  <rect class="rail" x="709" y="232" width="60" height="18" rx="2"/>
+  <text class="sub" x="790" y="246">导轨</text>
+  <!-- rail screws between the carriages -->
+  <rect class="scr" x="631" y="244" width="10" height="6"/><rect class="scr" x="634" y="250" width="4" height="34"/>
+  <rect class="scr" x="661" y="244" width="10" height="6"/><rect class="scr" x="664" y="250" width="4" height="34"/>
+  <text class="m" x="640" y="229">2×M2×12</text>
+  <!-- connectors on the carriages -->
+  <rect class="conn" x="515" y="152" width="72" height="80" rx="3"/>
+  <rect class="conn" x="703" y="152" width="72" height="80" rx="3"/>
+  <rect class="scr" x="527" y="210" width="10" height="6"/><rect class="scr" x="530" y="216" width="4" height="24"/>
+  <rect class="scr" x="565" y="210" width="10" height="6"/><rect class="scr" x="568" y="216" width="4" height="24"/>
+  <rect class="scr" x="715" y="210" width="10" height="6"/><rect class="scr" x="718" y="216" width="4" height="24"/>
+  <rect class="scr" x="753" y="210" width="10" height="6"/><rect class="scr" x="756" y="216" width="4" height="24"/>
+  <text class="m" x="592" y="208">4×M2×6</text>
+  <text class="sub" x="592" y="222">每个滑块</text>
+
+  <!-- order -->
+  <path class="ok" d="M800 62 V112" marker-end="url(#ahg)"/>
+  <text class="gt" x="738" y="80">放入方向</text>
+  <circle class="num" cx="465" cy="80" r="8"/><text class="numt" x="461.5" y="84">1</text>
+  <text class="t" x="479" y="84">导轨连同滑块放到基件上</text>
+  <circle class="num" cx="465" cy="102" r="8"/><text class="numt" x="461.5" y="106">2</text>
+  <text class="t" x="479" y="106">拧导轨螺钉（把滑块推开，露出螺孔）</text>
+  <circle class="num" cx="465" cy="124" r="8"/><text class="numt" x="461.5" y="128">3</text>
+  <text class="t" x="479" y="128">连接件放到滑块上，拧 M2×6</text>
+  <text class="gt" x="451" y="332">连接件挡住了导轨唯一的首选方向：</text>
+  <text class="gt" x="451" y="350">B(导轨, 连接件; −y) = 1  ⇒  导轨 ≺ 连接件</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZjJiYTE2Yi1lZjE5LTQyMjQtOTZkMC05MzlmMDgxNjQzMjkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEaVse52tMdctUdS6pcA9nQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ZGQ4Yzk2Yi1mNjhmLTQ3NTItOTAwNS1iOGI3MTk3OWVhODFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo18THUH+ETsVxBCVdhC9xRAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggYPLRXjydMVqIWw3gPwLeCMRvJEYkNQvpGURZK+OwWiWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNcT4fFBb+Y/0xyD1uyQvZEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBUg9Md/JNEx8KQtzz7apjh80FhX1XbWDb9BOm1E3LtjZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRaDZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNmMmJhMTZiLWVmMTktNDIyNC05NmQwLTkzOWYwODE2NDMyOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmEzNDQxOGNjLWFlMjctNGE3OS1iZTc2LTQ4OWEwZjY0NmY3ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBg8tFePJ0xWohbDeA/At4IxG8kRiQ1C+kZRFkr47BaJaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggg8YFfiYnfTmnN43K/uZrV3mmLLevxix0joCCmpI65siiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggKx0ixdX29GOIq9RmKYYcLFJNVtT0SwGdSLz5cXE8Z+B0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOTq1aTFPF3+Dxez6rvXE4RJtx1CKhGKEuR1zymY+mwspHP86G3eAk0KGivYuCKRc09nLFD8BbXnHPI6amnR9kQ=</c2pa:manifest></metadata></svg>
 <figcaption><b>图 3.</b> 夹爪导轨的例子。导轨被 2 颗 M2×12 压在舵机座上，钉头朝 CAD 的 \(-y\)，所以 \(D^\ast_{\text{导轨}}=\{-y\}\)。连接件骑在滑块上，正好挡住这个方向，于是得到 导轨 \(\prec_{\text{pref}}\) 连接件。在夹爪数据上验证过，见<a href="gripper-findings.html#check">夹爪测试 §4</a>。</figcaption>
 </figure>
 

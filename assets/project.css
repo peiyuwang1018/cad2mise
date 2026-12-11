@@ -435,3 +435,33 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
 .gg-node.focus .gg-box, .gg-node.near .gg-box { stroke-width: 2.6; }
 .gg-node.focus { opacity: 1; }
 @media (max-width: 860px) { .gg-main { grid-template-columns: 1fr; } .gg-info { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* ---- HTML flowcharts (flow.js) ---- */
+.prose .flow { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap-y, 30px) var(--gap-x, 44px); margin: 1.3rem 0 1.6rem; padding: 22px 46px 14px 20px; border: 1px solid var(--line); border-radius: 8px; background-color: #fcfbf8; background-image: radial-gradient(#e7dfd0 .8px, transparent .8px); background-size: 16px 16px; }
+.prose .flow-wires { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: visible; }
+.prose .fw path { fill: none; stroke: #4a5563; stroke-width: 1.4; }
+.prose .fw-ok path { stroke: #0f766e; stroke-width: 1.6; }
+.prose .fw-fail path { stroke: #c2410c; stroke-dasharray: 5 3; }
+.prose .fw-head.fw-plain { fill: #4a5563; } .prose .fw-head.fw-ok { fill: #0f766e; } .prose .fw-head.fw-fail { fill: #c2410c; }
+.prose .fw text { font: 600 11px var(--sans); fill: #56606d; paint-order: stroke; stroke: #fcfbf8; stroke-width: 4px; }
+.prose .fw-ok text { fill: #0f766e; } .prose .fw-fail text { fill: #c2410c; }
+.prose .flow.focused .fw { opacity: .25; } .prose .flow.focused .fw.on { opacity: 1; } .prose .fw.on path { stroke-width: 2.4; }
+.prose .fzone { position: relative; z-index: 0; margin: -12px -14px; padding: 0; border: 1px solid #d6dde6; border-radius: 12px; background: rgba(246,248,251,.85); }
+.prose .fzone > span { position: absolute; top: -9px; left: 12px; padding: 0 6px; background: #fcfbf8; color: #56606d; font-size: 11.5px; font-weight: 650; line-height: 1.4; }
+.prose .fnode { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border: 1px solid #9fb3c8; border-radius: 8px; background: #fff; font-size: 12.5px; line-height: 1.45; cursor: default; transition: box-shadow .12s, border-color .12s; }
+.prose .fnode b { color: var(--ink); font-size: 13px; font-weight: 650; }
+.prose .fnode span { color: #3d4652; }
+.prose .fnode code { margin-top: 2px; padding: 0; background: none; color: #7f5c1e; font-size: 11px; }
+.prose .fnode.io { background: #f6f8fb; }
+.prose .fnode.key { background: #fdf6e9; border-color: #d9a441; }
+.prose .fnode.hard { border-color: #4f78a6; border-width: 1.5px; }
+.prose .fnode.soft { border-color: #d9a441; border-style: dashed; }
+.prose .fnode.warn { background: #fff4ea; border-color: #d9731f; border-width: 1.5px; }
+.prose .fnode .tag { align-self: flex-start; margin-bottom: 1px; }
+.prose .fnode:hover, .prose .fnode:focus { outline: none; border-color: var(--blue); box-shadow: 0 6px 18px rgba(24,27,32,.10); }
+.prose .flow.focused .fnode:not(.on) { opacity: .55; }
+.prose .flow-note { grid-column: 1 / -1; margin: 4px 0 0; padding: 8px 10px; min-height: 2.9em; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.55; position: relative; z-index: 2; }
+.prose .flow-note b { color: var(--ink); }
+@media (max-width: 760px) { .prose .flow { overflow-x: auto; grid-template-columns: repeat(var(--cols, 4), minmax(150px, 1fr)); } }
+/* Drawings inlined as SVG markup (<!-- include: ... -->) */
+.prose .tfig > svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
