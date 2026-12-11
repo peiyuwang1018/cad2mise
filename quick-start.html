@@ -44,7 +44,7 @@
           </a>
         </details>
         <details class="nav-group" data-section="design-notes" data-theme="design-notes" open>
-          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="3 页">3</span><span class="group-chevron" aria-hidden="true"></span></summary>
           <a class="nav-item" data-chapter href="gripper-findings.html" title="夹爪测试：0.1 版的问题">
             <span class="nav-emoji" aria-hidden="true">🔬</span>
             <span class="nav-text">夹爪测试：0.1 的问题</span>
@@ -52,6 +52,10 @@
           <a class="nav-item" data-chapter href="design-v02.html" title="0.2 设计：经验知识与安装稳定性">
             <span class="nav-emoji" aria-hidden="true">💡</span>
             <span class="nav-text">0.2 设计：经验与稳定性</span>
+          </a>
+          <a class="nav-item" data-chapter href="gripper-graph.html" title="夹爪关系图">
+            <span class="nav-emoji" aria-hidden="true">🕸️</span>
+            <span class="nav-text">夹爪关系图</span>
           </a>
         </details>
         <details class="nav-group" data-section="project" data-theme="project" open>
@@ -81,7 +85,7 @@
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="gripper-findings.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>设计</span><span class="tab-chevron" aria-hidden="true"></span></a>
-          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a></div></div>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a><a class="panel-link" href="gripper-graph.html"><span aria-hidden="true">🕸️</span><span>夹爪关系图</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="roadmap-log.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span>项目</span><span class="tab-chevron" aria-hidden="true"></span></a>
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="roadmap-log.html"><span aria-hidden="true">📅</span><span>路线图与日志</span></a><a class="panel-link" href="references.html"><span aria-hidden="true">🔭</span><span>参考资料</span></a></div></div>
@@ -122,12 +126,12 @@
 </tbody>
 </table>
 <p>下面所有命令都在仓库文件夹里执行。先进入它：</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> ~/Documents/<span class="s2">&quot;HIWI work&quot;</span>/cad2mise
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span><span class="w"> </span>~/Documents/<span class="s2">"HIWI work"</span>/cad2mise
 </code></pre></div></div>
 <p>路径里有空格，所以 <code>"HIWI work"</code> 要加引号。</p>
 <h2 id="install">1. 安装</h2>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv venv <span class="o">&amp;&amp;</span> <span class="nb">source</span> .venv/bin/activate
-uv pip install -e <span class="s2">&quot;.[dev]&quot;</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv<span class="w"> </span>venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </code></pre></div></div>
 <ul>
 <li><code>uv venv</code> 在仓库里建一个独立的 Python 环境 <code>.venv/</code>，装的包不会影响系统里的 Python；</li>
@@ -137,13 +141,13 @@ uv pip install -e <span class="s2">&quot;.[dev]&quot;</span>
 <p>没有 <code>uv</code> 的话，用 <code>python3 -m venv .venv</code>、<code>source .venv/bin/activate</code>、<code>pip install -e ".[dev]"</code> 三条命令代替。</p>
 <p>每次新开终端都要重新 <code>source .venv/bin/activate</code>。</p>
 <h2 id="tests">2. 跑测试</h2>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pytest -v
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pytest<span class="w"> </span>-v
 </code></pre></div></div>
 <p>应该看到 7 个 <code>PASSED</code>。第一次运行要加载 OpenCascade，大约 20 秒；之后会快很多。</p>
 <h2 id="fixtures">3. 在测试件上生成计划</h2>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python tests/fixtures/build_fixtures.py
-cad2mise tests/fixtures/out/housing_example.step -o out/housing_example
-cad2mise tests/fixtures/out/motor_bracket.step  -o out/motor_bracket
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python<span class="w"> </span>tests/fixtures/build_fixtures.py
+cad2mise<span class="w"> </span>tests/fixtures/out/housing_example.step<span class="w"> </span>-o<span class="w"> </span>out/housing_example
+cad2mise<span class="w"> </span>tests/fixtures/out/motor_bracket.step<span class="w">  </span>-o<span class="w"> </span>out/motor_bracket
 </code></pre></div></div>
 <p>第一条用 CadQuery 生成三个答案已知的 STEP 装配体，放在 <code>tests/fixtures/out/</code>。后两条对其中两个生成计划。箱体例子的输出：</p>
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>9 parts -&gt; 9 items: 5 fastener, 3 made, 1 purchased
@@ -156,8 +160,8 @@ cad2mise tests/fixtures/out/motor_bracket.step  -o out/motor_bracket
 <p>每个 <code>out/&lt;名字&gt;/</code> 里有三个文件，含义见 <a href="pipeline.html#outputs">0.1 流程总览 §5</a>。</p>
 <h2 id="viewer">4. 在浏览器里查看</h2>
 <p>浏览器不允许网页直接读取本地文件，所以要在仓库里起一个本地网页服务器。<strong>新开一个终端窗口</strong>：</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> ~/Documents/<span class="s2">&quot;HIWI work&quot;</span>/cad2mise
-python3 -m http.server <span class="m">8000</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span><span class="w"> </span>~/Documents/<span class="s2">"HIWI work"</span>/cad2mise
+python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span>
 </code></pre></div></div>
 <p>看到 <code>Serving HTTP on :: port 8000</code> 就说明起来了，这个窗口保持开着。然后在浏览器打开：</p>
 <ul>
@@ -192,10 +196,10 @@ python3 -m http.server <span class="m">8000</span>
 </table>
 <p>颜色：橙色是当前步骤，灰蓝是自制件，浅黄是外购件，深灰是紧固件，半透明是还没装的零件。用完在服务器窗口按 <code>Ctrl + C</code> 关掉。</p>
 <h2 id="gripper">5. 在夹爪上运行</h2>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mkdir -p <span class="nb">local</span>
-cp ../Remibot/kitchen_arm_ws/sim/cad/remibot_simplified_with_gripper.step local/
-cad2mise local/remibot_simplified_with_gripper.step -o local/out <span class="se">\</span>
-    --only <span class="s2">&quot;*Gripper_New:1/*&quot;</span> --unit <span class="s2">&quot;*Servo:1/*&quot;</span> --unit <span class="s2">&quot;*MGN7*&quot;</span> --base <span class="s2">&quot;零部件1&quot;</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nb">local</span>
+cp<span class="w"> </span>../Remibot/kitchen_arm_ws/sim/cad/remibot_simplified_with_gripper.step<span class="w"> </span>local/
+cad2mise<span class="w"> </span>local/remibot_simplified_with_gripper.step<span class="w"> </span>-o<span class="w"> </span>local/out<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--only<span class="w"> </span><span class="s2">"*Gripper_New:1/*"</span><span class="w"> </span>--unit<span class="w"> </span><span class="s2">"*Servo:1/*"</span><span class="w"> </span>--unit<span class="w"> </span><span class="s2">"*MGN7*"</span><span class="w"> </span>--base<span class="w"> </span><span class="s2">"零部件1"</span>
 </code></pre></div></div>
 <table>
 <thead>
@@ -257,15 +261,15 @@ cad2mise local/remibot_simplified_with_gripper.step -o local/out <span class="se
 </tbody>
 </table>
 <p>本地预览：</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip install jinja2 markdown pygments pyyaml    <span class="c1"># 第一次需要</span>
-python tools/build_wiki.py
-open site/index.html
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip<span class="w"> </span>install<span class="w"> </span>jinja2<span class="w"> </span>markdown<span class="w"> </span>pygments<span class="w"> </span>pyyaml<span class="w">    </span><span class="c1"># 第一次需要</span>
+python<span class="w"> </span>tools/build_wiki.py
+open<span class="w"> </span>site/index.html
 </code></pre></div></div>
 <p><code>site/</code> 在 <code>.gitignore</code> 里，不会提交到 <code>main</code>。页面只用相对链接，直接双击打开就能看。</p>
 <p>发布：</p>
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git add wiki tools <span class="o">&amp;&amp;</span> git commit -m <span class="s2">&quot;Handbook: ...&quot;</span>   <span class="c1"># 先提交源文件</span>
-tools/publish_wiki.sh                                 <span class="c1"># 生成网页，提交到 gh-pages</span>
-git push origin main gh-pages
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git<span class="w"> </span>add<span class="w"> </span>wiki<span class="w"> </span>tools<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Handbook: ..."</span><span class="w">   </span><span class="c1"># 先提交源文件</span>
+tools/publish_wiki.sh<span class="w">                                 </span><span class="c1"># 生成网页，提交到 gh-pages</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span>gh-pages
 </code></pre></div></div>
 <p><code>publish_wiki.sh</code> 不会切换分支，也不会动你正在改的文件：它把 <code>site/</code> 的内容直接写成 <code>gh-pages</code> 上的一个新提交。推送后一两分钟，网页就会更新。</p></div>
       </article>

@@ -35,13 +35,13 @@
   <path class="ln" d="M300 127 H328" marker-end="url(#ah)"/>
 
   <rect class="zone" x="330" y="40" width="318" height="186" rx="10"/>
-  <text class="ttl" x="346" y="62">拆卸搜索：每一步从剩下的部分拆一个零件或模块</text>
+  <text class="ttl" x="346" y="62">正向搜索：每一步往已装部分上装一个零件或模块</text>
   <rect class="hard" x="346" y="74" width="286" height="40" rx="6"/>
   <text class="tagh" x="358" y="91">几何 · 硬约束</text>
-  <text class="t" x="358" y="107">沿所选方向能直线拆出；拆后剩下的仍连成一体</text>
+  <text class="t" x="358" y="107">沿所选方向能直线放入；装后已装部分连成一体</text>
   <rect class="hard" x="346" y="122" width="286" height="40" rx="6"/>
   <text class="tagh" x="358" y="139">物理 · 硬约束</text>
-  <text class="t" x="358" y="155">剩下的部分在重力下不掉；活动件的位置有交代</text>
+  <text class="t" x="358" y="155">已装部分在重力下不掉；活动件的位置有交代</text>
   <rect class="soft" x="346" y="170" width="286" height="44" rx="6"/>
   <text class="tags" x="358" y="187">经验 · 代价</text>
   <text class="t" x="358" y="204">首选方向、连贯、翻面次数、紧固件归属</text>

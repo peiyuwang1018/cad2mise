@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/cad2mise-mark.svg">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="把 Remibot 夹爪画成一张关系图：节点是零件、外购单元和轴系，连线是螺钉固定、转动副、移动副和仅接触。可以按标准答案逐步查看，并对照图的结构理解装配顺序。">
+  <title>夹爪关系图 · cad2mise 手册</title>
+  <link rel="stylesheet" href="assets/handbook.css?v=2026-12-11">
+  <link rel="stylesheet" href="assets/project.css?v=2026-12-11">
+  <script src="assets/search-index.js?v=2026-12-11" defer></script>
+  <script src="assets/portal.js" defer></script>
+  <script src="assets/handbook.js?v=2026-12-11" defer></script>
+<script src="assets/data/gripper-graph.js?v=2026-12-11" defer></script>
+<script src="assets/gripper-graph.js?v=2026-12-11" defer></script>
+</head>
+<body data-home="false" data-root="">
+<a class="skip" href="#main">跳至正文</a>
+<div class="shell">
+  <aside class="side" aria-label="手册章节">
+    <div class="side-top">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/cad2mise-mark.svg" width="38" height="38" alt=""><span>cad2mise<small>装配规划手册</small></span></a>
+      <button class="menu" type="button" aria-controls="side-body" aria-expanded="false" hidden>目录</button>
+    </div>
+    <div id="side-body">
+      <div class="search" hidden>
+        <label for="query">搜索手册</label>
+        <div class="search-field"><span class="lens" aria-hidden="true"></span><input id="query" type="search" placeholder="搜索手册" autocomplete="off"><kbd>/</kbd></div>
+        <div class="results" hidden><span class="count" role="status"></span><ul></ul></div>
+      </div>
+      <nav aria-label="手册章节">
+        <a class="nav-item" href="index.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="nav-text">首页</span></a>
+        <details class="nav-group" data-section="start-here" data-theme="start-here" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="group-name">从这里开始</span><span class="group-count" aria-label="1 页">1</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="quick-start.html" title="快速开始">
+            <span class="nav-emoji" aria-hidden="true">🚀</span>
+            <span class="nav-text">快速开始</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="method" data-theme="method" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span class="group-name">方法参考</span><span class="group-count" aria-label="1 页">1</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="pipeline.html" title="0.1 流程总览">
+            <span class="nav-emoji" aria-hidden="true">⚙️</span>
+            <span class="nav-text">0.1 流程总览</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="design-notes" data-theme="design-notes" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="3 页">3</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="gripper-findings.html" title="夹爪测试：0.1 版的问题">
+            <span class="nav-emoji" aria-hidden="true">🔬</span>
+            <span class="nav-text">夹爪测试：0.1 的问题</span>
+          </a>
+          <a class="nav-item" data-chapter href="design-v02.html" title="0.2 设计：经验知识与安装稳定性">
+            <span class="nav-emoji" aria-hidden="true">💡</span>
+            <span class="nav-text">0.2 设计：经验与稳定性</span>
+          </a>
+          <a class="nav-item" data-chapter href="gripper-graph.html" title="夹爪关系图" aria-current="page">
+            <span class="nav-emoji" aria-hidden="true">🕸️</span>
+            <span class="nav-text">夹爪关系图</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="project" data-theme="project" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span class="group-name">项目</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="roadmap-log.html" title="路线图与工作日志">
+            <span class="nav-emoji" aria-hidden="true">📅</span>
+            <span class="nav-text">路线图与日志</span>
+          </a>
+          <a class="nav-item" data-chapter href="references.html" title="参考资料">
+            <span class="nav-emoji" aria-hidden="true">🔭</span>
+            <span class="nav-text">参考资料</span>
+          </a>
+        </details>
+      </nav>
+      <footer class="side-footer"><span>手册上次更新</span><time datetime="2026-12-11">2026-12-11</time><a class="license" href="https://github.com/peiyuwang1018/cad2mise/blob/main/LICENSE" rel="license">MIT 许可</a></footer>
+    </div>
+  </aside>
+  <div class="reading">
+    <header class="top">
+      <div class="crumb"><a href="index.html">装配规划手册</a><span aria-hidden="true">/</span><span>设计笔记</span></div>
+      <div class="top-right">
+      <nav class="sections" aria-label="手册分区">        <div class="section-menu">
+          <a class="section-tab" href="quick-start.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span>从这里开始</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="pipeline.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>方法</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="gripper-findings.html" aria-current="true"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>设计</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a><a class="panel-link" href="gripper-graph.html"><span aria-hidden="true">🕸️</span><span>夹爪关系图</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="roadmap-log.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span>项目</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="roadmap-log.html"><span aria-hidden="true">📅</span><span>路线图与日志</span></a><a class="panel-link" href="references.html"><span aria-hidden="true">🔭</span><span>参考资料</span></a></div></div>
+        </div>      </nav>
+      <div class="tools"><a class="repository" href="https://github.com/peiyuwang1018/cad2mise" title="GitHub 上的源码"><svg class="gh-mark" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="reading-grid">
+      <aside id="outline" hidden><details><summary>本页目录</summary><nav></nav></details></aside>
+      <article>
+        <header class="article-intro"><h1><span class="heading-icon" aria-hidden="true">🕸️</span>夹爪关系图</h1><p>把 Remibot 夹爪画成一张关系图：节点是零件、外购单元和轴系，连线是螺钉固定、转动副、移动副和仅接触。可以按标准答案逐步查看，并对照图的结构理解装配顺序。</p></header>
+        <div class="prose"><h2 id="about">0. 说明</h2>
+<p>这张图是 0.2 关系图（<a href="design-v02.html#layers-graph">0.2 设计 §11.1</a>）在夹爪上的第一个样本，用来检查关系图应该长什么样，也为规划器提供一个具体的对象。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>节点：15 个零件或外购单元，加 4 个轴系</td>
+<td>零件来自 cad2mise 0.1 的归项；轴系按共同轴线把销轴、滚针保持架、铜衬套和防松螺母合在一起</td>
+</tr>
+<tr>
+<td>螺钉固定：哪颗螺钉把哪两个零件连在一起</td>
+<td>几何计算：只取螺杆经过的零件，按从钉头到螺尾的顺序连接相邻的两个；螺母并入它所在螺钉的连线</td>
+</tr>
+<tr>
+<td>仅接触：有面接触但没有紧固件</td>
+<td>几何计算</td>
+</tr>
+<tr>
+<td>转动副、移动副，零件的作用，图上的位置，标准答案</td>
+<td>人工标注，依据 12-11 确定的标准答案和零件作用</td>
+</tr>
+</tbody>
+</table>
+<p>人工标注的部分正是 0.2 要让程序自己识别的内容。生成脚本是 <code>tools/gripper_graph.py</code>，需要本地的夹爪 STEP。</p>
+<div class="gg" data-gripper-graph></div>
+
+<h2 id="reading">1. 从图上能读出什么</h2>
+<p><strong>基件是中心。</strong> 舵机座直接连着舵机和两根导轨，其余零件都要经过它们才能连到基件上。</p>
+<p><strong>连接件是第二个中心。</strong> 每个滑块连接件同时骑在两根导轨的滑块上（两条螺钉固定连线，各 4 颗 M2×6；外加两条移动副），手指基座和连杆都连在它上面。0.1 把连接件排在导轨前面，在图上看就是先放了一个和已装部分没有任何连线的节点。</p>
+<p><strong>机构是两个闭环。</strong> 舵机座 → 舵机 → 曲柄 → 曲柄轴系 → 中间连杆 → 连接件轴系 → 连接件 → 滑块 → 导轨 → 舵机座，左右各一个。舵机转动时，两侧连接件沿导轨对称移动。每个闭环最后装上的那个轴系负责把环合上，这时舵机角度和滑块位置都必须在 CAD 位置，两端的孔才能同时对正（<a href="design-v02.html#mechanism">0.2 设计 §5.2</a>）。</p>
+<p><strong>手指外层只有接触。</strong> <code>Finger_</code> 和中间层之间没有紧固件，图上只有一条“仅接触”的连线。它可能是靠别的方式固定的（例如压入或粘贴的指垫），需要确认。</p>
+<h2 id="order">2. 标准答案和图的距离</h2>
+<p>把每个节点到基件的最短距离（经过几条连线）和标准答案的步骤放在一起：</p>
+<table>
+<thead>
+<tr>
+<th>节点</th>
+<th>到基件的距离</th>
+<th>标准答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>舵机座</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>舵机、两根导轨</td>
+<td>1</td>
+<td>2、3</td>
+</tr>
+<tr>
+<td>曲柄、两个连接件</td>
+<td>2</td>
+<td>3（与导轨并行）、4</td>
+</tr>
+<tr>
+<td>四个轴系</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>两根中间连杆</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>手指基座</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>手指中间层</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr>
+<td>外层手指</td>
+<td>5</td>
+<td>7 之后</td>
+</tr>
+</tbody>
+</table>
+<p>大部分顺序都可以用“从基件出发，沿着连线一层一层往外装”来解释，这就是 12-11 说的“先装直接相关的东西”。例外只有一处：手指基座到基件的距离是 3，却排在距离为 4 的连杆之后。也就是说，人先把机构整个装完，再装手指。可能的原因有两个：一是手指装上以后会挡住连接件轴系的扳手位；二是先让机构能动起来，检查一遍运动，再装手指。哪个原因成立，决定了规划器里应该加哪条规则（工具可达还是“机构优先”），需要确认。</p>
+<h2 id="next">3. 下一步</h2>
+<ol>
+<li>用这张图作为关系图的目标格式，写配合层和运动层的自动识别，结果和图上的人工标注逐条对比；</li>
+<li>正向规划器先实现“沿连线往外扩展”的基本策略，在夹爪上检查它能不能重现标准答案，以及手指和连杆的先后由哪条规则决定。</li>
+</ol></div>
+      </article>
+      </div>
+      <div class="article-foot"><a href="https://github.com/peiyuwang1018/cad2mise/edit/main/wiki/pages/gripper-graph.md">编辑本页 ↗</a></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -45,7 +45,7 @@
           </a>
         </details>
         <details class="nav-group" data-section="design-notes" data-theme="design-notes" open>
-          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="3 页">3</span><span class="group-chevron" aria-hidden="true"></span></summary>
           <a class="nav-item" data-chapter href="gripper-findings.html" title="夹爪测试：0.1 版的问题">
             <span class="nav-emoji" aria-hidden="true">🔬</span>
             <span class="nav-text">夹爪测试：0.1 的问题</span>
@@ -53,6 +53,10 @@
           <a class="nav-item" data-chapter href="design-v02.html" title="0.2 设计：经验知识与安装稳定性" aria-current="page">
             <span class="nav-emoji" aria-hidden="true">💡</span>
             <span class="nav-text">0.2 设计：经验与稳定性</span>
+          </a>
+          <a class="nav-item" data-chapter href="gripper-graph.html" title="夹爪关系图">
+            <span class="nav-emoji" aria-hidden="true">🕸️</span>
+            <span class="nav-text">夹爪关系图</span>
           </a>
         </details>
         <details class="nav-group" data-section="project" data-theme="project" open>
@@ -82,7 +86,7 @@
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="gripper-findings.html" aria-current="true"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>设计</span><span class="tab-chevron" aria-hidden="true"></span></a>
-          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a></div></div>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a><a class="panel-link" href="gripper-graph.html"><span aria-hidden="true">🕸️</span><span>夹爪关系图</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="roadmap-log.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span>项目</span><span class="tab-chevron" aria-hidden="true"></span></a>
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="roadmap-log.html"><span aria-hidden="true">📅</span><span>路线图与日志</span></a><a class="panel-link" href="references.html"><span aria-hidden="true">🔭</span><span>参考资料</span></a></div></div>
@@ -166,29 +170,102 @@
 </ol>
 <p>几何和物理检查决定一个动作<strong>能不能做</strong>，经验只决定在能做的动作里<strong>先做哪个</strong>。经验条目写错了，计划会变得别扭，但不会给出装不上的步骤。</p>
 <figure class="tfig">
-<img src="assets/tutorials/planner-layers_CN.svg" alt="0.2 的结构：STEP 经过零件与特征提取，进入拆卸搜索；搜索中每个动作先过几何和物理两层硬约束，再按经验代价排序；输出装配树。下方的经验知识库同时向特征提取和代价提供条目。">
+<img src="assets/tutorials/planner-layers_CN.svg" alt="0.2 的结构：STEP 经过零件与特征提取，进入正向搜索；搜索中每个动作先过几何和物理两层硬约束，再按经验代价排序；输出装配树。下方的经验知识库同时向特征提取和代价提供条目。">
 <figcaption><b>图 1.</b> 0.2 的结构。蓝色实线框是硬约束，不满足的动作直接剪掉；黄色虚线框是代价，只影响排序。经验知识库里的每条条目都会在讲解里被引用，人可以看到某一步“为什么这样装”。</figcaption>
 </figure>
 
-<h2 id="search">2. 规划改为拆卸搜索</h2>
-<p>0.1 的流程是“生成两两约束 → 去环 → 传递约简 → 拓扑排序”。0.2 不再先算约束再排序，而是直接从装好的状态往下拆：</p>
-<ul>
-<li><strong>状态</strong> \(S\)：当前还在装配体里的项的集合，初始为全部项。</li>
-<li><strong>动作</strong>：从 \(S\) 中拿走一个项 \(i\)，或拿走一个模块 \(M\subset S\)（§5.3），并给出拆出方向 \(d\)。</li>
-<li><strong>终止</strong>：\(S\) 只剩基件。</li>
-</ul>
-<p>把动作序列倒过来就是装配序列，拆出方向取反就是装入方向。这样做的好处是状态上的要求（连通、稳定）可以直接检查，不必改写成两两约束。</p>
-<p>一个动作要被接受，先要通过硬约束：</p>
-\[\text{feasible}(S, i, d) \iff
-\underbrace{\forall j \in S\setminus\{i\}:\ B_d(i,j)=0}_{\text{沿 } d \text{ 不被挡}}
+<h2 id="search">2. 规划：正着装（12-11 确定）</h2>
+<p>0.1 的流程是“生成两两约束 → 去环 → 传递约简 → 拓扑排序”，状态上的要求（已装部分连成一体、不会掉）在这个流程里无法表达。0.2 改为逐步搜索。搜索有两种时间方向：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>倒着拆</th>
+<th>正着装</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起点</td>
+<td>装好的产品</td>
+<td>只有基件</td>
+</tr>
+<tr>
+<td>每一步问</td>
+<td>现在哪个零件能拆下来</td>
+<td>现在下一个能装哪个</td>
+</tr>
+<tr>
+<td>得到装配顺序</td>
+<td>拆卸序列反过来</td>
+<td>直接得到</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>每个状态都是完整产品的一部分，只要每步都拆得下来，反过来一定装得上</td>
+<td>和人的思路一致；“先装和已装部分直接相连的零件”能直接表达；在线时可以从实际状态继续规划</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>人的经验要倒过来写；在线时用不上</td>
+<td>可能走进死胡同：先装了 A，后面的 B 就放不进去</td>
+</tr>
+</tbody>
+</table>
+<p>12-11 确定采用<strong>正着装</strong>。主要理由是在线引导：人不按计划装时，系统要从“现在实际装好了哪些”往下规划，这本身就是正向的，离线和在线可以共用一个规划器。</p>
+<figure class="tfig">
+<img src="assets/tutorials/planner-forward_CN.svg" alt="正向规划的流程：关系图和经验条目输入；循环中，状态交给规划器提出候选动作，检查器判断能否执行，不通过时把原因返回规划器，通过时执行动作、更新状态并记下理由；全部装完后倒着拆一遍做最终校验，输出计划 v2；在线时从实际状态回到同一个循环。">
+<figcaption><b>图 2.</b> 正向规划的流程。规划器只提出候选动作，能不能做由检查器决定；规则规划器和 LLM 规划器用的是同一个检查器。全部装完后再倒着拆一遍，作为对死胡同和遗漏的最终检查。</figcaption>
+</figure>
+
+<h3 id="feasible">2.1 一步能不能做</h3>
+<p>记已装集合为 \(S\)，候选动作是把项 \(i\) 沿装入方向放进去。装入的反方向就是 \(i\) 从 \(S\cup\{i\}\) 中的拆出方向 \(r\)。动作被接受的条件是：</p>
+\[\text{feasible}(S, i, r) \iff
+\underbrace{\forall j \in S:\ B_r(i,j)=0}_{\text{放得进去}}
 \ \wedge\ 
-\underbrace{\text{connected}(S\setminus\{i\})}_{\text{剩下的连成一体}}
+\underbrace{\text{connected}(S\cup\{i\})}_{\text{连成一体}}
 \ \wedge\ 
-\underbrace{\text{stable}(S\setminus\{i\})}_{\text{剩下的不会掉}} .\]
-<p>\(B_d(i,j)\) 是 0.1 已有的方向阻挡关系。通过的动作再按代价（§7）排序，用束搜索保留代价最低的若干个部分序列。夹爪的非紧固件不到 30 个，束宽取 8–32 就够用。</p>
+\underbrace{\text{stable}(S\cup\{i\})}_{\text{不会掉}}
+\ \wedge\ 
+\underbrace{\nexists\, j\notin S\cup\{i\}:\ j \prec_{\text{nec}} i}_{\text{不堵死后面}} .\]
+<p>\(B_r(i,j)\) 是 0.1 已有的方向阻挡关系。最后一项用 0.1 的阻挡规则得到的必要先后关系 \(\prec_{\text{nec}}\)：如果某个还没装的 \(j\) 必须在 \(i\) 之前装，现在装 \(i\) 就会把 \(j\) 堵死。这只是必要条件，挡不住所有死胡同，所以计划完成后还要倒着拆一遍做最终校验，失败时回溯。</p>
+<p>通过的动作按代价（§7）排序。最基本的策略是<strong>沿关系图往外扩展</strong>：候选只取和已装部分直接相连的零件。夹爪的标准答案大体就是这样排出来的（<a href="gripper-graph.html#order">夹爪关系图 §2</a>）。</p>
+<h3 id="mirror">2.2 拆和装一定互为镜像吗</h3>
+<p>不一定。“拆卸序列反过来就是装配序列”只在下面几个假设都成立时才对：</p>
+<table>
+<thead>
+<tr>
+<th>假设</th>
+<th>不成立的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>零件是刚体，运动可逆</td>
+<td>卡扣：装时靠变形压进去，拆时可能要用工具撬，甚至拆不下来</td>
+</tr>
+<tr>
+<td>没有不可逆的工艺</td>
+<td>胶接、焊接、铆接；压装时要用压力机沿一个方向压入</td>
+</tr>
+<tr>
+<td>运动只受几何约束</td>
+<td>装入需要对正和导向（倒角、定位销），拆出不需要；有过盈或预紧时，装和拆所需的力不同</td>
+</tr>
+<tr>
+<td>中间状态只看零件集合</td>
+<td>装的时候要临时扶住、夹住或把滑块推到某个位置，拆的时候不需要</td>
+</tr>
+<tr>
+<td>只关心可行性</td>
+<td>人的习惯不对称：装时先放大件、尽量从上往下放，倒过来并不是拆的习惯</td>
+</tr>
+</tbody>
+</table>
+<p>所以几何可行性层面（刚体、直线运动）可以用镜像关系做校验，但工艺和人的习惯层面必须按正向来规划。这也是选择正着装的另一个理由。</p>
 <h2 id="direction">3. 首选装入方向</h2>
 <h3 id="direction-def">3.1 定义</h3>
-<p>用螺钉固定的零件，人会沿螺钉轴线把它放到安装面上：先对正孔位，再压下去，再拧螺钉。这是图 2 里导轨和连接件的情况。</p>
+<p>用螺钉固定的零件，人会沿螺钉轴线把它放到安装面上：先对正孔位，再压下去，再拧螺钉。这是图 3 里导轨和连接件的情况。</p>
 <p>设紧固件 \(s\) 的轴线方向为 \(a_s\)（从钉头指向外），它接触的非紧固件中离钉头最近的是 \(h(s)\)，也就是被它<strong>压住</strong>的零件。零件 \(i\) 的首选拆出方向集合为</p>
 \[D_i^\ast=\{\,a_s : h(s)=i\,\}.\]
 <p>没有被任何螺钉压住的零件，\(D_i^\ast\) 为空，由配方（§6）或接触面法向补充。</p>
@@ -198,7 +275,7 @@
 <p>意思是：\(j\) 装上以后，\(i\) 就不能再按正常方式放进去了，所以 \(i\) 应当先装。这条关系不是几何上必须的（\(i\) 也许还能从别的方向勉强塞进去），所以作为强代价而不是硬约束：违反一次，代价加 \(w_{\text{pref}}\)。</p>
 <figure class="tfig">
 <img src="assets/tutorials/rail-preferred-direction_CN.svg" alt="左：0.1 的结果，连接件悬空先装，导轨沿轴线从侧面推进来。右：0.2 的预期，导轨连同滑块沿螺钉轴线放到基件上，拧导轨螺钉，再装连接件并拧 M2×6。右下写着：连接件挡住了导轨唯一的首选方向，所以导轨先于连接件。">
-<figcaption><b>图 2.</b> 夹爪导轨的例子。导轨被 2 颗 M2×12 压在舵机座上，钉头朝 CAD 的 \(-y\)，所以 \(D^\ast_{\text{导轨}}=\{-y\}\)。连接件骑在滑块上，正好挡住这个方向，于是得到 导轨 \(\prec_{\text{pref}}\) 连接件。在夹爪数据上验证过，见<a href="gripper-findings.html#check">夹爪测试 §4</a>。</figcaption>
+<figcaption><b>图 3.</b> 夹爪导轨的例子。导轨被 2 颗 M2×12 压在舵机座上，钉头朝 CAD 的 \(-y\)，所以 \(D^\ast_{\text{导轨}}=\{-y\}\)。连接件骑在滑块上，正好挡住这个方向，于是得到 导轨 \(\prec_{\text{pref}}\) 连接件。在夹爪数据上验证过，见<a href="gripper-findings.html#check">夹爪测试 §4</a>。</figcaption>
 </figure>
 
 <h3 id="fixture">3.3 基件朝向</h3>
@@ -209,7 +286,7 @@
 <p>螺钉应当出现在它所压住的零件被放上去的那一步，并且要求它拧进去的零件已经在场：</p>
 \[\text{step}(s)=\text{step}\big(h(s)\big),\qquad
 \text{要求：}\ \forall j\in N(s)\setminus\{h(s)\}:\ \text{step}(j)\le \text{step}\big(h(s)\big),\]
-<p>\(N(s)\) 是 \(s\) 接触的非紧固件。螺母跟随它的螺钉。按这条规则，图 2 里的 M2×6 回到连接件那一步，导轨那一步只剩导轨自己的 M2×12。手指叠层的螺钉也会按每一层分开，不再堆在最后一层上。</p>
+<p>\(N(s)\) 是 \(s\) 接触的非紧固件。螺母跟随它的螺钉。按这条规则，图 3 里的 M2×6 回到连接件那一步，导轨那一步只剩导轨自己的 M2×12。手指叠层的螺钉也会按每一层分开，不再堆在最后一层上。</p>
 <p>钉头压着谁，用“离钉头顶面最近的接触零件”判断。钉头沉在某个零件的沉孔里、又紧挨着另一个零件时，这个判断可能出错（夹爪的舵机螺钉疑似如此，§10），所以每条归属都会写进讲解，方便人发现和纠正。</p>
 <h2 id="stability">5. 安装稳定性</h2>
 <h3 id="gravity">5.1 会不会掉</h3>
@@ -228,24 +305,24 @@
 </ol>
 <p><strong>安装位形。</strong> 有的零件只有在机构处于某个范围、甚至某个确定的位置时才能装上。最典型的是闭环：曲柄、中间连杆、滑块连接件组成一个闭环，最后一根连杆装上时，两端的孔必须同时对正，舵机角度和滑块位置都被确定下来。因此状态要扩充为“已装集合 + 机构位形” \((S, q)\)。CAD 本身给出了一个必定能闭合的位形 \(q_{\text{CAD}}\)，所以默认做法是：闭合前先把机构摆到 CAD 位形，在步骤里写明“把舵机转到某角度、把滑块推到某位置”。只有工具够不到时，才沿活动件的自由度 \(L_i\) 搜索别的位形。</p>
 <h3 id="modules">5.3 连通性与模块</h3>
-<p>在拆卸搜索里要求剩下的部分始终连通，对应到装配就是：<strong>每一步结束时，已装的部分是一个整体</strong>，不会出现悬空的零件。连接图的节点是项，两个项之间有面接触、或被同一颗螺钉夹住，就连一条边。</p>
-<p>如果在某个状态，拆掉一组零件 \(M\) 之后剩下的仍然连通，而 \(M\) 自己也连通，\(M\) 作为一个刚体能沿某个方向 \(d\) 拆出：</p>
-\[\forall j\in S\setminus M:\ B_d(M,j)=0 ,\]
+<p>搜索中要求：<strong>每一步结束时，已装的部分是一个整体</strong>，不会出现悬空的零件。连接图的节点是项，两个项之间有面接触、或被同一颗螺钉夹住，就连一条边。</p>
+<p>模块是一组还没装的零件 \(M\)：它自己连成一体，可以先在旁边单独装好，然后作为一个刚体沿某个方向 \(r\) 装到已装部分 \(S\) 上：</p>
+\[\forall j\in S:\ B_r(M,j)=0 ,\]
 <p>那么 \(M\) 就是一个候选模块：先在桌上单独装好，再整体装到主体上。\(B_d(M,j)\) 把 \(M\) 的网格合并后用现有的 <code>BlockingAnalyzer</code> 计算。候选的 \(M\) 不需要枚举所有子集，从“被同一组紧固件穿在一起的零件”出发就能覆盖大多数情况。模块只是一个选项：先在旁边装好有时更快，但不是必须的。夹爪的标准答案里，两侧手指是在主体上逐层装的（<a href="gripper-findings.html#reference">夹爪测试 §5</a>），所以规划器只在主体上装不下去、或者模块能明显减少翻面和工具更换时才提出模块。左右两侧结构相同，规划一次、执行两次即可，两侧之间可以并行。</p>
 <h2 id="recipes">6. 组件配方</h2>
 <p>有些经验只对某类零件成立，从一般的几何特征推不出来。这类经验写成配方：怎样认出这类零件、按什么方式装、装之前要注意什么、讲解怎么写。下面是导轨的例子：</p>
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear-guide</span><span class="w"></span>
-<span class="w">  </span><span class="nt">match</span><span class="p">:</span><span class="w"></span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;MGN*&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;HGR*&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;*rail*&quot;</span><span class="p p-Indicator">]</span><span class="w">       </span><span class="c1"># 名称线索</span><span class="w"></span>
-<span class="w">    </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">long-prism-with-carriages</span><span class="w">    </span><span class="c1"># 一根长棱柱，上面骑着几个滑块</span><span class="w"></span>
-<span class="w">  </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rail + carriages</span><span class="w">                   </span><span class="c1"># 滑块不离开导轨（拆下会掉滚珠），按一件处理</span><span class="w"></span>
-<span class="w">  </span><span class="nt">insert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">clamp-screw-axis</span><span class="w">                 </span><span class="c1"># 沿导轨螺钉轴线放到安装面上</span><span class="w"></span>
-<span class="w">  </span><span class="nt">moving</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">carriages</span><span class="p">:</span><span class="w"> </span><span class="nv">rail-axis</span><span class="p p-Indicator">}</span><span class="w">           </span><span class="c1"># 滑块是活动件，可沿导轨轴线移动（§5.2）</span><span class="w"></span>
-<span class="w">  </span><span class="nt">before</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parts-on-carriages</span><span class="w">               </span><span class="c1"># 骑在滑块上的零件在导轨之后</span><span class="w"></span>
-<span class="w">  </span><span class="nt">tool_access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">move-carriages</span><span class="w">              </span><span class="c1"># 拧导轨螺钉时可以把滑块推开</span><span class="w"></span>
-<span class="w">  </span><span class="nt">explain</span><span class="p">:</span><span class="w"></span>
-<span class="w">    </span><span class="nt">zh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">先装导轨：滑块上的零件装好以后，导轨就不能从安装面方向放进去了。</span><span class="w"></span>
-<span class="w">    </span><span class="nt">en</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fit the rail first; once parts sit on the carriages, it can no longer go onto its mounting face.</span><span class="w"></span>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear-guide</span>
+<span class="w">  </span><span class="nt">match</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"MGN*"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"HGR*"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"*rail*"</span><span class="p p-Indicator">]</span><span class="w">       </span><span class="c1"># 名称线索</span>
+<span class="w">    </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">long-prism-with-carriages</span><span class="w">    </span><span class="c1"># 一根长棱柱，上面骑着几个滑块</span>
+<span class="w">  </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rail + carriages</span><span class="w">                   </span><span class="c1"># 滑块不离开导轨（拆下会掉滚珠），按一件处理</span>
+<span class="w">  </span><span class="nt">insert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">clamp-screw-axis</span><span class="w">                 </span><span class="c1"># 沿导轨螺钉轴线放到安装面上</span>
+<span class="w">  </span><span class="nt">moving</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">carriages</span><span class="p">:</span><span class="w"> </span><span class="nv">rail-axis</span><span class="p p-Indicator">}</span><span class="w">           </span><span class="c1"># 滑块是活动件，可沿导轨轴线移动（§5.2）</span>
+<span class="w">  </span><span class="nt">before</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">parts-on-carriages</span><span class="w">               </span><span class="c1"># 骑在滑块上的零件在导轨之后</span>
+<span class="w">  </span><span class="nt">tool_access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">move-carriages</span><span class="w">              </span><span class="c1"># 拧导轨螺钉时可以把滑块推开</span>
+<span class="w">  </span><span class="nt">explain</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">zh</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">先装导轨：滑块上的零件装好以后，导轨就不能从安装面方向放进去了。</span>
+<span class="w">    </span><span class="nt">en</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fit the rail first; once parts sit on the carriages, it can no longer go onto its mounting face.</span>
 </code></pre></div></div>
 <p>夹爪需要的另外几条配方：</p>
 <table>
@@ -389,7 +466,7 @@ w_{\text{stab}}\,c_{\text{stab}}(t)\Big).\]
 </tr>
 <tr>
 <td>3</td>
-<td>拆卸束搜索，加入连通性和稳定性（§2、§5）</td>
+<td>正向搜索，加入连通性、稳定性和“不堵死后面”的检查（§2、§5）</td>
 <td>9–14 步悬空的零件</td>
 </tr>
 <tr>
@@ -495,7 +572,7 @@ w_{\text{stab}}\,c_{\text{stab}}(t)\Big).\]
 </table></div>
       </article>
       </div>
-      <div class="article-foot"><a href="https://github.com/peiyuwang1018/cad2mise/edit/main/wiki/pages/design-v02.md">编辑本页 ↗</a></div>
+      <div class="article-foot"><a href="https://github.com/peiyuwang1018/cad2mise/edit/main/wiki/pages/design-v02.md">编辑本页 ↗</a><a href="gripper-graph.html">下一章 · 夹爪关系图 →</a></div>
     </main>
   </div>
 </div>

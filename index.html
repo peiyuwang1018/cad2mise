@@ -44,7 +44,7 @@
           </a>
         </details>
         <details class="nav-group" data-section="design-notes" data-theme="design-notes" open>
-          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="3 页">3</span><span class="group-chevron" aria-hidden="true"></span></summary>
           <a class="nav-item" data-chapter href="gripper-findings.html" title="夹爪测试：0.1 版的问题">
             <span class="nav-emoji" aria-hidden="true">🔬</span>
             <span class="nav-text">夹爪测试：0.1 的问题</span>
@@ -52,6 +52,10 @@
           <a class="nav-item" data-chapter href="design-v02.html" title="0.2 设计：经验知识与安装稳定性">
             <span class="nav-emoji" aria-hidden="true">💡</span>
             <span class="nav-text">0.2 设计：经验与稳定性</span>
+          </a>
+          <a class="nav-item" data-chapter href="gripper-graph.html" title="夹爪关系图">
+            <span class="nav-emoji" aria-hidden="true">🕸️</span>
+            <span class="nav-text">夹爪关系图</span>
           </a>
         </details>
         <details class="nav-group" data-section="project" data-theme="project" open>
@@ -81,7 +85,7 @@
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="gripper-findings.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>设计</span><span class="tab-chevron" aria-hidden="true"></span></a>
-          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a></div></div>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a><a class="panel-link" href="gripper-graph.html"><span aria-hidden="true">🕸️</span><span>夹爪关系图</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="roadmap-log.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span>项目</span><span class="tab-chevron" aria-hidden="true"></span></a>
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="roadmap-log.html"><span aria-hidden="true">📅</span><span>路线图与日志</span></a><a class="panel-link" href="references.html"><span aria-hidden="true">🔭</span><span>参考资料</span></a></div></div>
@@ -130,9 +134,9 @@
             <div class="section-chips"><a href="pipeline.html" title="当前版本从 STEP 到计划的五个环节：读取装配树、把零件归成项、方向阻挡分析、五条先后规则、排序与分步。每一节对应一个源文件，最后列出三个输出文件和已知局限。"><span aria-hidden="true">⚙️</span>0.1 流程总览</a></div>
           </div>
           <div class="section-card" data-theme="design-notes">
-            <a class="section-card-head" href="gripper-findings.html"><span class="section-card-icon"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><strong>设计笔记</strong><span class="section-card-count">2</span></a>
+            <a class="section-card-head" href="gripper-findings.html"><span class="section-card-icon"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><strong>设计笔记</strong><span class="section-card-count">3</span></a>
             <p>在真实装配体上发现的问题，以及下一版怎样改。每条结论都注明日期。</p>
-            <div class="section-chips"><a href="gripper-findings.html" title="用 Remibot 夹爪的 STEP 测试 0.1 版：计划能算出来，但有悬空零件、导轨从侧面插入、一步十几颗螺钉等明显不合理的地方。本页记录现象，并逐条追到原因。"><span aria-hidden="true">🔬</span>夹爪测试：0.1 的问题</a><a href="design-v02.html" title="0.1 只回答“几何上能不能装进去”。0.2 要回答“人会怎样装”：零件从哪个方向放、放上去靠什么稳住、螺钉跟哪一步、哪些零件先组成模块。本页给出每一项的定义、公式和在夹爪上的预期效果。"><span aria-hidden="true">💡</span>0.2 设计：经验与稳定性</a></div>
+            <div class="section-chips"><a href="gripper-findings.html" title="用 Remibot 夹爪的 STEP 测试 0.1 版：计划能算出来，但有悬空零件、导轨从侧面插入、一步十几颗螺钉等明显不合理的地方。本页记录现象，并逐条追到原因。"><span aria-hidden="true">🔬</span>夹爪测试：0.1 的问题</a><a href="design-v02.html" title="0.1 只回答“几何上能不能装进去”。0.2 要回答“人会怎样装”：零件从哪个方向放、放上去靠什么稳住、螺钉跟哪一步、哪些零件先组成模块。本页给出每一项的定义、公式和在夹爪上的预期效果。"><span aria-hidden="true">💡</span>0.2 设计：经验与稳定性</a><a href="gripper-graph.html" title="把 Remibot 夹爪画成一张关系图：节点是零件、外购单元和轴系，连线是螺钉固定、转动副、移动副和仅接触。可以按标准答案逐步查看，并对照图的结构理解装配顺序。"><span aria-hidden="true">🕸️</span>夹爪关系图</a></div>
           </div>
           <div class="section-card" data-theme="project">
             <a class="section-card-head" href="roadmap-log.html"><span class="section-card-icon"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg></span><strong>项目</strong><span class="section-card-count">2</span></a>
