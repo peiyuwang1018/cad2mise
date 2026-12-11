@@ -41,8 +41,8 @@ NODES = {
     "fbR":     ("Finger_Base",         ("x", "max"),          330,  150, 6, "右手指基座"),
     "fmL":     ("Finger_Middle_Layer", ("x", "min"),         -330,   80, 7, "左手指中间层"),
     "fmR":     ("Finger_Middle_Layer", ("x", "max"),          330,   80, 7, "右手指中间层"),
-    "fL":      ("Finger_",             ("x", "min"),         -330,   15, 7, "左外层手指（标准答案未单列，随中间层）"),
-    "fR":      ("Finger_",             ("x", "max"),          330,   15, 7, "右外层手指"),
+    "fL":      ("Finger_",             ("x", "min"),         -330,   15, 7, "左外层：软的高摩擦接触层，计划粘在中间层上（标准答案未单列）"),
+    "fR":      ("Finger_",             ("x", "max"),          330,   15, 7, "右外层：软的高摩擦接触层，计划粘在中间层上"),
 }
 # Pivot shaft systems: pin + needle cage + flanged bronze bushing (+ lock nut), between two links.
 PIVOTS = {
@@ -58,6 +58,11 @@ JOINTS = [
     ("revolute", "servo", "crank", "舵机输出轴，主动转动副"),
     ("prismatic", "connL", "railA", "滑块沿导轨 A 移动"), ("prismatic", "connL", "railB", "滑块沿导轨 B 移动"),
     ("prismatic", "connR", "railA", "滑块沿导轨 A 移动"), ("prismatic", "connR", "railB", "滑块沿导轨 B 移动"),
+]
+# Planned joints that the CAD does not show (hand annotation): type, a, b, note.
+BONDS = [
+    ("bonded", "fmL", "fL", "胶粘（计划）：外层是软的高摩擦接触层，粘在中间层上"),
+    ("bonded", "fmR", "fR", "胶粘（计划）：外层是软的高摩擦接触层，粘在中间层上"),
 ]
 REFERENCE = [
     [1, "舵机座 零部件1:1", "基件"], [2, "舵机", "曲柄可与下一步并行"], [3, "两根导轨及导轨螺钉", "先装直接相连的零件"],
@@ -165,6 +170,8 @@ def main(step: str) -> None:
     for pid, (name, a, b, *_rest) in PIVOTS.items():
         edges.append({"type": "revolute", "a": pid, "b": a, "label": "转动副（轴系）", "source": "manual"})
         edges.append({"type": "revolute", "a": pid, "b": b, "label": "转动副（轴系）", "source": "manual"})
+    for t, a, b, note in BONDS:
+        edges.append({"type": t, "a": a, "b": b, "label": note, "source": "manual"})
     jointed = {(e["a"], e["b"]) for e in edges if e["type"] != "fastened"}
     jointed |= {(b, a) for a, b in jointed}
     seen = set()

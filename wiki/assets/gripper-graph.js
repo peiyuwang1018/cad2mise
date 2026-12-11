@@ -11,13 +11,14 @@
     fastened:  { name: "螺钉固定", cls: "e-fastened" },
     revolute:  { name: "转动副", cls: "e-revolute" },
     prismatic: { name: "移动副", cls: "e-prismatic" },
+    bonded:    { name: "胶粘", cls: "e-bonded" },
     contact:   { name: "仅接触", cls: "e-contact" },
   };
   const KINDS = { base: "基件", made: "自制件", purchased: "外购件", pivot: "轴系" };
   const SOURCE = { geometry: "由几何计算得到（接触、螺钉）", manual: "人工标注（0.2 关系图应自动识别）" };
   const byId = Object.fromEntries(data.nodes.map(n => [n.id, n]));
   const steps = data.reference.length;
-  let step = steps, shown = { fastened: true, revolute: true, prismatic: true, contact: true }, pinned = null;
+  let step = steps, shown = { fastened: true, revolute: true, prismatic: true, bonded: true, contact: true }, pinned = null;
 
   // layout: viewBox in drawing units, nodes are placed by x (symmetric) and y (outward = up)
   const W = 900, H = 640, X = x => W / 2 + x, Y = y => H - 40 - y;
@@ -119,7 +120,7 @@
     const c = t => data.edges.filter(e => e.type === t).length;
     return `<p class="gg-kicker">夹爪 · ${data.nodes.length} 个节点 · ${data.edges.length} 条关系</p><h3>把鼠标移到节点或连线上</h3>` +
       `<p>节点是人一次拿起的东西：零件、外购单元，或者一个轴系。紧固件不单独画，而是写在“螺钉固定”的连线上。拖动上方的滑块，按标准答案逐步看哪些零件已经装上。</p>` +
-      `<ul class="gg-rel"><li><span class="gg-tag e-fastened">螺钉固定</span>${c("fastened")} 条</li><li><span class="gg-tag e-revolute">转动副</span>${c("revolute")} 条</li><li><span class="gg-tag e-prismatic">移动副</span>${c("prismatic")} 条</li><li><span class="gg-tag e-contact">仅接触</span>${c("contact")} 条</li></ul>` +
+      `<ul class="gg-rel"><li><span class="gg-tag e-fastened">螺钉固定</span>${c("fastened")} 条</li><li><span class="gg-tag e-revolute">转动副</span>${c("revolute")} 条</li><li><span class="gg-tag e-prismatic">移动副</span>${c("prismatic")} 条</li><li><span class="gg-tag e-bonded">胶粘</span>${c("bonded")} 条</li><li><span class="gg-tag e-contact">仅接触</span>${c("contact")} 条</li></ul>` +
       `<p class="gg-src">右上角的数字是标准答案中的步骤。橙色是当前这一步，灰色是还没装的。</p>`;
   }
   draw(); show(null);

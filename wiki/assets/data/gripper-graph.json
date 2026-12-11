@@ -138,7 +138,7 @@
    "x": -330,
    "y": 15,
    "step": 7,
-   "role": "左外层手指（标准答案未单列，随中间层）",
+   "role": "左外层：软的高摩擦接触层，计划粘在中间层上（标准答案未单列）",
    "source": "geometry"
   },
   {
@@ -148,7 +148,7 @@
    "x": 330,
    "y": 15,
    "step": 7,
-   "role": "右外层手指",
+   "role": "右外层：软的高摩擦接触层，计划粘在中间层上",
    "source": "geometry"
   },
   {
@@ -453,23 +453,23 @@
    "source": "manual"
   },
   {
+   "type": "bonded",
+   "a": "fmL",
+   "b": "fL",
+   "label": "胶粘（计划）：外层是软的高摩擦接触层，粘在中间层上",
+   "source": "manual"
+  },
+  {
+   "type": "bonded",
+   "a": "fmR",
+   "b": "fR",
+   "label": "胶粘（计划）：外层是软的高摩擦接触层，粘在中间层上",
+   "source": "manual"
+  },
+  {
    "type": "contact",
    "a": "railB",
    "b": "servo",
-   "label": "只有面接触，没有紧固件",
-   "source": "geometry"
-  },
-  {
-   "type": "contact",
-   "a": "fL",
-   "b": "fmL",
-   "label": "只有面接触，没有紧固件",
-   "source": "geometry"
-  },
-  {
-   "type": "contact",
-   "a": "fR",
-   "b": "fmR",
    "label": "只有面接触，没有紧固件",
    "source": "geometry"
   }

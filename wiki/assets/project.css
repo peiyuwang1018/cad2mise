@@ -412,12 +412,13 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
 .gg-rel li, .gg-members li { margin: 4px 0; }
 .gg-rel small { display: block; color: var(--muted); font-size: 11.5px; margin-left: 2px; }
 .gg-tag { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--ec); background: color-mix(in srgb, var(--ec) 12%, #fff); }
-.e-fastened { --ec: #475569; } .e-revolute { --ec: #6d28d9; } .e-prismatic { --ec: #0f766e; } .e-contact { --ec: #a0aab5; }
+.e-fastened { --ec: #475569; } .e-revolute { --ec: #6d28d9; } .e-prismatic { --ec: #0f766e; } .e-contact { --ec: #a0aab5; } .e-bonded { --ec: #be185d; }
 .gg-edge .gg-hit { stroke: transparent; stroke-width: 12; fill: none; cursor: pointer; }
 .gg-edge .gg-line { stroke: var(--ec); stroke-width: 1.8; fill: none; pointer-events: none; }
 .gg-edge.e-prismatic .gg-line { stroke-dasharray: 7 4; stroke-width: 2.2; }
 .gg-edge.e-revolute .gg-line { stroke-width: 2.2; }
 .gg-edge.e-contact .gg-line { stroke-dasharray: 2 4; }
+.gg-edge.e-bonded .gg-line { stroke-width: 3; stroke-dasharray: 1 3; stroke-linecap: round; }
 .gg-chip { fill: #fff; stroke: #cbd2da; }
 .gg-count { font: 600 10.5px var(--mono); fill: #475569; text-anchor: middle; pointer-events: none; }
 .gg-edge.later { opacity: .18; }
