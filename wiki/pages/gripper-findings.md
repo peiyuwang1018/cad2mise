@@ -39,7 +39,7 @@ cad2mise local/remibot_simplified_with_gripper.step -o local/out \
 
 <figure class="tfig">
 <iframe class="viewer-embed" src="assets/viewer/index.html?dir=../plans/gripper-v01/" title="0.1 版夹爪计划的分步播放器" loading="lazy"></iframe>
-<figcaption><b>交互.</b> 0.1 版的 27 步。点一下画面后用 ← / → 切换步骤，拖动旋转，滚轮缩放。第 3–4 步是悬空的滑块连接件，第 5–6 步是沿轴向插入的导轨，右侧面板底部是 5 条警告。这是旧算法的结果，0.2 的规划器实现后，这里会换成新的计划并保留旧的作对照。</figcaption>
+<figcaption><b>交互.</b> 0.1 版的 27 步。点一下画面后用 ← / → 切换步骤，拖动旋转，滚轮缩放。第 3–4 步是悬空的滑块连接件，第 5–6 步是沿轴向插入的导轨，右侧面板底部是 5 条警告。这是旧算法的结果，0.2 的规划器实现后，这里会换成新的计划并保留旧的作对照。 <a href="player.html">在播放器页面查看</a>，或<a href="assets/viewer/index.html?dir=../plans/gripper-v01/">全屏打开</a>。</figcaption>
 </figure>
 
 ### 2.1 零件悬在空中 {#floating}

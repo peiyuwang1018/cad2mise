@@ -33,7 +33,7 @@ zh-CN:
     Theory: 装配规划背后的原理，每一篇都落到 cad2mise 的代码上。
     Project: 路线图和按日期记录的工作日志。
   lead: cad2mise 读入一个 STEP 装配体，为没见过这个产品的装配者准备好 mise en place：零件之间的先后约束、分步计划、每一步的工具，以及每条约束的理由。它是 Remibot 协作装配演示的离线部分。
-  heroButtons: [quick-start, design-v02, roadmap-log]
+  heroButtons: [quick-start, player, design-v02]
   heroAlt: 分步播放器：箱体例子第 3 步，端盖和四颗螺钉从上方飞入，右侧面板列出这一步的说明、工具和先后约束的理由
   heroCaption: 分步播放器 · 箱体例子第 3 步
   builtBy: 网站制作：

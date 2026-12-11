@@ -9,6 +9,7 @@ sections:
 pages:
   quick-start: "🚀"
   pipeline: "⚙️"
+  player: "▶️"
   gripper-findings: "🔬"
   gripper-graph: "🕸️"
   design-v02: "💡"

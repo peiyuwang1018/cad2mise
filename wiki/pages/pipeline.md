@@ -83,7 +83,7 @@ summary: 当前版本从 STEP 到计划的五个环节：读取装配树、把�
 
 <figure class="tfig">
 <iframe class="viewer-embed" src="assets/viewer/index.html?dir=../plans/housing_example/" title="箱体例子的分步播放器" loading="lazy"></iframe>
-<figcaption><b>交互.</b> 箱体例子的计划，由下表的 <code>assembly_plan.json</code> 和 <code>model.glb</code> 驱动。第 3 步端盖和螺钉从上方飞入，右侧“为什么在这一步”是阻挡约束的理由；第 4 步铭牌只依赖第 1 步。</figcaption>
+<figcaption><b>交互.</b> 箱体例子的计划，由下表的 <code>assembly_plan.json</code> 和 <code>model.glb</code> 驱动。第 3 步端盖和螺钉从上方飞入，右侧“为什么在这一步”是阻挡约束的理由；第 4 步铭牌只依赖第 1 步。 <a href="player.html">在播放器页面查看</a>，或<a href="assets/viewer/index.html?dir=../plans/housing_example/">全屏打开</a>。</figcaption>
 </figure>
 
 | 文件 | 内容 |

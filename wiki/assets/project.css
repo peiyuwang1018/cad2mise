@@ -467,6 +467,10 @@ html:has(.board-page) { overflow-y:scroll; scrollbar-gutter:stable; }
 /* Drawings inlined as SVG markup (<!-- include: ... -->) */
 .prose .tfig > svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 /* Embedded step player (viewer/index.html) */
-.prose .viewer-embed { display: block; width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 8px; background: #f6f8fb; }
+.prose .viewer-embed { display: block; width: 100%; height: 640px; border: 1px solid var(--line); border-radius: 8px; background: #f6f8fb; }
 .prose .viewer-hint { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
 @media (max-width: 760px) { .prose .viewer-embed { height: 80vh; } }
+.prose .viewer-embed.player { height: min(78vh, 760px); }
+.prose .player-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
+.prose .player-tabs a { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--body); font-size: 13px; text-decoration: none; }
+.prose .player-tabs a:hover, .prose .player-tabs a:focus { border-color: var(--blue); color: var(--blue); }
