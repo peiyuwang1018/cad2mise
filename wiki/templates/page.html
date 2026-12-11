@@ -1,0 +1,129 @@
+{%- macro symbol(name) -%}
+<svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if name == "house" %}<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+{%- elif name == "compass" %}<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>
+{%- elif name == "layers" %}<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+{%- elif name == "lightbulb" %}<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>
+{%- elif name == "book-open" %}<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+{%- elif name == "flask-conical" %}<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>
+{%- elif name == "folders" %}<path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/>
+{%- endif %}</svg>
+{%- endmacro -%}
+{%- macro emoji(p) -%}{{ icons.pages.get(p.key, "📄") }}{%- endmacro -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="{{ root }}assets/cad2mise-mark.svg">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="{{ (page.summary or ui.lead) | e }}">
+  <title>{% if page.key != "home" %}{{ page.title | e }} · {% endif %}{{ ui.site }}</title>
+  <link rel="stylesheet" href="{{ root }}assets/handbook.css?v={{ built }}">
+  <link rel="stylesheet" href="{{ root }}assets/project.css?v={{ built }}">
+  {% if page.math %}<script src="{{ root }}assets/math/temml.min.js" defer></script>
+  <script src="{{ root }}assets/math.js" defer></script>{% endif %}
+  <script src="{{ root }}assets/search-index.js?v={{ built }}" defer></script>
+  <script src="{{ root }}assets/portal.js" defer></script>
+  <script src="{{ root }}assets/handbook.js?v={{ built }}" defer></script>
+</head>
+<body data-home="{{ 'true' if page.key == 'home' else 'false' }}" data-root="{{ root }}">
+<a class="skip" href="#main">{{ ui.skip }}</a>
+<div class="shell">
+  <aside class="side" aria-label="{{ ui.chapters }}">
+    <div class="side-top">
+      <a class="brand" href="{{ root }}{{ home.file }}"><img class="brand-mark" src="{{ root }}assets/cad2mise-mark.svg" width="38" height="38" alt=""><span>cad2mise<small>{{ ui.handbook }}</small></span></a>
+      <button class="menu" type="button" aria-controls="side-body" aria-expanded="false" hidden>{{ ui.contents }}</button>
+    </div>
+    <div id="side-body">
+      <div class="search" hidden>
+        <label for="query">{{ ui.search }}</label>
+        <div class="search-field"><span class="lens" aria-hidden="true"></span><input id="query" type="search" placeholder="{{ ui.search }}" autocomplete="off"><kbd>/</kbd></div>
+        <div class="results" hidden><span class="count" role="status"></span><ul></ul></div>
+      </div>
+      <nav aria-label="{{ ui.chapters }}">
+        <a class="nav-item" href="{{ root }}{{ home.file }}"{% if page.key == "home" %} aria-current="page"{% endif %}>{{ symbol("house") }}<span class="nav-text">{{ ui.home }}</span></a>
+        {% for s in sections %}
+        <details class="nav-group" data-section="{{ s.key | slugify }}" data-theme="{{ s.key | slugify }}" open>
+          <summary class="group-label">{{ symbol(s.icon) }}<span class="group-name">{{ s.name }}</span><span class="group-count" aria-label="{{ s.members | length }} {{ ui.pages }}">{{ s.members | length }}</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          {% for item in s.members %}
+          <a class="nav-item" data-chapter href="{{ root }}{{ item.file }}" title="{{ item.title | e }}"{% if item is sameas page %} aria-current="page"{% endif %}>
+            <span class="nav-emoji" aria-hidden="true">{{ emoji(item) }}</span>
+            <span class="nav-text">{{ (item.nav_title or item.title) | e }}</span>
+          </a>
+          {% endfor %}
+        </details>
+        {% endfor %}
+      </nav>
+      <footer class="side-footer"><span>{{ ui.updated }}</span><time datetime="{{ built }}">{{ built }}</time><a class="license" href="{{ repo }}/blob/main/LICENSE" rel="license">{{ ui.license }}</a></footer>
+    </div>
+  </aside>
+  <div class="reading">
+    <header class="top">
+      <div class="crumb"><a href="{{ root }}{{ home.file }}">{{ ui.handbook }}</a><span aria-hidden="true">/</span><span>{% if page.key == "home" %}<span aria-hidden="true">🏠</span> {{ ui.home }}{% else %}{{ ui.sections[page.section] }}{% endif %}</span></div>
+      <div class="top-right">
+      <nav class="sections" aria-label="{{ ui.sectionsLabel }}">{% for s in sections %}
+        <div class="section-menu">
+          <a class="section-tab" href="{{ root }}{{ s.members[0].file }}"{% if page.section == s.key %} aria-current="true"{% endif %}>{{ symbol(s.icon) }}<span>{{ s.tab }}</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col">{% for item in s.members %}<a class="panel-link" href="{{ root }}{{ item.file }}"><span aria-hidden="true">{{ emoji(item) }}</span><span>{{ (item.nav_title or item.title) | e }}</span></a>{% endfor %}</div></div>
+        </div>{% endfor %}
+      </nav>
+      <div class="tools">{% if translations | length > 1 %}<nav class="languages" aria-label="{{ ui.language }}">{% for alt in translations %}<a lang="{{ alt.lang }}" href="{{ root }}{{ alt.file }}"{% if alt.lang == page.lang %} aria-current="page"{% endif %}>{{ 'EN' if alt.lang == 'en' else '中文' }}</a>{% endfor %}</nav>{% endif %}<a class="repository" href="{{ repo }}" title="{{ ui.repository }}"><svg class="gh-mark" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+    {% if page.key == "home" %}
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>
+            <span class="hero-title"><img class="hero-mark" src="{{ root }}assets/cad2mise-mark.svg" width="86" height="86" alt="">cad2mise</span>
+            <span class="hero-subtitle">{{ ui.handbook }}</span>
+          </h1>
+          <p class="hero-lead"><span>{{ ui.lead }}</span></p>
+          <div class="actions">{% for key in ui.heroButtons %}{% set b = by_key[key] %}<a class="button{% if loop.first %} primary{% endif %}" href="{{ root }}{{ b.file }}"><span class="btn-emoji" aria-hidden="true">{{ emoji(b) }}</span>{{ b.button or b.nav_title or b.title }}{% if loop.first %}&nbsp;→{% endif %}</a>{% endfor %}</div>
+        </div>
+        <figure class="assembly hero-shot">
+          <img src="{{ root }}assets/viewer-housing-step3.png" width="1220" height="720" alt="{{ ui.heroAlt }}">
+          <figcaption><span class="hero-still-caption">{{ ui.heroCaption }}</span></figcaption>
+        </figure>
+      </div>
+      <div class="institutions">
+        <a href="https://www.kit.edu/english/"><img class="kit" src="{{ root }}assets/kit.png" alt="Karlsruhe Institute of Technology (KIT)"></a>
+        <a href="https://www.imi.kit.edu/english/"><img class="imi" src="{{ root }}assets/imi.png" alt="Institute for Information Management in Engineering (IMI)"></a>
+        <a href="https://www.imi.kit.edu/english/4418.php"><img class="mairo" src="{{ root }}assets/mairo.png" alt="Machine Intelligence and Robotics Lab (MaiRo)"></a>
+        <div class="site-credit"><span>{{ ui.builtBy }} <strong>Peiyu Wang</strong></span><a href="https://peiyuwang1018.github.io/remibot/">{{ ui.remibotLink }} <span aria-hidden="true">→</span></a></div>
+      </div>
+      <dl class="specs">
+        {% for spec in ui.specs %}<div><dt>{{ spec[0] }}</dt><dd>{{ spec[1] }}</dd></div>{% endfor %}
+      </dl>
+      <section class="project-feature">
+        <div><h2 id="upstream">{{ ui.featureTitle }}</h2><p>{{ ui.featureText }}</p></div>
+        <div class="archive-links"><a href="https://peiyuwang1018.github.io/remibot/guides/assembly-demo_CN/">{{ ui.featureLink }} ↗</a><a href="{{ repo }}">{{ ui.repoLink }} ↗</a></div>
+      </section>
+      <section class="home-block" aria-labelledby="handbook-guides">
+        <div class="home-head"><h2 id="handbook-guides">{{ ui.directory }}</h2></div>
+        <div class="section-cards">
+        {% for s in sections %}
+          <div class="section-card" data-theme="{{ s.key | slugify }}">
+            <a class="section-card-head" href="{{ root }}{{ s.members[0].file }}"><span class="section-card-icon">{{ symbol(s.icon) }}</span><strong>{{ s.name }}</strong><span class="section-card-count">{{ s.members | length }}</span></a>
+            <p>{{ s.blurb }}</p>
+            <div class="section-chips">{% for item in s.members %}<a href="{{ root }}{{ item.file }}" title="{{ item.summary | e }}"><span aria-hidden="true">{{ emoji(item) }}</span>{{ item.nav_title or item.title }}</a>{% endfor %}</div>
+          </div>
+        {% endfor %}
+        </div>
+      </section>
+    {% else %}
+      <div class="reading-grid">
+      <aside id="outline" hidden><details><summary>{{ ui.onThisPage }}</summary><nav></nav></details></aside>
+      <article>
+        <header class="article-intro"><h1><span class="heading-icon" aria-hidden="true">{{ emoji(page) }}</span>{{ page.title | e }}</h1><p>{{ page.summary | e }}</p></header>
+        <div class="prose">{{ page.html }}</div>
+      </article>
+      </div>
+      <div class="article-foot"><a href="{{ repo }}/edit/main/{{ page.source }}">{{ ui.edit }} ↗</a>{% if next %}<a href="{{ root }}{{ next.file }}">{{ ui.next }} · {{ next.title }} →</a>{% endif %}</div>
+    {% endif %}
+    </main>
+  </div>
+</div>
+</body>
+</html>

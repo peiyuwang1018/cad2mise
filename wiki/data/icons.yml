@@ -1,0 +1,14 @@
+# Sidebar icons. sections: Lucide icon names drawn by the page template (house, compass, layers,
+# lightbulb, book-open, flask-conical, folders). pages: one emoji per page key.
+sections:
+  Start here: compass
+  Method: layers
+  Design notes: lightbulb
+  Theory: book-open
+  Project: folders
+pages:
+  quick-start: "🚀"
+  pipeline: "⚙️"
+  gripper-findings: "🔬"
+  design-v02: "💡"
+  roadmap-log: "📅"

@@ -111,11 +111,23 @@ pytest
 
 ## Next
 
-1. Visibility checkpoints: render after each step from the camera pose, find the last step at which
-   each screw is visible.
-2. Error-prone spots: look-alike fasteners, mirror pairs, near-symmetric parts.
-3. Step player: fasteners after their part instead of together with it, exploded overview.
-4. Backend adapter for Assemble Them All / ASAP; evaluation on their benchmark.
+Testing on the Remibot gripper showed that 0.1 only guarantees "no geometric conflict", not "a person
+would assemble it this way": parts left hanging, a rail slid in along its axis, screws grouped with
+the wrong step. Version 0.2 plans by searching disassembly states and adds:
+
+1. a known-answer test for the gripper and an evaluation script (precedence violations, floating steps);
+2. preferred insertion directions from the screws that clamp each part, fastener ownership, fixture orientation;
+3. connectivity and gravity stability of every intermediate state, moving parts (carriages, links);
+4. sub-assembly detection and a tree-shaped plan;
+5. component recipes (linear guide, pin joint, servo) as explicit, reviewable entries.
+
+The analysis and the design are in the handbook (below).
+
+## Handbook
+
+The handbook is in `docs/` (built from `wiki/` with `python tools/build_wiki.py`; it opens straight
+from disk). It covers a quick start, the 0.1 pipeline, the gripper findings, the 0.2 design and a
+dated work log. Chinese for now; English to follow.
 
 ## Licence
 

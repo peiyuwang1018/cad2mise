@@ -1,0 +1,77 @@
+# Interface text for each language. Section keys are shared by every page's `section`.
+zh-CN:
+  lang: zh-CN
+  site: cad2mise 手册
+  home: 首页
+  handbook: 装配规划手册
+  skip: 跳至正文
+  contents: 目录
+  updated: 手册上次更新
+  license: MIT 许可
+  search: 搜索手册
+  chapters: 手册章节
+  language: 页面语言
+  edit: 编辑本页
+  next: 下一章
+  pages: 页
+  onThisPage: 本页目录
+  sectionsLabel: 手册分区
+  repository: GitHub 上的源码
+  sections:
+    Start here: 从这里开始
+    Method: 方法参考
+    Design notes: 设计笔记
+    Theory: 理论教程
+    Project: 项目
+  tabs:
+    Method: 方法
+    Design notes: 设计
+  blurbs:
+    Start here: 安装、在测试件上跑一次、在浏览器里逐步查看计划。
+    Method: 当前版本的流程：从 STEP 读入零件，到先后约束、分步计划和三个输出文件。
+    Design notes: 在真实装配体上发现的问题，以及下一版怎样改。每条结论都注明日期。
+    Theory: 装配规划背后的原理，每一篇都落到 cad2mise 的代码上。
+    Project: 路线图和按日期记录的工作日志。
+  lead: cad2mise 读入一个 STEP 装配体，为没见过这个产品的装配者准备好 mise en place：零件之间的先后约束、分步计划、每一步的工具，以及每条约束的理由。它是 Remibot 协作装配演示的离线部分。
+  heroButtons: [quick-start, design-v02, roadmap-log]
+  heroAlt: 分步播放器：箱体例子第 3 步，端盖和四颗螺钉从上方飞入，右侧面板列出这一步的说明、工具和先后约束的理由
+  heroCaption: 分步播放器 · 箱体例子第 3 步
+  builtBy: 网站制作：
+  remibotLink: Remibot 实验手册
+  specs:
+    - [输入, STEP 装配体]
+    - [几何内核, OpenCascade（OCP）]
+    - [输出, assembly_plan.json · model.glb]
+  featureTitle: Remibot 协作装配演示的上游
+  featureText: 演示的在线部分（感知、任务调度、机械臂备料）读取 cad2mise 输出的 assembly_plan.json。演示的整体设计写在 Remibot 手册里。
+  featureLink: 协作装配演示
+  repoLink: cad2mise 源码
+  directory: 手册目录
+en:
+  lang: en
+  site: cad2mise handbook
+  home: Overview
+  handbook: Assembly planning handbook
+  skip: Skip to content
+  contents: Contents
+  updated: Handbook updated
+  license: MIT licence
+  search: Search handbook
+  chapters: Handbook chapters
+  language: Language
+  edit: Edit this page
+  next: Next
+  pages: pages
+  onThisPage: On this page
+  sectionsLabel: Handbook sections
+  repository: Source on GitHub
+  sections:
+    Start here: Start here
+    Method: Method
+    Design notes: Design notes
+    Theory: Theory
+    Project: Project
+  blurbs: {}
+  lead: cad2mise reads a STEP assembly and prepares the mise en place for someone who has never seen the product.
+  heroButtons: []
+  specs: []
