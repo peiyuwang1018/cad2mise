@@ -25,6 +25,10 @@ cad2mise assembly.step --summary                     # 只按类别列出零件�
 # （默认基件是最低的零件，并列时取最大的）
 cad2mise gripper.step -o out/ --only "*Gripper_New:1/*" \
     --unit "*Servo:1/*" --unit "*MGN7*" --base "零部件1"
+# 同样的设置写在项目配置里，配置还能写 CAD 看不出来的连接（胶粘、舵机输出）
+cad2mise gripper.step -o out/ --config eval/gripper/config.yaml
+# 把计划和人写的标准答案对比打分
+cad2mise-eval out/ eval/gripper/reference.yaml
 ```
 
 `out/` 中的输出：
@@ -34,6 +38,7 @@ cad2mise gripper.step -o out/ --only "*Gripper_New:1/*" \
 | `parts.json` | 每个实体：id、装配路径、尺寸、体积、所属的项 |
 | `assembly_plan.json` | 项、带理由的先后约束、约简后的偏序、步骤、警告；格式见 [`schemas/assembly_plan.schema.json`](schemas/assembly_plan.schema.json) |
 | `model.glb` | 每个项一个节点，按类别着色（自制件、外购件、紧固件） |
+| `graph.json` | 零件之间的连接及其来源：螺钉固定、压入（确认前是候选）、转动副、移动副、胶粘、接触 |
 
 ## 查看计划
 

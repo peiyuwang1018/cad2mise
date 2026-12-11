@@ -102,7 +102,48 @@ def tool_access():
     return a
 
 
-FIXTURES = {"housing_example": housing_example, "motor_bracket": motor_bracket, "tool_access": tool_access}
+def pivot():
+    """A link on a pin: a bushing pressed into the base plate, the pin through bushing and link, a nut.
+
+    Expected joints: press (bushing in base), revolute (base and link, through pin and bushing).
+    """
+    base = cq.Workplane("XY").box(40, 20, 6, centered=(True, True, False)).faces(">Z").workplane().hole(8)
+    bushing = cq.Workplane("XY").circle(4).circle(2).extrude(6)
+    link = (cq.Workplane("XY").box(30, 12, 4, centered=(True, True, False))
+            .faces(">Z").workplane().hole(4)).translate((0, 0, 6))
+    pin = (cq.Workplane("XY").circle(2).extrude(14).translate((0, 0, -2))
+           .union(cq.Workplane("XY").circle(3.5).extrude(2).translate((0, 0, -4))))
+    nut = cq.Workplane("XY").polygon(6, 7).circle(2).extrude(2.4).translate((0, 0, 10))
+    a = cq.Assembly(name="pivot")
+    a.add(base, name="base")
+    a.add(bushing, name="flanged bushing")
+    a.add(link, name="link")
+    a.add(pin, name="pin")
+    a.add(nut, name="ISO 7040 - M4:1")
+    return a
+
+
+def slide():
+    """A carriage on a rail (one bought unit, --unit "rail*") and a plate screwed to the carriage.
+
+    Expected joints: threaded (plate on carriage), prismatic (plate along the rail, x).
+    """
+    rail = cq.Workplane("XY").box(100, 8, 6, centered=(True, True, False))
+    carriage = (cq.Workplane("XY").box(20, 16, 10, centered=(True, True, False))
+                .cut(cq.Workplane("XY").box(20, 8, 6, centered=(True, True, False))))
+    carriage = carriage.cut(cq.Workplane("XY").center(0, 5).circle(1).extrude(10))
+    plate = (cq.Workplane("XY").box(30, 24, 3, centered=(True, True, False)).translate((0, 0, 10))
+             .cut(cq.Workplane("XY").center(0, 5).circle(1).extrude(20)))
+    a = cq.Assembly(name="slide")
+    a.add(rail, name="rail")
+    a.add(carriage, name="rail carriage")
+    a.add(plate, name="plate")
+    a.add(screw(2, 6, 3.8, 2).translate((0, 5, 13)), name="ISO 4762 - M2 x 6:1")
+    return a
+
+
+FIXTURES = {"housing_example": housing_example, "motor_bracket": motor_bracket, "tool_access": tool_access,
+            "pivot": pivot, "slide": slide}
 
 
 def build(out_dir):

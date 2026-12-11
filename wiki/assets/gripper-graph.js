@@ -15,7 +15,7 @@
     contact:   { name: "仅接触", cls: "e-contact" },
   };
   const KINDS = { base: "基件", made: "自制件", purchased: "外购件", pivot: "轴系" };
-  const SOURCE = { geometry: "由几何计算得到（接触、螺钉）", manual: "人工标注（0.2 关系图应自动识别）" };
+  const SOURCE = { geometry: "cad2mise 从几何自动识别（接触、螺钉轴线、同轴圆柱面、接触法向）", annotation: "项目标注：eval/gripper/config.yaml（CAD 里看不出来）", manual: "人工标注" };
   const byId = Object.fromEntries(data.nodes.map(n => [n.id, n]));
   const steps = data.reference.length;
   let step = steps, shown = { fastened: true, revolute: true, prismatic: true, bonded: true, contact: true }, pinned = null;

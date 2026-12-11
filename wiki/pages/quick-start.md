@@ -98,6 +98,13 @@ python3 -m http.server 8000
 ```bash
 mkdir -p local
 cp ../Remibot/kitchen_arm_ws/sim/cad/remibot_simplified_with_gripper.step local/
+cad2mise local/remibot_simplified_with_gripper.step -o local/out --config eval/gripper/config.yaml
+cad2mise-eval local/out eval/gripper/reference.yaml
+```
+
+第一条生成计划和关系图，第二条把计划和标准答案对比，打印先后关系违反、悬空步数等指标。`--config` 读入项目配置 `eval/gripper/config.yaml`，它等价于下面这些参数，另外还带着胶粘、舵机输出这类几何看不出来的连接：
+
+```bash
 cad2mise local/remibot_simplified_with_gripper.step -o local/out \
     --only "*Gripper_New:1/*" --unit "*Servo:1/*" --unit "*MGN7*" --base "零部件1"
 ```
@@ -108,7 +115,7 @@ cad2mise local/remibot_simplified_with_gripper.step -o local/out \
 | `--unit`（可重复） | 匹配且互相接触的零件合成一个外购单元：舵机；导轨连同滑块 |
 | `--base` | 指定基件，这里是舵机座 `零部件1` |
 
-`local/` 在 `.gitignore` 里，放进去的 STEP 不会被提交。大约一分半钟后输出 27 步和 5 条警告，然后打开 <http://localhost:8000/viewer/?dir=../local/out/>。这份结果里有不少明显不合理的地方，逐条分析见[夹爪测试](gripper-findings.html)。
+`local/` 在 `.gitignore` 里，放进去的 STEP 不会被提交。大约一分半钟后输出各类连接的数量、27 步和 5 条警告，然后打开 <http://localhost:8000/viewer/?dir=../local/out/>。这份结果里有不少明显不合理的地方，逐条分析见[夹爪测试](gripper-findings.html)。
 
 ## 6. 修改这份手册 {#wiki}
 

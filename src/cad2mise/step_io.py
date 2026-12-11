@@ -32,6 +32,23 @@ except ImportError:  # older OCP
 
 
 @dataclass
+class Cylinder:
+    """A cylindrical face, in the assembly frame: a shaft surface (convex) or a hole (not convex)."""
+
+    axis: np.ndarray             # unit direction
+    point: np.ndarray            # a point on the axis
+    radius: float                # mm
+    convex: bool                 # True: material inside (shaft, pin); False: material outside (hole, bore)
+    area: float                  # mm^2, from the triangulation
+    span: tuple[float, float]    # extent along the axis, measured from `point`
+
+    def to_dict(self) -> dict:
+        return {"axis": [round(float(v), 5) for v in self.axis], "point": [round(float(v), 4) for v in self.point],
+                "radius": round(self.radius, 4), "convex": self.convex, "area": round(self.area, 2),
+                "span": [round(self.span[0], 3), round(self.span[1], 3)]}
+
+
+@dataclass
 class Part:
     """One placed instance of a solid in the assembly."""
 
@@ -42,6 +59,7 @@ class Part:
     transform: np.ndarray        # 4x4 placement in the assembly frame
     mesh: trimesh.Trimesh        # triangulated geometry in the assembly frame (mm)
     axes: list[np.ndarray] = field(default_factory=list)  # unit axes of cylindrical faces, assembly frame
+    cylinders: list[Cylinder] = field(default_factory=list)  # the cylindrical faces themselves
 
     def summary(self) -> dict:
         lo, hi = self.mesh.bounds
@@ -66,17 +84,22 @@ def _trsf_matrix(loc: TopLoc_Location) -> np.ndarray:
     return m
 
 
-def _mesh_shape(shape, lin_tol: float, ang_tol: float) -> tuple[trimesh.Trimesh, list[np.ndarray]]:
+def _mesh_shape(shape, lin_tol: float, ang_tol: float) -> tuple[trimesh.Trimesh, list[np.ndarray], list[Cylinder]]:
     BRepMesh_IncrementalMesh(shape, lin_tol, False, ang_tol, True)
-    verts, faces, axes = [], [], []
+    verts, faces, axes, cylinders = [], [], [], []
     offset = 0
     exp = TopExp_Explorer(shape, TopAbs_FACE)
     while exp.More():
         face = TopoDS.Face_s(exp.Current())
         surf = BRepAdaptor_Surface(face)
+        cyl = None
         if surf.GetType() == GeomAbs_Cylinder:
-            d = surf.Cylinder().Axis().Direction()
+            c = surf.Cylinder()
+            d, o = c.Axis().Direction(), c.Axis().Location()
             axes.append(np.array([d.X(), d.Y(), d.Z()]))
+            # gp_Cylinder's normal points away from the axis in a direct frame; a reversed face flips it
+            convex = c.Position().Direct() != (face.Orientation() == TopAbs_REVERSED)
+            cyl = (axes[-1], np.array([o.X(), o.Y(), o.Z()]), float(c.Radius()), bool(convex))
         loc = TopLoc_Location()
         tri = BRep_Tool.Triangulation_s(face, loc)
         if tri is not None:
@@ -89,15 +112,20 @@ def _mesh_shape(shape, lin_tol: float, ang_tol: float) -> tuple[trimesh.Trimesh,
                 t = tri.Triangle(i)
                 a, b, c = t.Value(1), t.Value(2), t.Value(3)
                 tris.append((a, c, b) if face.Orientation() == TopAbs_REVERSED else (a, b, c))
+            if cyl is not None and len(tris):
+                t = np.array(tris) - 1
+                area = 0.5 * float(np.linalg.norm(np.cross(pts[t[:, 1]] - pts[t[:, 0]], pts[t[:, 2]] - pts[t[:, 0]]), axis=1).sum())
+                s = (pts - cyl[1]) @ cyl[0]
+                cylinders.append(Cylinder(cyl[0], cyl[1], cyl[2], cyl[3], area, (float(s.min()), float(s.max()))))
             verts.append(pts)
             faces.append(np.array(tris) - 1 + offset)
             offset += len(pts)
         exp.Next()
     if not verts:
-        return trimesh.Trimesh(), axes
+        return trimesh.Trimesh(), axes, cylinders
     mesh = trimesh.Trimesh(np.vstack(verts), np.vstack(faces), process=True)
     mesh.merge_vertices()
-    return mesh, axes
+    return mesh, axes, cylinders
 
 
 def read_step(path: str | Path, lin_tol: float = 0.1, ang_tol: float = 0.3) -> list[Part]:
@@ -129,7 +157,7 @@ def read_step(path: str | Path, lin_tol: float = 0.1, ang_tol: float = 0.3) -> l
                 walk(comps.Value(i), loc, sub)
             return
         shape = XCAFDoc_ShapeTool.GetShape_s(referred).Moved(loc)
-        mesh, axes = _mesh_shape(shape, lin_tol, ang_tol)
+        mesh, axes, cylinders = _mesh_shape(shape, lin_tol, ang_tol)
         if mesh.is_empty:
             return
         pid = "/".join(path + [inst])
@@ -137,7 +165,7 @@ def read_step(path: str | Path, lin_tol: float = 0.1, ang_tol: float = 0.3) -> l
         while pid in used_ids:
             pid, k = f"{base}#{k}", k + 1
         used_ids.add(pid)
-        parts.append(Part(pid, inst, _name(referred), list(path), _trsf_matrix(loc), mesh, axes))
+        parts.append(Part(pid, inst, _name(referred), list(path), _trsf_matrix(loc), mesh, axes, cylinders))
 
     free = _LabelSeq()
     tool.GetFreeShapes(free)

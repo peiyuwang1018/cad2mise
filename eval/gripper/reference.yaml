@@ -1,0 +1,44 @@
+# Reference order for the Remibot gripper (STEP: kitchen_arm_ws sim/cad/remibot_simplified_with_gripper.step,
+# sub-assembly Gripper_New). Given by Peiyu Wang on 11 Dec 2026 from building it. One reasonable order
+# among several: a plan is wrong only where it contradicts a stage dependency below.
+#
+# Item ids are those of `cad2mise ... --config eval/gripper/config.yaml` (fasteners are not scored).
+# `removal`: the direction the part leaves in (opposite of the insertion direction), in the CAD frame.
+
+stages:
+  - id: base
+    note: servo seat, holds the servo and both rails
+    items: ["*/Gripper_New:1/零部件1:1"]
+    after: []
+  - id: servo
+    items: ["*/Gripper_New:1/Servo:1/*"]
+    after: [base]
+  - id: rails
+    note: rails with their carriages and the rail screws; directly attached to what is already fitted
+    items: ["*/Gripper_New:1/MGN7R:*"]
+    after: [servo]
+    removal: [0, -1, 0]
+  - id: crank
+    note: can be fitted in parallel with the rails
+    items: ["*/Gripper_New:1/Servo_Crank_Arm:1"]
+    after: [servo]
+  - id: connectors
+    note: ride on the carriages
+    items: ["*/Gripper_New:1/Slider_Connector:*"]
+    after: [rails]
+    removal: [0, -1, 0]
+  - id: linkage
+    note: middle links, one pivot shaft system at a time; leave room for the wrench, hold the lock nut with a socket or pliers
+    items: ["*/Gripper_New:1/Middle_Link:*", "*/Gripper_New:1/MSB04-10:*", "*/Gripper_New:1/5909K1:*"]
+    after: [connectors, crank]
+  - id: finger_base
+    note: after the linkage, otherwise only pliers reach the connector-side lock nuts
+    items: ["*/Gripper_New:1/Finger_Base:*"]
+    after: [linkage]
+  - id: finger_middle
+    items: ["*/Gripper_New:1/Finger_Middle_Layer:*"]
+    after: [finger_base]
+
+# Not ordered by the reference:
+#   零部件4 (flanged bronze bushings): pressed into the crank and the connectors, when is open
+#   Finger_ (soft high-friction layer): glued onto the middle layer, when is open

@@ -91,6 +91,7 @@ summary: 当前版本从 STEP 到计划的五个环节：读取装配树、把�
 | `parts.json` | 每个零件实例：id、装配路径、尺寸、体积、所属的项 |
 | `assembly_plan.json` | 项、带理由的约束、约简后的偏序、步骤、警告；格式见 `schemas/assembly_plan.schema.json` |
 | `model.glb` | 每个项一个节点，按类别着色，播放器读取它 |
+| `graph.json` | 0.2 的关系图（12-11 加入）：零件之间的连接（螺钉固定、压入、转动副、移动副、胶粘、接触）及其来源，见 [0.2 设计 §11.1](design-v02.html#layers-graph) |
 
 ## 6. 已知局限 {#limits}
 

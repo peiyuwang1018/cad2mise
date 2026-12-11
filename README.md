@@ -32,6 +32,10 @@ cad2mise assembly.step --summary                     # list parts by kind, no pl
 # (the default base is the lowest part, the largest if tied)
 cad2mise gripper.step -o out/ --only "*Gripper_New:1/*" \
     --unit "*Servo:1/*" --unit "*MGN7*" --base "零部件1"
+# the same from a project file, which also holds joints the CAD cannot show (glue, servo output)
+cad2mise gripper.step -o out/ --config eval/gripper/config.yaml
+# score a plan against a reference order written by a person
+cad2mise-eval out/ eval/gripper/reference.yaml
 ```
 
 Outputs in `out/`:
@@ -41,6 +45,7 @@ Outputs in `out/`:
 | `parts.json` | every solid: id, assembly path, size, volume, the item it belongs to |
 | `assembly_plan.json` | items, order constraints with reasons, the reduced partial order, steps, warnings; format in [`schemas/assembly_plan.schema.json`](schemas/assembly_plan.schema.json) |
 | `model.glb` | one node per item, coloured by kind (made, purchased, fastener) |
+| `graph.json` | joints between parts with their source: threaded, press (candidate until confirmed), revolute, prismatic, bonded, contact |
 
 ## View the plan
 

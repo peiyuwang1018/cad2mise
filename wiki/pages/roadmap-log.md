@@ -16,8 +16,9 @@ summary: cad2mise 各版本要做的事和当前状态，以及按日期记录�
 | 0.1 | 浏览器分步播放器 | <span class="tag done">完成 12-09</span> |
 | 0.1 | 在夹爪上测试，找出问题 | <span class="tag done">完成 12-11</span> |
 | 0.2 | 夹爪标准答案；夹爪关系图（人工标注版） | <span class="tag done">完成 12-11</span> |
-| 0.2 | 评价脚本；0.1 基线 | <span class="tag plan">计划</span> |
-| 0.2 | 多层关系图（配合、运动、外部空间）与检查器接口 | <span class="tag plan">计划</span> |
+| 0.2 | 评价脚本；0.1 基线（M0） | <span class="tag done">完成 12-11</span> |
+| 0.2 | 关系图：配合层和运动层的自动识别（M1） | <span class="tag done">完成 12-11</span> |
+| 0.2 | 关系图：工具空间；检查器接口（M2） | <span class="tag plan">计划</span> |
 | 0.2 | 首选装入方向、紧固件归属、基件朝向 | <span class="tag plan">计划</span> |
 | 0.2 | 正向搜索（12-11 确定）；连通性；安装稳定性 | <span class="tag plan">计划</span> |
 | 0.2 | 模块识别与装配树；播放器支持模块 | <span class="tag plan">计划</span> |
@@ -29,6 +30,12 @@ summary: cad2mise 各版本要做的事和当前状态，以及按日期记录�
 | 手册 | 英文版；理论教程（方向阻挡、AND/OR 图、稳定性） | <span class="tag plan">计划</span> |
 
 ## 2. 工作日志 {#log}
+
+### 2026-12-11（晚）· M0 评价脚本与 M1 关系识别 {#log-1211-code}
+
+开始写 0.2 的代码。`eval/gripper/reference.yaml` 是按零件 id 写的标准答案（阶段和先后），`cad2mise-eval` 计算先后关系违反、悬空步数、装入方向和单步紧固件数。`relations.py` 从 B-rep 圆柱面、螺钉轴线和接触法向识别螺钉固定、压入、转动副、移动副，结果写进 `graph.json`；`--config` 读入项目配置（读取范围、外购单元、基件，以及胶粘等标注）。新增两个测试装配体（销轴、导轨滑块），测试 13 项全部通过。
+
+**结论：** 0.1 的基线是 27 步中 21 步悬空、4 个装入方向全错、先后关系违反 7.0 %、单步最多 20 颗紧固件（[0.2 设计 §8](design-v02.html#evaluation)）。在夹爪上，自动识别出的螺钉固定、轴系和移动副与手工标注完全一致；只有舵机输出的转动副和外层的胶粘需要标注（[夹爪关系图 §0.1](gripper-graph.html#compare)）。关系图页现在显示的是程序识别的结果。
 
 ### 2026-12-11 · 夹爪测试分析；手册上线 {#log-1211}
 
