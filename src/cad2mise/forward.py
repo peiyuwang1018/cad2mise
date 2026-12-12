@@ -9,6 +9,10 @@ candidate there.
 
 Candidates
     single     a part (or bought unit) that touches what is already in place
+    stack      parts strung on a screw whose other end is in place (bearings and shims on an idler
+               bolt), put in together and held until the screw goes through
+    shaft      a shaft (or a motor's output shaft) with the parts on it (bearings, pulleys), built on
+               the bench and put in as one rigid piece
     pin group  a part that turns on pins, put in together with the pins and the loose elements of
                those pin joints (needle cages, thrust washers), held by hand until the nuts are on.
                A link sandwiched between two needle cages touches nothing directly; only as a group
@@ -35,6 +39,8 @@ import sys
 import time
 from pathlib import Path
 
+import numpy as np
+
 from .check import (SeqState, World, check_step, load_world, natural, plan_from_check, report, short,
                     summarise, _config)
 
@@ -44,18 +50,79 @@ COST = {"warn": 10.0, "warn_moved": 8.0, "loose": 3.0, "loose_unstable": 6.0, "t
 MAX_BACKTRACK = 30
 
 
-def candidates(w: World, state: SeqState, remaining: set[int]) -> list[list[int]]:
-    """Groups of parts that could go in next (see the module docstring)."""
+def _shaft_axis(w: World, k: int):
+    """The long thin convex cylinder of a part (a shaft, or a motor's output shaft): (axis, point, r)."""
+    best = None
+    for p in w.items[k].parts:
+        for c in p.cylinders:
+            length = c.span[1] - c.span[0]
+            if c.convex and c.radius <= 10.0 and length >= 4 * c.radius and (best is None or length > best[3]):
+                best = (c.axis / np.linalg.norm(c.axis), c.point, c.radius, length)
+    return best
+
+
+def _coaxial(w: World, k: int, axis: np.ndarray, point: np.ndarray) -> bool:
+    for p in w.items[k].parts:
+        for c in p.cylinders:
+            if abs(abs(float(c.axis @ axis)) - 1) < 1e-3:
+                d = c.point - point
+                if np.linalg.norm(d - (d @ axis) * axis) < 0.5:
+                    return True
+    return False
+
+
+def _mounted_on(w: World, j: int, s: int) -> bool:
+    """Does part j sit on a shaft surface of part s: a bore of j fitting a convex cylinder of s, on the
+    same axis (a bearing's inner ring, a pulley's hub)?"""
+    for ps in w.items[s].parts:
+        for c in ps.cylinders:
+            if not c.convex:
+                continue
+            for pj in w.items[j].parts:
+                for h in pj.cylinders:
+                    if h.convex or abs(h.radius - c.radius) > 0.2 or abs(abs(float(h.axis @ c.axis)) - 1) > 1e-3:
+                        continue
+                    d = h.point - c.point
+                    if np.linalg.norm(d - (d @ c.axis) * c.axis) < 0.3:
+                        return True
+    return False
+
+
+def shaft_assemblies(w: World, remaining: set[int]) -> list[list[int]]:
+    """A shaft and the parts on it (bearings, pulleys, collars), to be built on the bench: a part with
+    other parts mounted on its shaft surfaces, or a long thin part with coaxial parts on it."""
+    out = []
+    for s in sorted(remaining, key=lambda k: natural(w.ids[k])):
+        if w.items[s].kind == "fastener" or s in w.belts or s in w.child_of:
+            continue
+        ax = _shaft_axis(w, s)
+        near = [j for j in w.touch[s] if j in remaining and w.items[j].kind != "fastener" and j not in w.belts
+                and j not in w.child_of]
+        # on a long thin shaft, everything coaxial rides on it (bearings, pulleys, collars); on a
+        # stubby part, only what fits its shaft surface and is smaller or a bearing: a housing is not
+        # mounted on the bearing it holds
+        on = [j for j in near if (ax is not None and _coaxial(w, j, ax[0], ax[1]))
+              or (_mounted_on(w, j, s) and (w.items[j].volume < w.items[s].volume
+                                             or any(p.solids >= 5 for p in w.items[j].parts)))]
+        if on:
+            out.append([s] + sorted(on, key=lambda j: natural(w.ids[j])))
+    return out
+
+
+def candidates(w: World, state: SeqState, remaining: set[int]) -> list[tuple[list[int], bool]]:
+    """Groups of parts that could go in next (see the module docstring), each with a flag: True for a
+    sub-assembly put in as one rigid piece, False for parts put in one after the other."""
     if not state.S:
-        return [[w.base]]
+        return [([w.base], False)]
     out: list[list[int]] = []
     seen: set[tuple] = set()
     solid_in = {j for j in state.S if w.items[j].kind != "fastener"}
     pressed = {j.a for j in w.rel["joints"] if j.type == "press"} | {j.b for j in w.rel["joints"] if j.type == "press"
                                                                      and w.role(j.b) in ("sleeve", "ring")}
+    remaining = {k for k in remaining if k not in w.child_of}     # they come with their host
     for k in sorted(remaining, key=lambda k: natural(w.ids[k])):
         if any(j in solid_in for j in w.touch[k]):
-            out.append([k])
+            out.append(([k], False))
             seen.add((k,))
         # pin group: k turns on pins whose other side is already in place
         extra: list[int] = []
@@ -71,8 +138,23 @@ def candidates(w: World, state: SeqState, remaining: set[int]) -> list[list[int]
         if extra:
             g = [k] + sorted(extra, key=lambda e: (w.role(e) == "pin", natural(w.ids[e])))
             if tuple(g) not in seen:
-                out.append(g)
+                out.append((g, False))
                 seen.add(tuple(g))
+    # stack group: parts strung on a screw whose other end is already in place (bearings and spacers
+    # on an idler bolt), put in together and held until the screw goes through
+    for f, chain in w.chains.items():
+        if f in state.done_f or not chain or not any(c in state.S for c in chain):
+            continue
+        rest = [c for c in chain if c in remaining]
+        if rest and all(c in remaining or c in state.S for c in chain) and tuple(rest) not in seen \
+                and not (len(rest) == 1 and (rest[0],) in seen):
+            out.append((rest, False))
+            seen.add(tuple(rest))
+    # shaft assembly: a shaft with what sits on it, built on the bench and put in as one piece
+    for g in shaft_assemblies(w, remaining):
+        if any(j in solid_in for m in g for j in w.touch[m]) and tuple(g) not in seen:
+            out.append((g, True))
+            seen.add(tuple(g))
     return out
 
 
@@ -144,8 +226,8 @@ def plan_forward(w: World, lookahead: bool = True, log=print) -> dict:
         if not remaining:
             break
         opts, rejected = [], []
-        for g in candidates(w, state, remaining):
-            rec, new = check_step(w, state, {"items": g, "fasteners": None}, planned, lookahead)
+        for g, rigid in candidates(w, state, remaining):
+            rec, new = check_step(w, state, {"items": g, "fasteners": None, "rigid": rigid}, planned, lookahead)
             evaluated += 1
             if rec["level"] == "error":
                 rejected.append((g, rec))
@@ -200,6 +282,38 @@ def plan_forward(w: World, lookahead: bool = True, log=print) -> dict:
     return result
 
 
+def _score(r: dict) -> tuple:
+    p, s = r["planner"], r["summary"]
+    total = sum(c["cost"] for c in r["choices"])
+    return (not p["complete"], s["error_steps"], s["warn_steps"], total)
+
+
+def choose_base(step: str, config: dict, tol: float, w: World, lookahead: bool = True, n: int = 5):
+    """No base given: try the parts most connected to the rest (then the biggest) as the base and keep
+    the plan that is complete with the fewest problems and the lowest cost."""
+    def degree(k):
+        return sum(1 for j in w.touch[k] if w.items[j].kind != "fastener")
+    cands = sorted((k for k in w.solid if k not in w.child_of and k not in w.belts),
+                   key=lambda k: (-degree(k), -w.items[k].volume))[:n]
+    best = None
+    for k in cands:
+        wk = load_world(step, dict(config, base=w.ids[k]), tol)
+        print(f"base candidate {short(w.ids[k])} ({degree(k)} parts touching):")
+        r = plan_forward(wk, lookahead=lookahead, log=lambda *a: None)
+        p = r["planner"]
+        print(f"  {'complete' if p['complete'] else 'incomplete'}, {len(r['steps'])} steps, "
+              f"{r['summary']['error_steps']} with errors, {r['summary']['warn_steps']} with warnings, "
+              f"cost {sum(c['cost'] for c in r['choices']):+.1f}")
+        r["planner"]["base_candidates"] = r["planner"].get("base_candidates", [])
+        if best is None or _score(r) < _score(best[1]):
+            best = (wk, r)
+    wk, r = best
+    r["planner"]["base_chosen"] = wk.ids[wk.base]
+    r["planner"]["base_candidates"] = [wk.ids[k] for k in cands]
+    print(f"base {short(wk.ids[wk.base])} chosen")
+    return wk, r
+
+
 def why_text(w: World, choice: dict) -> dict:
     """A short explanation of a choice for the step player."""
     alts = choice["alternatives"]
@@ -227,8 +341,12 @@ def main(argv: list[str] | None = None) -> int:
     config = _config(args.config)
     print("reading and analysing ...")
     w = load_world(args.step, config, args.contact_tol)
-    print(f"{len(w.solid)} parts and units, {len(w.needs)} fasteners; base {short(w.ids[w.base])}")
-    r = plan_forward(w, lookahead=not args.no_lookahead)
+    print(f"{len(w.solid)} parts and units, {len(w.needs)} fasteners")
+    if config.get("base"):
+        print(f"base {short(w.ids[w.base])} (from the configuration)")
+        r = plan_forward(w, lookahead=not args.no_lookahead)
+    else:
+        w, r = choose_base(args.step, config, args.contact_tol, w, lookahead=not args.no_lookahead)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     plan = plan_from_check(w, r, None, args.step)

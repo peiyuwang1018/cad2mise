@@ -81,6 +81,7 @@ class Part:
     cylinders: list[Cylinder] = field(default_factory=list)  # the cylindrical faces themselves
     surfaces: list[Surface] = field(default_factory=list)    # every face, for shape recognition
     solids: int = 1                                           # solids in this leaf (a bearing has many)
+    bodies: list = field(default_factory=list, repr=False)   # one Part per solid, for leaves of 2-4 solids
 
     def summary(self) -> dict:
         lo, hi = self.mesh.bounds
@@ -239,8 +240,16 @@ def read_step(path: str | Path, lin_tol: float = 0.1, ang_tol: float = 0.3, spli
         mesh, axes, cylinders = _mesh_shape(shape, lin_tol, ang_tol, surfs)
         if mesh.is_empty:
             return
-        parts.append(Part(pid, inst, _name(referred), list(path), _trsf_matrix(loc), mesh, axes, cylinders,
-                          surfs, max(1, len(solids))))
+        part = Part(pid, inst, _name(referred), list(path), _trsf_matrix(loc), mesh, axes, cylinders,
+                    surfs, max(1, len(solids)))
+        if 2 <= len(solids) <= 4:   # kept at hand: a made part of a few bodies is usually a few pieces
+            for n, sol in enumerate(solids, 1):
+                sb: list = []
+                m2, a2, c2 = _mesh_shape(sol, lin_tol, ang_tol, sb)
+                if not m2.is_empty:
+                    part.bodies.append(Part(f"{pid}/body{n}", f"body{n}", f"{_name(referred)} body{n}",
+                                            list(path) + [inst], _trsf_matrix(loc), m2, a2, c2, sb, 1))
+        parts.append(part)
 
     free = _LabelSeq()
     tool.GetFreeShapes(free)

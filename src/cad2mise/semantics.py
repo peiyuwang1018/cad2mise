@@ -184,7 +184,13 @@ def build_items(parts: list[Part], unit_patterns: list[str] | None = None, conta
     for p, u in zip(parts, in_unit):
         if u:
             continue
-        items.append(classify_part(p))
+        it = classify_part(p)
+        if it.kind == "made" and p.bodies:
+            # a made part of a few separate solids (printed halves, Link1's three bodies) is a few pieces;
+            # a bought part of several solids (a pulley with its set screws, a motor) stays one
+            items.extend(classify_part(b) for b in p.bodies)
+        else:
+            items.append(it)
     return items
 
 

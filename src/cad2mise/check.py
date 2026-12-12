@@ -50,7 +50,7 @@ from .semantics import Item, build_items
 from .step_io import read_step
 
 SCHEMA = "cad2mise/check"
-VERSION = "0.2-m2.1"
+VERSION = "0.2-m3.2"
 ANGLE_OK = np.radians(15)          # a free direction this close to the preferred one counts as it
 RIGID = {"threaded", "press", "bonded"}
 MOTION = {"revolute", "prismatic"}
@@ -177,11 +177,143 @@ class World:
                 self.fastener_axis[k] = (a / np.linalg.norm(a), items[k].mesh.centroid)
         self.chains = chains
         self._bcache: dict = {}
+        self.embedded = self._embedded()
+        # parts pressed or melted into a part go in with it, prepared on the bench first
+        self.children: dict[int, list[int]] = defaultdict(list)
+        for k, (host, _, _) in self.embedded.items():
+            if k not in getattr(self, "_belt_like", set()):
+                self.children[host].append(k)
+        self.belts = self._belts()
+        for b in self.belts:      # a belt overlapping its pulley's teeth is not pressed into it, nor anything into it
+            for host in list(self.children):
+                if b in self.children[host]:
+                    self.children[host].remove(b)
+            for c in self.children.pop(b, []):
+                self.embedded.pop(c, None)
+            self.embedded.pop(b, None)
+        self.child_of = {k: h for h, ks in self.children.items() for k in ks}
+        self.clashes = self._clashes()
         self.preferred = self._preferred()
         # joints by pair
         self.pair_joints = defaultdict(list)
         for j in self.rel["joints"]:
             self.pair_joints[frozenset((j.a, j.b))].append(j)
+
+    def _embedded(self) -> dict:
+        """Small parts that overlap the part they sit in (interference fit): heat-set inserts, pressed
+        bearings and bushings. They go in along their axis and the host does not count as an
+        obstacle in that direction: pressing or melting them in is the point.
+        Returns {part: (host, axis or None, overlap fraction)}."""
+        out = {}
+        for k in self.solid:
+            mk = self.items[k].mesh
+            if k == self.base or mk.volume <= 0:
+                continue
+            pts = self.analyzer.points[k]
+            for j in self.touch[k]:
+                if j == k or self.items[j].kind == "fastener" or self.items[j].volume <= 2 * self.items[k].volume:
+                    continue
+                if self.role(j) == "pin" or self.items[j].shape is not None:
+                    continue          # a cage threaded on a pin is not pressed into it
+                mj = self.items[j].mesh
+                lo, hi = mj.bounds
+                sel = np.all((pts >= lo) & (pts <= hi), axis=1)
+                if not sel.any():
+                    continue
+                try:   # ray parity; reliable enough on printed parts that are not quite watertight
+                    inside = mj.contains(pts[sel])
+                except Exception:
+                    continue
+                frac = float(inside.sum()) / len(pts)
+                if frac > 0.01:
+                    axes = self.items[k].axes
+                    a = None
+                    if axes:
+                        cyl = [c for p in self.items[k].parts for c in p.cylinders]
+                        if cyl:
+                            best = max(cyl, key=lambda c: c.area)
+                            a = best.axis / np.linalg.norm(best.axis)
+                    if k not in out or frac > out[k][2]:
+                        out[k] = (j, a, frac)
+        return out
+
+    def _belts(self) -> dict:
+        """Closed belts: a thin part that wraps two or more parts turning on parallel axes (pulleys).
+        A belt is not a rigid body: it is slipped over the pulleys once they are all in place.
+        Returns {belt: [pulleys]}."""
+        def main_axis(j):
+            cyl = [c for p in self.items[j].parts for c in p.cylinders]
+            if not cyl:
+                return None
+            c = max(cyl, key=lambda c: c.area)
+            return c.axis / np.linalg.norm(c.axis), c.point
+        out = {}
+        for k in self.solid:
+            m = self.items[k].mesh
+            if m.area <= 0 or k == self.base or len(self.items[k].parts) != 1 or self.items[k].parts[0].solids != 1:
+                continue
+            thickness = 2 * abs(m.volume) / m.area
+            if thickness > 3.0 or m.euler_number != 0:      # thin, and a single loop (one hole through)
+                continue
+            pulleys = []
+            for j in self.touch[k]:
+                if self.items[j].kind == "fastener":
+                    continue
+                ax = main_axis(j)
+                if ax is not None:
+                    pulleys.append((j, ax))
+            if len(pulleys) < 2:
+                continue
+            a0 = pulleys[0][1][0]
+            par = [(j, ax) for j, ax in pulleys if abs(abs(float(ax[0] @ a0)) - 1) < 0.01]
+            if len(par) < 2:
+                continue
+            # the belt surrounds each pulley axis: in the plane normal to the axis, every pulley centre
+            # lies inside the belt's outline (its bounding box in that plane)
+            u = np.cross(a0, [1, 0, 0] if abs(a0[0]) < 0.9 else [0, 1, 0])
+            u /= np.linalg.norm(u)
+            v = np.cross(a0, u)
+            P = m.vertices
+            pu, pv = P @ u, P @ v
+            inside = [(j, pt) for j, (a, pt) in par
+                      if pu.min() < pt @ u < pu.max() and pv.min() < pt @ v < pv.max()]
+            # at least two different axes, well apart: a belt runs between pulleys, a ring sits on one
+            centres = [np.array([pt @ u, pt @ v]) for _, pt in inside]
+            apart = any(np.linalg.norm(c1 - c2) > 10.0 for i, c1 in enumerate(centres) for c2 in centres[i + 1:])
+            # and it is wide along the axis only a little compared with how far it runs
+            width = float(np.ptp(P @ a0))
+            span = max(float(np.ptp(pu)), float(np.ptp(pv)))
+            if len(inside) >= 2 and apart and width < 0.5 * span:
+                out[k] = sorted(j for j, _ in inside)
+        return out
+
+    def _clashes(self) -> set:
+        """Pairs of screws that overlap each other in the CAD (more than 5 % of one inside the other):
+        a modelling clash, reported, but not treated as one screw blocking the other."""
+        out = set()
+        fs = [f for f in self.needs if self.items[f].fastener.type == "screw"]
+        for i, a in enumerate(fs):
+            for b in fs[i + 1:]:
+                if b not in self.touch[a]:
+                    continue
+                try:
+                    frac = max(float(self.items[a].mesh.contains(self.analyzer.points[b]).mean()),
+                               float(self.items[b].mesh.contains(self.analyzer.points[a]).mean()))
+                except Exception:
+                    continue
+                if frac > 0.05:
+                    out.add(frozenset((a, b)))
+        return out
+
+    def shaft_group_of(self, r: int) -> list[int] | None:
+        """The shaft assembly (shaft and the parts on it) that part r belongs to, if any."""
+        if not hasattr(self, "_shaft_groups"):
+            from .forward import shaft_assemblies
+            self._shaft_groups = {}
+            for g in shaft_assemblies(self, set(self.solid)):
+                for m in g:
+                    self._shaft_groups.setdefault(m, g)
+        return self._shaft_groups.get(r)
 
     def role(self, k: int) -> str | None:
         return self.rel["roles"].get(k)
@@ -211,6 +343,13 @@ class World:
             best = max(groups, key=len)
             d = np.mean(best, axis=0)
             out[i] = (d / np.linalg.norm(d), f"axis of the {len(best)} screw(s) that clamp it, head side")
+        # a part pressed or melted into another goes in from the open side of its hole
+        for k, (host, a, _) in self.embedded.items():
+            if a is None:
+                continue
+            free = [s * a for s in (1, -1) if not self.blocked(k, host, s * a, max_len=0.5)]
+            if len(free) == 1:
+                out[k] = (free[0], "pressed or heat-set in: the open side of its hole")
         for ag in self.rel["axis_groups"]:
             a = np.array(ag["axis"], float)
             for m in ag["members"]:
@@ -219,7 +358,8 @@ class World:
                 if self.role(m) == "pin":
                     out[m] = (self.head_axis(m), "pin: head side")
                     continue
-                hosts = [h for h in ag["hosts"] if h in self.touch[m]] + [g for g in ag["members"] if g in self.touch[m] and g != m]
+                # everything it touches, not only the parts it fits in: a seat may be a plain face
+                hosts = [h for h in self.touch[m] if self.items[h].kind != "fastener" and h != m]
                 free = [s * a for s in (1, -1) if not any(self.blocked(m, h, s * a) for h in hosts)]
                 if len(free) == 1:
                     out[m] = (free[0], "the open side of its seat")
@@ -284,7 +424,20 @@ class World:
         return hit
 
     def blockers(self, k: int, others, d: np.ndarray, cfg: dict | None = None) -> list[int]:
-        return [j for j in others if j != k and self.blocked(k, j, d, cfg)]
+        skip = self._embed_skip(k, d)
+        clash = getattr(self, "clashes", set())
+        return [j for j in others if j != k and j != skip and frozenset((k, j)) not in clash
+                and self.blocked(k, j, d, cfg)]
+
+    def _embed_skip(self, k: int, d: np.ndarray) -> int | None:
+        """The host of an embedded part, when d is the part's own axis (or it has none)."""
+        e = self.embedded.get(k) if hasattr(self, "embedded") else None
+        if e is None:
+            return None
+        host, a, _ = e
+        if a is None or abs(float(np.dot(a, d))) > np.cos(ANGLE_OK):
+            return host
+        return None
 
     def blocked_short(self, i: int, j: int, d: np.ndarray, length: float, cfg: dict | None = None) -> bool:
         return self.blocked(i, j, d, cfg, max_len=length)
@@ -293,7 +446,8 @@ class World:
         """Can k leave its place along d by a short distance, and from there along some other
         direction? Returns (distance, second direction) or None. Covers parts that sit in a seat
         while something lies further out on the same line (the other finger, a fork)."""
-        others = [j for j in state if j != k]
+        skip = self._embed_skip(k, d)
+        others = [j for j in state if j != k and j != skip]
         for dist in TWO_STAGE:
             if any(self.blocked_short(k, j, d, dist, cfg) for j in others):
                 continue
@@ -485,6 +639,29 @@ def _move_text(w: World, desc) -> tuple[str, str]:
     return "、".join(zh), ", ".join(en)
 
 
+def check_insert_rigid(w: World, group: list[int], S: set[int], up: np.ndarray | None) -> tuple[dict, np.ndarray | None]:
+    """A sub-assembly built on the bench (a shaft with its bearings and pulleys) put in as one body:
+    blocked along d if any of its parts runs into something already in place."""
+    names = ", ".join(short(w.ids[m]) for m in group)
+    dirs: list[np.ndarray] = []
+    for m in group:
+        for d in w.directions(m):
+            if all(_angle(d, e) > np.radians(3) for e in dirs):
+                dirs.append(d)
+    free = []
+    for d in dirs:
+        if not any(w.blocked(m, j, d) for m in group for j in S if j not in group):
+            free.append(d)
+    if not free:
+        return _msg("error", "insert", f"组件（{names}）整体放不进去：每个直线方向都被挡住",
+                    f"the sub-assembly ({names}) cannot go in as one piece: every straight direction is blocked"), None
+    d = max(free, key=lambda d: np.dot(d, up)) if up is not None else free[0]
+    zh, en = dirs_text(free)
+    return _msg("ok", "insert", f"先在台面上组装 {names}，再整体放入（可行方向 {zh}）",
+                f"built on the bench first ({names}), then put in as one piece (free directions {en})",
+                free=[dir_label(x) for x in free], subassembly=[w.ids[m] for m in group]), d
+
+
 def check_insert_moving(w: World, k: int, S: set[int], up: np.ndarray | None):
     """check_insert in the CAD configuration; if that fails, with slides pushed out of the way.
     Returns (message, direction, configuration)."""
@@ -505,6 +682,17 @@ def check_insert_moving(w: World, k: int, S: set[int], up: np.ndarray | None):
 
 def check_insert(w: World, k: int, S: set[int], up: np.ndarray | None, cfg: dict | None = None) -> tuple[dict, np.ndarray | None]:
     L = w.items[k].label
+    if k in w.child_of and w.child_of[k] not in S:
+        h = short(w.ids[w.child_of[k]])
+        return _msg("error", "insert", f"{L} 压入或热熔在 {h} 里，要和 {h} 一起（先在台面上装进 {h}）",
+                    f"{L} is pressed or heat-set into {h}: it goes in with {h}, prepared on the bench"), None
+    if k in w.belts:
+        missing = [j for j in w.belts[k] if j not in S]
+        names = ", ".join(short(w.ids[j]) for j in w.belts[k])
+        if missing:
+            return _msg("error", "insert", f"{L} 是同步带，要等 {names} 都装好再套上",
+                        f"{L} is a belt: it goes on once {names} are all in place"), None
+        return _msg("ok", "insert", f"同步带，套到 {names} 上", f"belt, slipped over {names}", belt=True), None
     dirs = w.directions(k)
     blocked = {i: w.blockers(k, S, d, cfg) for i, d in enumerate(dirs)}
     free = [dirs[i] for i in blocked if not blocked[i]]
@@ -558,7 +746,8 @@ def _why_zh(why: str) -> str:
     if why.startswith("axis of the"):
         n = re.search(r"(\d+)", why).group(1)
         return f"压住它的 {n} 颗螺钉的轴线，钉头一侧"
-    return {"pin: head side": "销轴的头部一侧", "the open side of its seat": "座孔开口的一侧"}.get(why, why)
+    return {"pin: head side": "销轴的头部一侧", "the open side of its seat": "座孔开口的一侧",
+            "pressed or heat-set in: the open side of its hole": "压入或热熔，从孔的开口一侧"}.get(why, why)
 
 
 def check_connect(w: World, k: int, S: set[int]) -> dict:
@@ -808,6 +997,8 @@ def tool_grade(w: World, f: int, S: set[int], cfg: dict | None = None) -> dict:
     it = w.items[f]
     near = w.fastener_axis[f][1]
     obs = _obstacles(w, S, {f}, cfg, near)
+    if it.fastener.type == "washer":
+        return {"grade": "easy", "tool": "by hand", "blockers": []}
     if it.fastener.type == "screw":
         g, hit, clear = key_access(w, f, obs, _key_mm(w, f))
         tool = it.fastener.tool or "hex key"
@@ -862,7 +1053,7 @@ def check_fastener_insert(w: World, f: int, state: set[int], cfg: dict) -> dict 
     it = w.items[f]
     a, _ = w.fastener_axis[f]
     skip = set(w.needs.get(f, ()))
-    others = [j for j in state if j not in skip and j != f]
+    others = [j for j in state if j not in skip and j != f and frozenset((f, j)) not in w.clashes]
     # out of its hole a fastener is free in the hand: only the stretch along the axis matters
     reach = float(it.fastener.length or 0) + 5.0 if it.fastener.type == "screw" else 5.0
     if not any(w.blocked_short(f, j, a, reach, cfg) for j in others):
@@ -900,6 +1091,16 @@ def _stuck_after(w: World, r: int, before: set[int], after: set[int]) -> bool:
     so a part shut out now stays shut out."""
     if not (after - before) or not any(w.items[j].kind != "fastener" for j in after - before):
         return False
+    if r in w.belts:
+        return False            # flexible: it goes over whatever is in the way
+    grp = w.shaft_group_of(r)
+    if grp and not any(m in after for m in grp):
+        # it may come as part of a shaft assembly: judge the assembly as one piece
+        def rigid_ok(state):
+            dirs = [d for m in grp for d in w.directions(m)]
+            return any(not any(w.blocked(m, j, d) for m in grp for j in state if j not in grp) for d in dirs)
+        if rigid_ok(after):
+            return False
     pref = w.preferred.get(r)
     d = pref[0] if pref is not None else None
     # quick exit: nothing new blocks r along its preferred direction (or at all)
@@ -943,14 +1144,27 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
     n = state.n + 1
     turned = False
     degraded: list[int] = []
-    group = st["items"]
+    group = list(st["items"])
     k = group[0]
     msgs = []
     member_dirs: dict[int, list[float]] = {}
     cfg: dict = {}
     d = None
     inside = set(S)
-    for m in group:
+    prep = [c for m in group for c in w.children.get(m, []) if c not in S and c not in group]
+    if prep:
+        names = ", ".join(short(w.ids[c]) for c in prep)
+        hosts = ", ".join(sorted({short(w.ids[w.child_of[c]]) for c in prep}))
+        msgs.append(_msg("info", "prep", f"台面预装：先把 {names} 压入或热熔进 {hosts}",
+                         f"prepared on the bench: {names} pressed or heat-set into {hosts} first"))
+    if st.get("rigid") and len(group) > 1:
+        ins, d = check_insert_rigid(w, group, S, up)
+        msgs.append(ins)
+        if d is not None:
+            for m in group:
+                member_dirs[m] = [round(float(x), 4) for x in d]
+        inside |= set(group)
+    for m in ([] if st.get("rigid") and len(group) > 1 else group):
         if m == w.base:
             ins, dm, cm = _msg("ok", "insert", "基件", "base"), None, {}
         else:
@@ -963,16 +1177,25 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
             member_dirs[m] = [round(float(x), 4) for x in dm]
             d = d if d is not None else dm
         inside.add(m)
-    if len(group) == 1:
+    group = group + prep
+    # fasteners that can go in once the group is there: a screw through a stack of parts connects them
+    fs_pre = fasteners_ready(w, S | set(group), done_f) if st.get("fasteners") is None else list(st["fasteners"])
+    via = [f for f in fs_pre if any(j in S for j in w.needs.get(f, ())) and any(m in w.needs.get(f, ()) for m in group)]
+    if len(group) == 1 and not via:
         msgs.append(check_connect(w, k, S))
+    elif k == w.base:
+        pass
     else:
         on = sorted({j for m in group for j in w.touch[m] if j in S and w.items[j].kind != "fastener"},
                     key=lambda j: natural(w.ids[j]))
         names = ", ".join(short(w.ids[j]) for j in on)
-        msgs.append(_msg("ok" if on else "error", "connect",
-                         f"一起装 {len(group)} 个零件，手扶住直到紧固件装好；整组接触 {names}" if on else "整组悬空",
-                         f"{len(group)} parts put in together and held until fastened; the group touches {names}" if on
-                         else "the group floats"))
+        vn = sorted({w.items[f].label for f in via})
+        ok = bool(on or via)
+        zh = (f"一起装 {len(group)} 个零件，手扶住直到紧固件装好；" if len(group) > 1 else "") + \
+            (f"接触 {names}" if on else "") + (f"{'；' if on else ''}由 {'、'.join(vn)} 穿过连到已装部分" if via else "")
+        en = (f"{len(group)} parts put in together and held until fastened; " if len(group) > 1 else "") + \
+            (f"touches {names}" if on else "") + (f"{'; ' if on else ''}joined to the rest by {', '.join(vn)} passing through" if via else "")
+        msgs.append(_msg("ok" if ok else "error", "connect", zh if ok else "悬空", en if ok else "floats"))
     if d is not None:
         if up is not None and _angle(d, up) > np.radians(30):
             turns += 1
@@ -991,14 +1214,34 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
             if all(x["text"] != m["text"] for x in msgs):
                 msgs.append(m)
     S3 = S2 | set(fs)
+    for c in w.clashes:
+        a, b = tuple(c)
+        if (a in fs and b in S3) or (b in fs and a in S3):
+            if not (a in S and b in S):
+                msgs.append(_msg("warn", "fastener", f"CAD 里 {w.items[a].label} 和 {w.items[b].label} 相互干涉，请检查模型",
+                                 f"in the CAD, {w.items[a].label} and {w.items[b].label} overlap: check the model"))
     seen_msg = set()
     placed = set(S2)
-    for f in fs:  # in order: screws, then nuts; each with what is in place by then
+    # put the fasteners in an order that works: each one that can go in with what is placed by then,
+    # screws before the nuts on them; whatever is left over is reported
+    todo = list(fs)
+    order = []
+    while todo:
+        for f in todo:
+            if w.items[f].fastener.type != "screw" and any(c in todo for c, ns in w.nuts_on.items() if f in ns):
+                continue
+            if check_fastener_insert(w, f, placed, cfg) is None or w.items[f].fastener.type != "screw":
+                break
+        else:
+            f = todo[0]
         m = check_fastener_insert(w, f, placed, cfg)
         placed.add(f)
+        order.append(f)
+        todo.remove(f)
         if m and m["text"]["zh"] not in seen_msg:
             seen_msg.add(m["text"]["zh"])
             msgs.append(m)
+    fs = order
     grades = [(f, tool_grade(w, f, S3, cfg)) for f in fs]
     if grades:
         worst = max(GRADE[t["grade"]] for _, t in grades)
@@ -1047,7 +1290,7 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
         names = ", ".join(sorted({short(w.ids[j]) for j in long_loose}, key=natural))
         msgs.append(_msg("warn", "hold", f"已经 3 步以上没有固定：{names}", f"loose for 3 steps or more: {names}"))
     if lookahead:
-        rest = [r for r in w.solid if r not in S3 and r in planned]
+        rest = [r for r in w.solid if r not in S3 and r in planned and r not in w.child_of]
         k = group[-1]
         new_stuck = [r for r in rest if _stuck_after(w, r, S, S3)]
         if new_stuck:
@@ -1088,6 +1331,7 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
                       **({"with": [w.ids[m] for m in group[1:]]} if len(group) > 1 else {}),
                       **({"note": st["note"]} if st.get("note") else {}),
                       **({"directions": {w.ids[m]: v for m, v in member_dirs.items()}} if len(group) > 1 else {}),
+                      **({"subassembly": True} if st.get("rigid") and len(group) > 1 else {}),
                       "fasteners": [w.ids[f] for f in fs], "level": level,
                       "direction": [round(float(x), 4) for x in d] if d is not None else None,
                       **({"moved": ins.get("data", {}).get("moved", [])} if cfg else {}),
@@ -1133,7 +1377,7 @@ def summarise(w: World, state: "SeqState", out_steps: list[dict]) -> dict:
 def steps_from_plan(w: World, plan: dict) -> list[dict]:
     idx = {iid: k for k, iid in enumerate(w.ids)}
     return [{"items": [idx[st["item"]]] + [idx[x] for x in st.get("with", [])],
-             "fasteners": [idx[f] for f in st["fasteners"]]} for st in plan["steps"]]
+             "fasteners": [idx[f] for f in st["fasteners"]], "rigid": bool(st.get("subassembly"))} for st in plan["steps"]]
 
 
 def steps_from_sequence(w: World, seq: dict) -> list[dict]:
@@ -1154,9 +1398,9 @@ def steps_from_sequence(w: World, seq: dict) -> list[dict]:
         return out
 
     for entry in seq["sequence"]:
-        if isinstance(entry, dict) and "group" in entry:
-            ks = match(entry["group"])
-            steps.append({"items": ks, "fasteners": None, "note": entry.get("note")})
+        if isinstance(entry, dict) and ("group" in entry or "subassembly" in entry):
+            ks = match(entry.get("group") or entry["subassembly"])
+            steps.append({"items": ks, "fasteners": None, "note": entry.get("note"), "rigid": "subassembly" in entry})
             used.update(ks)
             continue
         pats = entry["items"] if isinstance(entry, dict) else entry
@@ -1205,6 +1449,7 @@ def plan_from_check(w: World, result: dict, base_plan: dict | None, source: str)
             text = {"en": f"Fit {L}" + (f", then fasten with {fx}{tl}." if groups else "."),
                     "zh": f"装上 {L}" + (f"，再用 {fx} 固定{tl}。" if groups else "。")}
         steps.append({"index": s["index"], "item": s["item"], **({"with": s["with"]} if s.get("with") else {}),
+                      **({"subassembly": True} if s.get("subassembly") else {}),
                       "label": L, "fasteners": s["fasteners"],
                       "tools": tools, "after": [], "text": text})
     return {"schema": "cad2mise/assembly_plan", "version": VERSION, "units": "mm",
