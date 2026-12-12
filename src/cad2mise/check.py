@@ -108,6 +108,15 @@ def _apply(T: np.ndarray, pts: np.ndarray) -> np.ndarray:
     return pts @ T[:3, :3].T + T[:3, 3]
 
 
+def dirs_text(dirs) -> tuple[str, str]:
+    """Axis directions by name, the rest only counted: a list of tilted vectors helps nobody."""
+    named = [dir_label(d) for d in dirs if dir_label(d)[0] in "+−"]
+    rest = len(dirs) - len(named)
+    zh = ", ".join(named) + (f"{'等 ' if named else ''}{rest} 个斜向" if rest else "")
+    en = ", ".join(named) + (f"{' and ' if named else ''}{rest} oblique" if rest else "")
+    return zh, en
+
+
 def _angle(a, b) -> float:
     return float(np.arccos(np.clip(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)), -1, 1)))
 
@@ -537,12 +546,12 @@ def check_insert(w: World, k: int, S: set[int], up: np.ndarray | None, cfg: dict
             ", ".join(sorted({w.items[j].label for j in bl}))
         d = max(free, key=lambda d: np.dot(d, p))
         return _msg("error", "insert",
-                    f"首选方向 {dir_label(p)}（{_why_zh(why)}）被 {names} 挡住，只能沿 {', '.join(labels)} 装入",
-                    f"preferred direction {dir_label(p)} ({why}) is blocked by {names}; only {', '.join(labels)} "
+                    f"首选方向 {dir_label(p)}（{_why_zh(why)}）被 {names} 挡住，只能沿 {dirs_text(free)[0]} 装入",
+                    f"preferred direction {dir_label(p)} ({why}) is blocked by {names}; only {dirs_text(free)[1]} "
                     f"are free", free=labels, preferred=dir_label(p), blockers=[w.ids[j] for j in bl]), d
     d = max(free, key=lambda d: np.dot(d, up)) if up is not None else free[0]
-    return _msg("ok", "insert", f"可以放入（可行方向 {', '.join(labels)}）",
-                f"can go in (free directions {', '.join(labels)})", free=labels), d
+    zh, en = dirs_text(free)
+    return _msg("ok", "insert", f"可以放入（可行方向 {zh}）", f"can go in (free directions {en})", free=labels), d
 
 
 def _why_zh(why: str) -> str:
