@@ -1,6 +1,6 @@
 {
  "schema": "cad2mise/check",
- "version": "0.2-m3.4",
+ "version": "0.2-m3.5",
  "base": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
  "steps": [
   {
