@@ -204,6 +204,45 @@
 </tbody>
 </table>
 <h2 id="log">2. 工作日志</h2>
+<h3 id="log-1212-refs">2026-12-12（上午）· 盲测用的参考模型</h3>
+<p>新建本地文件夹 <code>reference_models/</code>（除 README 外都不提交），放入 Remibot V3.0、Voron 2.4r2、Voron V0.2r1 的整机 STEP 和两本 Voron 装配手册。新增 <code>tools/step_cut.py</code>，可以列出 STEP 的装配树，也可以把一个子装配体连同原来的路径和名称切成单独的 STEP。切出了五个模块：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>零件</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remibot J1</td>
+<td>18 个零件和外购单元，64 个紧固件</td>
+<td>电机、同步带减速（<code>零部件53</code> 是同步带）、张紧轮、输出轴和轴承、Link1</td>
+</tr>
+<tr>
+<td>Voron 2.4 Z Drive</td>
+<td>45</td>
+<td>同步带减速、带轴承的轴，和 J1 最像</td>
+</tr>
+<tr>
+<td>Voron 2.4 A Drive</td>
+<td>35</td>
+<td>电机、轴承叠在螺钉上的惰轮</td>
+</tr>
+<tr>
+<td>Voron 2.4 Front Idler A</td>
+<td>15</td>
+<td>带张紧螺钉</td>
+</tr>
+<tr>
+<td>Voron 0.2 XY Joint Left</td>
+<td>30</td>
+<td>很多小螺钉和轴承叠</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论：</strong>这五个模块作为 M3 的盲测题。手册只读了目录，用来选模块；具体装配步骤就是标准答案，等规划器跑完再读、再打分。为了读懂 Voron 的零件，扩充了紧固件词汇（SHCS、BHCS、FHCS、自攻螺钉、Hexnut、Shim），并把轴承型号、NEMA 电机、GT2/HTD 带轮和热熔螺母识别为外购件。这些只关乎命名，和装配顺序无关；夹爪的结果不变。</p>
 <h3 id="log-1212">2026-12-12 · M2 检查器</h3>
 <p>加入 <code>check.py</code> 和命令 <code>cad2mise-check</code>。它逐步检查一个顺序：零件能不能沿首选方向放入（不行时试两段式路线，再试推开滑块、转动曲柄），和已装部分有没有接触，放上去是固定、可动还是只是放着（只是放着时用带摩擦的线性规划检查能否靠重力放稳），工具顺手、受限还是不能，以及会不会挡住后面的零件和工具。手写顺序的格式是 <code>eval/gripper/sequence.yaml</code>，可以用 <code>group</code> 把几件零件放成一步。播放器现在会显示每一步的检查结果。</p>
 <p>同时修正了 M1 的一个错误：舵机内部舵盘和本体的圆柱接触被当成了滑块，现在通过拟合公共轴线区分圆柱和导轨型面（<a href="checker.html#m1-fix">检查器 §3</a>）。射线求交换成 Embree（可选依赖 <code>embreex</code>）后，检查夹爪只要十几秒。</p>
