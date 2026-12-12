@@ -20,3 +20,5 @@ reference_models/*
 *.STP
 *.step
 !tests/fixtures/**/*.step
+
+.DS_Store
