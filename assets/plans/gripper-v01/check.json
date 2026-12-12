@@ -1,0 +1,1871 @@
+{
+ "schema": "cad2mise/check",
+ "version": "0.2-m2",
+ "base": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
+ "steps": [
+  {
+   "index": 1,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
+   "label": "零部件1",
+   "fasteners": [],
+   "level": "ok",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "基件",
+      "en": "base"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "基件",
+      "en": "base"
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "item": "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+   "label": "Servo (unit of 2)",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:4"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 +y，压住它的 4 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal +y: axis of the 4 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+y"
+      ],
+      "preferred": "+y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 零部件1:1",
+      "en": "touches 零部件1:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+      ]
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：4 个顺手",
+      "en": "tools: 4 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已固定",
+      "en": "fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "item": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+   "label": "Slider_Connector",
+   "fasteners": [],
+   "level": "error",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 −y，压住它的 8 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal −y: axis of the 8 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "−x",
+       "+y",
+       "−y",
+       "+z",
+       "−z"
+      ],
+      "preferred": "−y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "error",
+     "text": {
+      "zh": "Slider_Connector 悬空：和已装的零件没有接触",
+      "en": "Slider_Connector floats: it touches nothing already in place"
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 +y 变为 −y",
+      "en": "work turned: insertion side changes from +y to −y"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "还没有固定，也放不稳，需要扶住",
+      "en": "not fixed and does not rest: needs holding"
+     }
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "item": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+   "label": "Slider_Connector",
+   "fasteners": [],
+   "level": "error",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 −y，压住它的 8 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal −y: axis of the 8 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "+y",
+       "−y",
+       "+z",
+       "−z"
+      ],
+      "preferred": "−y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "error",
+     "text": {
+      "zh": "Slider_Connector 悬空：和已装的零件没有接触",
+      "en": "Slider_Connector floats: it touches nothing already in place"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "还没有固定，也放不稳，需要扶住",
+      "en": "not fixed and does not rest: needs holding"
+     }
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "item": "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+   "label": "MGN7R (unit of 3)",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:13",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:14",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:16",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:3"
+   ],
+   "level": "error",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "error",
+     "text": {
+      "zh": "首选方向 −y（压住它的 3 颗螺钉的轴线，钉头一侧）被 Slider_Connector:1, Slider_Connector:2 挡住，只能沿 +x, −x 装入",
+      "en": "preferred direction −y (axis of the 3 screw(s) that clamp it, head side) is blocked by Slider_Connector:1, Slider_Connector:2; only +x, −x are free"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x"
+      ],
+      "preferred": "−y",
+      "blockers": [
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Slider_Connector:1, Slider_Connector:2, 零部件1:1",
+      "en": "touches Slider_Connector:1, Slider_Connector:2, 零部件1:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+       "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+      ]
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 −y 变为 +x",
+      "en": "work turned: insertion side changes from −y to +x"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：9 个顺手",
+      "en": "tools: 9 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已固定",
+      "en": "fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "item": "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+   "label": "MGN7R (unit of 3)",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:11",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:12",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:15",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:5"
+   ],
+   "level": "error",
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "error",
+     "text": {
+      "zh": "首选方向 −y（压住它的 2 颗螺钉的轴线，钉头一侧）被 Slider_Connector:1, Slider_Connector:2 挡住，只能沿 +x, −x 装入",
+      "en": "preferred direction −y (axis of the 2 screw(s) that clamp it, head side) is blocked by Slider_Connector:1, Slider_Connector:2; only +x, −x are free"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x"
+      ],
+      "preferred": "−y",
+      "blockers": [
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 =>[0:1:1:15]+1, Slider_Connector:1, Slider_Connector:2, 零部件1:1",
+      "en": "touches =>[0:1:1:15]+1, Slider_Connector:1, Slider_Connector:2, 零部件1:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+       "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+      ]
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 +x 变为 −x",
+      "en": "work turned: insertion side changes from +x to −x"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：10 个顺手",
+      "en": "tools: 10 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已固定",
+      "en": "fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+   "label": "Finger_",
+   "fasteners": [],
+   "level": "error",
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 +x, −x, −y, +z, −z）",
+      "en": "can go in (free directions +x, −x, −y, +z, −z)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x",
+       "−y",
+       "+z",
+       "−z"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "error",
+     "text": {
+      "zh": "Finger_ 悬空：和已装的零件没有接触",
+      "en": "Finger_ floats: it touches nothing already in place"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "还没有固定，也放不稳，需要扶住",
+      "en": "not fixed and does not rest: needs holding"
+     }
+    },
+    {
+     "check": "lookahead",
+     "level": "error",
+     "text": {
+      "zh": "装上 Finger_ 之后，工具够不到后面的 8 个紧固件（六角普通螺母 ISO 4032 - M3 钢 6 平的; 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的; 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的）",
+      "en": "once Finger_ is in, the tool can no longer reach 8 later fastener(s) (六角普通螺母 ISO 4032 - M3 钢 6 平的; 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的; 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的)"
+     },
+     "data": {
+      "fasteners": [
+       "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3",
+       "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:2",
+       "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:8",
+       "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:9",
+       "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:10",
+       "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8",
+       "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9",
+       "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+   "label": "Finger_",
+   "fasteners": [],
+   "level": "error",
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 −x, −y, +z, −z）",
+      "en": "can go in (free directions −x, −y, +z, −z)"
+     },
+     "data": {
+      "free": [
+       "−x",
+       "−y",
+       "+z",
+       "−z"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "error",
+     "text": {
+      "zh": "Finger_ 悬空：和已装的零件没有接触",
+      "en": "Finger_ floats: it touches nothing already in place"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "还没有固定，也放不稳，需要扶住",
+      "en": "not fixed and does not rest: needs holding"
+     }
+    },
+    {
+     "check": "lookahead",
+     "level": "error",
+     "text": {
+      "zh": "装上 Finger_ 之后，工具够不到后面的 6 个紧固件（六角普通螺母 ISO 4032 - M3 钢 6 平的; 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的; 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的）",
+      "en": "once Finger_ is in, the tool can no longer reach 6 later fastener(s) (六角普通螺母 ISO 4032 - M3 钢 6 平的; 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的; 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的)"
+     },
+     "data": {
+      "fasteners": [
+       "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2",
+       "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:3",
+       "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:5",
+       "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:7",
+       "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5",
+       "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件4:5",
+   "label": "零部件4",
+   "fasteners": [],
+   "level": "ok",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 +y）",
+      "en": "can go in (free directions +y)"
+     },
+     "data": {
+      "free": [
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Slider_Connector:2",
+      "en": "touches Slider_Connector:2"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+      ]
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 −x 变为 +y",
+      "en": "work turned: insertion side changes from −x to +y"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件4:6",
+   "label": "零部件4",
+   "fasteners": [],
+   "level": "warn",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 +y）",
+      "en": "can go in (free directions +y)"
+     },
+     "data": {
+      "free": [
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Slider_Connector:1",
+      "en": "touches Slider_Connector:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "已经 3 步以上没有固定：Finger_:1",
+      "en": "loose for 3 steps or more: Finger_:1"
+     }
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "item": "gripper_with_connector:1/Gripper_New:1/MSB04-10:4",
+   "label": "MSB04-10",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:8"
+   ],
+   "level": "error",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 +y，销轴的头部一侧）",
+      "en": "goes in along its preferred direction (removal +y: pin: head side)"
+     },
+     "data": {
+      "free": [
+       "+y"
+      ],
+      "preferred": "+y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 零部件4:6",
+      "en": "touches 零部件4:6"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/零部件4:6"
+      ]
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：1 个顺手",
+      "en": "tools: 1 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "还没有固定，工件 +y 朝上时能放稳",
+      "en": "not fixed yet; rests with +y up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "已经 3 步以上没有固定：Finger_:2",
+      "en": "loose for 3 steps or more: Finger_:2"
+     }
+    },
+    {
+     "check": "lookahead",
+     "level": "error",
+     "text": {
+      "zh": "装上 MSB04-10 之后，5909K1:4 就装不进去了",
+      "en": "once MSB04-10 is in, 5909K1:4 can no longer get in"
+     }
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "item": "gripper_with_connector:1/Gripper_New:1/MSB04-10:3",
+   "label": "MSB04-10",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:7"
+   ],
+   "level": "error",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 +y，销轴的头部一侧）",
+      "en": "goes in along its preferred direction (removal +y: pin: head side)"
+     },
+     "data": {
+      "free": [
+       "+y"
+      ],
+      "preferred": "+y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 零部件4:5",
+      "en": "touches 零部件4:5"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/零部件4:5"
+      ]
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：1 个顺手",
+      "en": "tools: 1 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "还没有固定，工件 +y 朝上时能放稳",
+      "en": "not fixed yet; rests with +y up"
+     }
+    },
+    {
+     "check": "lookahead",
+     "level": "error",
+     "text": {
+      "zh": "装上 MSB04-10 之后，5909K1:3 就装不进去了",
+      "en": "once MSB04-10 is in, 5909K1:3 can no longer get in"
+     }
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "item": "gripper_with_connector:1/Gripper_New:1/5909K1:3",
+   "label": "5909K1",
+   "fasteners": [],
+   "level": "error",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "error",
+     "text": {
+      "zh": "5909K1 装不进去：每个直线方向都被已装零件挡住（最少的是 −x，被 MSB04-10:3 挡住）",
+      "en": "5909K1 cannot get in: every straight direction is blocked (fewest blockers along −x: MSB04-10:3)"
+     },
+     "data": {
+      "free": []
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 MSB04-10:3, Slider_Connector:2",
+      "en": "touches MSB04-10:3, Slider_Connector:2"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/MSB04-10:3",
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "还没有固定，也放不稳，需要扶住",
+      "en": "not fixed and does not rest: needs holding"
+     }
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "item": "gripper_with_connector:1/Gripper_New:1/5909K1:4",
+   "label": "5909K1",
+   "fasteners": [],
+   "level": "error",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "error",
+     "text": {
+      "zh": "5909K1 装不进去：每个直线方向都被已装零件挡住（最少的是 +x，被 MSB04-10:4 挡住）",
+      "en": "5909K1 cannot get in: every straight direction is blocked (fewest blockers along +x: MSB04-10:4)"
+     },
+     "data": {
+      "free": []
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 MSB04-10:4, Slider_Connector:1",
+      "en": "touches MSB04-10:4, Slider_Connector:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/MSB04-10:4",
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "还没有固定，也放不稳，需要扶住",
+      "en": "not fixed and does not rest: needs holding"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "已经 3 步以上没有固定：MSB04-10:4",
+      "en": "loose for 3 steps or more: MSB04-10:4"
+     }
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "item": "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
+   "label": "Middle_Link",
+   "fasteners": [],
+   "level": "error",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "error",
+     "text": {
+      "zh": "Middle_Link 装不进去：每个直线方向都被已装零件挡住（最少的是 +x，被 MSB04-10:4, Slider_Connector:1 挡住）",
+      "en": "Middle_Link cannot get in: every straight direction is blocked (fewest blockers along +x: MSB04-10:4, Slider_Connector:1)"
+     },
+     "data": {
+      "free": []
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 5909K1:4, MSB04-10:4",
+      "en": "touches 5909K1:4, MSB04-10:4"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/5909K1:4",
+       "gripper_with_connector:1/Gripper_New:1/MSB04-10:4"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "已经 3 步以上没有固定：MSB04-10:3",
+      "en": "loose for 3 steps or more: MSB04-10:3"
+     }
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "item": "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+   "label": "5909K1",
+   "fasteners": [],
+   "level": "warn",
+   "direction": [
+    -0.5754,
+    0.0,
+    0.8179
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 −y, +z, −z, (-0.16, 0.00, 0.99), (0.16, -0.00, -0.99), (-0.87, 0.00, 0.49), (-0.28, -0.00, -0.96), (0.28, 0.00, 0.96), (-0.58, 0.00, 0.82), (0.67, 0.00, 0.74), (-0.67, -0.00, -0.74)）",
+      "en": "can go in (free directions −y, +z, −z, (-0.16, 0.00, 0.99), (0.16, -0.00, -0.99), (-0.87, 0.00, 0.49), (-0.28, -0.00, -0.96), (0.28, 0.00, 0.96), (-0.58, 0.00, 0.82), (0.67, 0.00, 0.74), (-0.67, -0.00, -0.74))"
+     },
+     "data": {
+      "free": [
+       "−y",
+       "+z",
+       "−z",
+       "(-0.16, 0.00, 0.99)",
+       "(0.16, -0.00, -0.99)",
+       "(-0.87, 0.00, 0.49)",
+       "(-0.28, -0.00, -0.96)",
+       "(0.28, 0.00, 0.96)",
+       "(-0.58, 0.00, 0.82)",
+       "(0.67, 0.00, 0.74)",
+       "(-0.67, -0.00, -0.74)"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Middle_Link:1",
+      "en": "touches Middle_Link:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Middle_Link:1"
+      ]
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 +y 变为 (-0.58, 0.00, 0.82)",
+      "en": "work turned: insertion side changes from +y to (-0.58, 0.00, 0.82)"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "还没有固定，工件 (-0.58, 0.00, 0.82) 朝上时能放稳",
+      "en": "not fixed yet; rests with (-0.58, 0.00, 0.82) up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "已经 3 步以上没有固定：5909K1:3",
+      "en": "loose for 3 steps or more: 5909K1:3"
+     }
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "item": "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
+   "label": "Servo_Crank_Arm",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:4"
+   ],
+   "level": "ok",
+   "direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "从 −z 一侧移到座前，再沿首选方向放入最后 3 mm（拆出方向 −y，压住它的 4 颗螺钉的轴线，钉头一侧）",
+      "en": "comes from the −z side, then the last 3 mm along its preferred direction (removal −y: axis of the 4 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "−z"
+      ],
+      "preferred": "−y",
+      "two_stage": [
+       3.0,
+       "−z"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 5909K1:1, =>[0:1:1:15]+1",
+      "en": "touches 5909K1:1, =>[0:1:1:15]+1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+       "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1"
+      ]
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 (-0.58, 0.00, 0.82) 变为 −y",
+      "en": "work turned: insertion side changes from (-0.58, 0.00, 0.82) to −y"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：4 个顺手",
+      "en": "tools: 4 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "item": "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+   "label": "Middle_Link",
+   "fasteners": [],
+   "level": "error",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "error",
+     "text": {
+      "zh": "Middle_Link 装不进去：每个直线方向都被已装零件挡住（最少的是 −x，被 MSB04-10:3, Slider_Connector:2 挡住）",
+      "en": "Middle_Link cannot get in: every straight direction is blocked (fewest blockers along −x: MSB04-10:3, Slider_Connector:2)"
+     },
+     "data": {
+      "free": []
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 5909K1:3, MSB04-10:3",
+      "en": "touches 5909K1:3, MSB04-10:3"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/5909K1:3",
+       "gripper_with_connector:1/Gripper_New:1/MSB04-10:3"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件4:3",
+   "label": "零部件4",
+   "fasteners": [],
+   "level": "warn",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 −y）",
+      "en": "can go in (free directions −y)"
+     },
+     "data": {
+      "free": [
+       "−y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 5909K1:1, Servo_Crank_Arm:1",
+      "en": "touches 5909K1:1, Servo_Crank_Arm:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+       "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "已经 3 步以上没有固定：5909K1:1",
+      "en": "loose for 3 steps or more: 5909K1:1"
+     }
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件4:4",
+   "label": "零部件4",
+   "fasteners": [],
+   "level": "ok",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 −y）",
+      "en": "can go in (free directions −y)"
+     },
+     "data": {
+      "free": [
+       "−y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Servo_Crank_Arm:1",
+      "en": "touches Servo_Crank_Arm:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "item": "gripper_with_connector:1/Gripper_New:1/MSB04-10:2",
+   "label": "MSB04-10",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:6"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 −y，销轴的头部一侧）",
+      "en": "goes in along its preferred direction (removal −y: pin: head side)"
+     },
+     "data": {
+      "free": [
+       "−y"
+      ],
+      "preferred": "−y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 5909K1:1, Middle_Link:1, 零部件4:3",
+      "en": "touches 5909K1:1, Middle_Link:1, 零部件4:3"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+       "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
+       "gripper_with_connector:1/Gripper_New:1/零部件4:3"
+      ]
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 沿轴线放不进去，从侧面放进缝里扶住，再拧螺钉",
+      "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 cannot come on along the axis: held in the gap from the side while the screw is turned"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：1 个顺手",
+      "en": "tools: 1 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "item": "gripper_with_connector:1/Gripper_New:1/5909K1:2",
+   "label": "5909K1",
+   "fasteners": [],
+   "level": "ok",
+   "direction": [
+    0.5754,
+    -0.0,
+    -0.8179
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 −z, (0.16, -0.00, -0.99), (-0.28, 0.00, -0.96), (0.58, -0.00, -0.82), (-0.67, 0.00, -0.74)）",
+      "en": "can go in (free directions −z, (0.16, -0.00, -0.99), (-0.28, 0.00, -0.96), (0.58, -0.00, -0.82), (-0.67, 0.00, -0.74))"
+     },
+     "data": {
+      "free": [
+       "−z",
+       "(0.16, -0.00, -0.99)",
+       "(-0.28, 0.00, -0.96)",
+       "(0.58, -0.00, -0.82)",
+       "(-0.67, 0.00, -0.74)"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Middle_Link:2, Servo_Crank_Arm:1, 零部件4:4",
+      "en": "touches Middle_Link:2, Servo_Crank_Arm:1, 零部件4:4"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+       "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
+       "gripper_with_connector:1/Gripper_New:1/零部件4:4"
+      ]
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 −y 变为 (0.58, -0.00, -0.82)",
+      "en": "work turned: insertion side changes from −y to (0.58, -0.00, -0.82)"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "还没有固定，工件 (0.58, -0.00, -0.82) 朝上时能放稳",
+      "en": "not fixed yet; rests with (0.58, -0.00, -0.82) up"
+     }
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "item": "gripper_with_connector:1/Gripper_New:1/MSB04-10:1",
+   "label": "MSB04-10",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 −y，销轴的头部一侧）",
+      "en": "goes in along its preferred direction (removal −y: pin: head side)"
+     },
+     "data": {
+      "free": [
+       "−y"
+      ],
+      "preferred": "−y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 5909K1:2, Middle_Link:2, 零部件4:4",
+      "en": "touches 5909K1:2, Middle_Link:2, 零部件4:4"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/5909K1:2",
+       "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+       "gripper_with_connector:1/Gripper_New:1/零部件4:4"
+      ]
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 (0.58, -0.00, -0.82) 变为 −y",
+      "en": "work turned: insertion side changes from (0.58, -0.00, -0.82) to −y"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 沿轴线放不进去，从侧面放进缝里扶住，再拧螺钉",
+      "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 cannot come on along the axis: held in the gap from the side while the screw is turned"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：1 个顺手",
+      "en": "tools: 1 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+   "label": "Finger_Base",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:4"
+   ],
+   "level": "error",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 −y，压住它的 2 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal −y: axis of the 2 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "−y"
+      ],
+      "preferred": "−y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Slider_Connector:2",
+      "en": "touches Slider_Connector:2"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+      ]
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的 早于它要固定的 Finger_Middle_Layer:1",
+      "en": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的 comes before Finger_Middle_Layer:1, which it fastens"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 早于它要固定的 Finger_Middle_Layer:1",
+      "en": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 comes before Finger_Middle_Layer:1, which it fastens"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的 放不进去，被 Finger_:2 挡住",
+      "en": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的 cannot go in: Finger_:2 in the way"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 放不进去，被 Finger_:2 挡住",
+      "en": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 cannot go in: Finger_:2 in the way"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "error",
+     "text": {
+      "zh": "工具：10 个顺手，2 个受限，6 个不能",
+      "en": "tools: 10 easy, 2 limited, 6 impossible"
+     },
+     "data": {
+      "details": [
+       {
+        "grade": "impossible",
+        "zh": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的：hex key 2.5 mm 不能（受 Finger_:2 影响）",
+        "en": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的: hex key 2.5 mm impossible (in the way: Finger_:2)"
+       },
+       {
+        "grade": "impossible",
+        "zh": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的：hex key 2.5 mm 不能（受 Finger_:2 影响）",
+        "en": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的: hex key 2.5 mm impossible (in the way: Finger_:2)"
+       },
+       {
+        "grade": "limited",
+        "zh": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的：hex key 2.5 mm 受限（受 Finger_:2 影响）",
+        "en": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的: hex key 2.5 mm limited (in the way: Finger_:2)"
+       },
+       {
+        "grade": "impossible",
+        "zh": "六角普通螺母 ISO 4032 - M3 钢 6 平的：螺母槽卡住 不能；内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2 头部用内六角扶住 不能（受 Finger_:2 影响）",
+        "en": "六角普通螺母 ISO 4032 - M3 钢 6 平的: nut trap impossible; hold 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2 with a hex key: impossible (in the way: Finger_:2)"
+       },
+       {
+        "grade": "impossible",
+        "zh": "六角普通螺母 ISO 4032 - M3 钢 6 平的：螺母槽卡住 不能；内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7 头部用内六角扶住 不能（受 Finger_:2 影响）",
+        "en": "六角普通螺母 ISO 4032 - M3 钢 6 平的: nut trap impossible; hold 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7 with a hex key: impossible (in the way: Finger_:2)"
+       },
+       {
+        "grade": "limited",
+        "zh": "六角普通螺母 ISO 4032 - M3 钢 6 平的：螺母槽卡住 受限；内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6 头部用内六角扶住 受限（受 Finger_:2 影响）",
+        "en": "六角普通螺母 ISO 4032 - M3 钢 6 平的: nut trap limited; hold 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6 with a hex key: limited (in the way: Finger_:2)"
+       }
+      ]
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "warn",
+     "text": {
+      "zh": "这一步有 18 个紧固件",
+      "en": "18 fasteners in one step"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "lookahead",
+     "level": "error",
+     "text": {
+      "zh": "装上 Finger_Base 之后，Finger_Middle_Layer:1 就装不进去了",
+      "en": "once Finger_Base is in, Finger_Middle_Layer:1 can no longer get in"
+     }
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+   "label": "Finger_Middle_Layer",
+   "fasteners": [],
+   "level": "error",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "error",
+     "text": {
+      "zh": "Finger_Middle_Layer 装不进去：每个直线方向都被已装零件挡住（最少的是 −y，被 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1, 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7 挡住）",
+      "en": "Finger_Middle_Layer cannot get in: every straight direction is blocked (fewest blockers along −y: 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1, 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7)"
+     },
+     "data": {
+      "free": []
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Finger_:2, Finger_Base:1",
+      "en": "touches Finger_:2, Finger_Base:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+       "gripper_with_connector:1/Gripper_New:1/Finger_Base:1"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+   "label": "Finger_Base",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:2"
+   ],
+   "level": "error",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 −y，压住它的 2 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal −y: axis of the 2 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "−y"
+      ],
+      "preferred": "−y"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Slider_Connector:1",
+      "en": "touches Slider_Connector:1"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+      ]
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的 早于它要固定的 Finger_Middle_Layer:2",
+      "en": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的 comes before Finger_Middle_Layer:2, which it fastens"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 早于它要固定的 Finger_Middle_Layer:2",
+      "en": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 comes before Finger_Middle_Layer:2, which it fastens"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 放不进去，被 Finger_Base:2 挡住",
+      "en": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 cannot go in: Finger_Base:2 in the way"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的 放不进去，被 Finger_:1 挡住",
+      "en": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的 cannot go in: Finger_:1 in the way"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "error",
+     "text": {
+      "zh": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 放不进去，被 Finger_:1 挡住",
+      "en": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 cannot go in: Finger_:1 in the way"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "error",
+     "text": {
+      "zh": "工具：8 个顺手，3 个受限，9 个不能",
+      "en": "tools: 8 easy, 3 limited, 9 impossible"
+     },
+     "data": {
+      "details": [
+       {
+        "grade": "limited",
+        "zh": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的：hex key 1.5 mm 受限（受 Finger_Base:2 影响）",
+        "en": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的: hex key 1.5 mm limited (in the way: Finger_Base:2)"
+       },
+       {
+        "grade": "impossible",
+        "zh": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的：hex key 1.5 mm 不能（受 Finger_Base:2 影响）",
+        "en": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的: hex key 1.5 mm impossible (in the way: Finger_Base:2)"
+       },
+       {
+        "grade": "impossible",
+        "zh": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的：hex key 2.5 mm 不能（受 Finger_:1 影响）",
+        "en": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的: hex key 2.5 mm impossible (in the way: Finger_:1)"
+       },
+       {
+        "grade": "limited",
+        "zh": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的：hex key 2.5 mm 受限（受 Finger_:1 影响）",
+        "en": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的: hex key 2.5 mm limited (in the way: Finger_:1)"
+       },
+       {
+        "grade": "impossible",
+        "zh": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的：hex key 2.5 mm 不能（受 Finger_:1 影响）",
+        "en": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的: hex key 2.5 mm impossible (in the way: Finger_:1)"
+       },
+       {
+        "grade": "limited",
+        "zh": "六角普通螺母 ISO 4032 - M3 钢 6 平的：螺母槽卡住 受限；内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4 头部用内六角扶住 受限（受 Finger_:1 影响）",
+        "en": "六角普通螺母 ISO 4032 - M3 钢 6 平的: nut trap limited; hold 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4 with a hex key: limited (in the way: Finger_:1)"
+       },
+       {
+        "grade": "impossible",
+        "zh": "六角普通螺母 ISO 4032 - M3 钢 6 平的：螺母槽卡住 不能；内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3 头部用内六角扶住 不能（受 Finger_:1 影响）",
+        "en": "六角普通螺母 ISO 4032 - M3 钢 6 平的: nut trap impossible; hold 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3 with a hex key: impossible (in the way: Finger_:1)"
+       },
+       {
+        "grade": "impossible",
+        "zh": "六角普通螺母 ISO 4032 - M3 钢 6 平的：螺母槽卡住 不能；内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10 头部用内六角扶住 不能（受 Finger_:1 影响）",
+        "en": "六角普通螺母 ISO 4032 - M3 钢 6 平的: nut trap impossible; hold 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10 with a hex key: impossible (in the way: Finger_:1)"
+       }
+      ]
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "warn",
+     "text": {
+      "zh": "这一步有 20 个紧固件",
+      "en": "20 fasteners in one step"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "lookahead",
+     "level": "error",
+     "text": {
+      "zh": "装上 Finger_Base 之后，Finger_Middle_Layer:2 就装不进去了",
+      "en": "once Finger_Base is in, Finger_Middle_Layer:2 can no longer get in"
+     }
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+   "label": "Finger_Middle_Layer",
+   "fasteners": [],
+   "level": "error",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "error",
+     "text": {
+      "zh": "Finger_Middle_Layer 装不进去：每个直线方向都被已装零件挡住（最少的是 −y，被 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3, 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10 挡住）",
+      "en": "Finger_Middle_Layer cannot get in: every straight direction is blocked (fewest blockers along −y: 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3, 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10)"
+     },
+     "data": {
+      "free": []
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 Finger_:1, Finger_Base:2",
+      "en": "touches Finger_:1, Finger_Base:2"
+     },
+     "data": {
+      "touches": [
+       "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+       "gripper_with_connector:1/Gripper_New:1/Finger_Base:2"
+      ]
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已连上，可按设计活动",
+      "en": "tied through a joint that is meant to move"
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "steps": 27,
+  "error_steps": 16,
+  "warn_steps": 3,
+  "errors": {
+   "connect": 4,
+   "insert": 8,
+   "lookahead": 6,
+   "fastener": 9,
+   "tool": 2
+  },
+  "warnings": {
+   "hold": 12,
+   "fastener": 2
+  },
+  "turns": 8,
+  "loose_at_end": [],
+  "parts_missing": [],
+  "fasteners_unused": []
+ },
+ "source": {
+  "step": "remibot_simplified_with_gripper.step",
+  "plan": "assembly_plan.json",
+  "sequence": null
+ }
+}

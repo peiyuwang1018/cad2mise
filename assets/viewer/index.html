@@ -38,6 +38,13 @@
   .empty { color:var(--muted); font-size:13px; }
   label.ghost { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; margin-left:auto; }
   #error { padding:24px; color:#a12; white-space:pre-wrap; font-size:13px; }
+  h2 .lvl { text-transform:none; letter-spacing:0; font-weight:600; margin-left:6px; padding:1px 7px; border-radius:9px; font-size:11px; }
+  .lvl.ok { background:#e3f1e6; color:#2f6b3a; } .lvl.warn { background:#fbefd9; color:#8a5a12; } .lvl.error { background:#f8e1de; color:#9c2f22; }
+  ul.checks { padding-left:0; list-style:none; } ul.checks > li { padding:5px 0 5px 22px; position:relative; border-bottom:1px solid #eef0f3; }
+  ul.checks > li::before { position:absolute; left:2px; top:5px; font-weight:700; }
+  ul.checks li.ok::before { content:"✓"; color:#2f6b3a; } ul.checks li.warn::before { content:"!"; color:#b4741a; left:6px; }
+  ul.checks li.error::before { content:"✗"; color:#b23a2a; } ul.checks li.info::before { content:"·"; color:#8a929c; left:6px; }
+  ul.checks ul { padding-left:14px; margin:4px 0 0; font-size:12px; color:#555; } ul.checks ul li.error { color:#9c2f22; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -71,11 +78,13 @@ import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 const T = {
   zh: { title:"分步播放", made:"自制件", purchased:"外购件", fastener:"紧固件", current:"当前步骤", ghost:"显示未装的零件（半透明）",
         step:(i,n)=>`第 ${i} 步，共 ${n} 步`, after:"需先完成", why:"为什么在这一步", none:"这一步没有额外的先后约束。",
-        warnings:"警告", tools:"工具", hint:"拖动旋转 · 右键平移 · 滚轮缩放 · ←/→ 切换步骤",
+        warnings:"警告", tools:"工具", check:"检查", levels:{ ok:"通过", warn:"注意", error:"有问题" },
+        checks:{ insert:"放入", connect:"连接", hold:"固定", tool:"工具", fastener:"紧固件", lookahead:"后续", orient:"朝向" }, hint:"拖动旋转 · 右键平移 · 滚轮缩放 · ←/→ 切换步骤",
         kinds:{blocking:"阻挡", fastener:"紧固件", nut:"螺母", support:"支撑", tool:"工具"} },
   en: { title:"step player", made:"made", purchased:"purchased", fastener:"fastener", current:"current step", ghost:"show parts not yet fitted (faded)",
         step:(i,n)=>`Step ${i} of ${n}`, after:"after step", why:"Why this step comes here", none:"No further order constraint on this step.",
-        warnings:"Warnings", tools:"Tools", hint:"drag to rotate · right-drag to pan · wheel to zoom · ←/→ steps",
+        warnings:"Warnings", tools:"Tools", check:"Check", levels:{ ok:"passes", warn:"needs care", error:"problem" },
+        checks:{ insert:"insert", connect:"connect", hold:"hold", tool:"tool", fastener:"fastener", lookahead:"later parts", orient:"orientation" }, hint:"drag to rotate · right-drag to pan · wheel to zoom · ←/→ steps",
         kinds:{blocking:"blocking", fastener:"fastener", nut:"nut", support:"support", tool:"tool"} },
 };
 let lang = "zh";
@@ -84,6 +93,7 @@ const ACCENT = 0xd9731f;
 
 const params = new URLSearchParams(location.search);
 const dir = (params.get("dir") || "../out/housing_example/").replace(/\/?$/, "/");
+const modelUrl = params.get("model") || dir + "model.glb";   // a sequence can reuse the model of another run
 document.getElementById("src").textContent = dir;
 
 const view = document.getElementById("view");
@@ -104,7 +114,7 @@ function resize() {
 }
 window.addEventListener("resize", resize);
 
-let plan, nodes = {}, kindOf = {}, stepOfItem = {}, current = 0, anim = null, playing = null, travel = 100;
+let check = null, plan, nodes = {}, kindOf = {}, stepOfItem = {}, current = 0, anim = null, playing = null, travel = 100;
 
 function material(kind, accent, ghost) {
   return new THREE.MeshStandardMaterial({ color: accent ? ACCENT : COLOURS[kind], roughness:0.55, metalness:kind === "fastener" ? 0.4 : 0.05,
@@ -148,7 +158,7 @@ function esc(s) { return s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">
 
 function panel() {
   const t = T[lang], st = plan.steps[current], n = plan.steps.length;
-  const inStep = new Set([st.item, ...st.fasteners]);
+  const inStep = new Set([st.item, ...(st.with || []), ...st.fasteners]);
   // constraints that put this step after earlier ones; "fastens the base" adds nothing once the base is down
   const why = plan.constraints.filter(c => inStep.has(c.after) && !inStep.has(c.before)
                                        && !(c.kind === "fastener" && c.before === plan.base && st.item !== plan.base));
@@ -163,6 +173,14 @@ function panel() {
   for (const tool of st.tools) html += `<span class="chip tool">${esc(tool)}</span>`;
   for (const a of st.after) html += `<span class="chip">${t.after} ${a}</span>`;
   html += `</div><h2>${t.why}</h2>` + (lines.length ? `<ul>${lines.join("")}</ul>` : `<p class="empty">${t.none}</p>`);
+  const cs = check && check.steps[current];
+  if (cs) {
+    const shown = cs.checks.filter(m => m.level !== "ok" || m.check === "insert" || m.check === "tool");
+    html += `<h2>${t.check} <span class="lvl ${cs.level}">${t.levels[cs.level]}</span></h2><ul class="checks">` +
+      shown.map(m => `<li class="${m.level}"><span class="kind">${t.checks[m.check] || m.check}</span>${esc(m.text[lang])}` +
+        ((m.data && m.data.details && m.data.details.length) ? `<ul>${m.data.details.map(d => `<li class="${d.grade === "limited" ? "warn" : "error"}">${esc(d[lang])}</li>`).join("")}</ul>` : "") +
+        `</li>`).join("") + `</ul>`;
+  }
   if (plan.warnings.length) html += `<details class="warn-box"><summary>${t.warnings} (${plan.warnings.length})</summary><ul class="warn">${plan.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></details>`;
   document.getElementById("panel").innerHTML = html;
   for (const el of document.querySelectorAll("[data-t]")) el.textContent = t[el.dataset.t];
@@ -173,8 +191,9 @@ function panel() {
 async function main() {
   plan = await (await fetch(dir + "assembly_plan.json")).json();
   plan._items = Object.fromEntries(plan.items.map(it => [it.id, it]));
-  plan.steps.forEach((st, k) => { stepOfItem[st.item] = k; st.fasteners.forEach(f => stepOfItem[f] = k); });
-  const gltf = await new GLTFLoader().loadAsync(dir + "model.glb");
+  plan.steps.forEach((st, k) => { stepOfItem[st.item] = k; (st.with || []).forEach(x => stepOfItem[x] = k); st.fasteners.forEach(f => stepOfItem[f] = k); });
+  try { const r = await fetch(dir + "check.json"); if (r.ok) check = await r.json(); } catch (e) { check = null; }
+  const gltf = await new GLTFLoader().loadAsync(modelUrl);
   root.add(gltf.scene);
   for (const it of plan.items) {
     const obj = gltf.scene.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(it.id));

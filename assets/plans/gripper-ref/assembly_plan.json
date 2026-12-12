@@ -1,0 +1,2649 @@
+{
+ "schema": "cad2mise/assembly_plan",
+ "version": "0.2-m2",
+ "units": "mm",
+ "source": {
+  "file": "remibot_simplified_with_gripper.step"
+ },
+ "base": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
+ "items": [
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+   "label": "Servo (unit of 2)",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]",
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/servo plate:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+   "label": "MGN7R (unit of 3)",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1",
+    "gripper_with_connector:1/Gripper_New:1/MGN7C:1",
+    "gripper_with_connector:1/Gripper_New:1/MGN7C:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:13",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:14",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:16",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+   "label": "MGN7R (unit of 3)",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2",
+    "gripper_with_connector:1/Gripper_New:1/MGN7C:4",
+    "gripper_with_connector:1/Gripper_New:1/MGN7C:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:11",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:12",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:15",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
+   "label": "零部件1",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:4"
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
+   "label": "Servo_Crank_Arm",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+    "gripper_with_connector:1/Gripper_New:1/5909K1:2",
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:3",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:4"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+   "label": "Slider_Connector",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:4",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:6"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+   "label": "Slider_Connector",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:3",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:11",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:12",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:13",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:14",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:15",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:16",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:5"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
+   "label": "Middle_Link",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+    "gripper_with_connector:1/Gripper_New:1/5909K1:4",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:2",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:4",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:6"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:1",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:2",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:3",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:4",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:5",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:5"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:6",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:6"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:7",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:7"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:9",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:9"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:10",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:10"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:11",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:11"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:12",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:12"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:13",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:13"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:14",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:14"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:15",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:15"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:16",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:16"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:1",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:2",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:3",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:4",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:5",
+   "label": "内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:5"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 1.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:1",
+   "label": "内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:2",
+   "label": "内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:3",
+   "label": "内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:4",
+   "label": "内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+   "label": "Finger_Base",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:4"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+   "label": "Finger_Base",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:2"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:1",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:2",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:3",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:4",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:4"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:1",
+   "label": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 7040",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:2",
+   "label": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 7040",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:3",
+   "label": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 7040",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:4",
+   "label": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 7040",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:1",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:2",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1",
+   "label": "内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2",
+   "label": "内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:3",
+   "label": "内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:4",
+   "label": "内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+   "label": "Finger_Middle_Layer",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7"
+   ],
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+   "label": "Finger_Middle_Layer",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9"
+   ],
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:4"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:1",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:2",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:3",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:4",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:5",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:5"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:6",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:6"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:7",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:7"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:8",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:8"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:9",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:9"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:10",
+   "label": "六角普通螺母 ISO 4032 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:10"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 4032",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:7"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:6"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:5"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:10"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:9"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:8"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:3",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:4",
+   "label": "内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm"
+   },
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+   "label": "Finger_",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+   "label": "Finger_",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+   "label": "Middle_Link",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:2",
+    "gripper_with_connector:1/Gripper_New:1/5909K1:3",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:1",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:3",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/零部件4:3",
+   "label": "零部件4",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/零部件4:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:2",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/零部件4:4",
+   "label": "零部件4",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/零部件4:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:2",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+   "label": "5909K1",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:2",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:3"
+   ],
+   "removal_direction": [
+    -0.5754,
+    0.0,
+    0.8179
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/MSB04-10:1",
+   "label": "MSB04-10",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:1"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:2",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:4"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/5909K1:2",
+   "label": "5909K1",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:1",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:4"
+   ],
+   "removal_direction": [
+    0.5754,
+    -0.0,
+    -0.8179
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5",
+   "label": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:1",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:2"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 7040",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:6",
+   "label": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:6"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:2",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:1"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 7040",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/MSB04-10:2",
+   "label": "MSB04-10",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:2"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:3"
+   ],
+   "removal_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/MSB04-10:3",
+   "label": "MSB04-10",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:3",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:5"
+   ],
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/零部件4:5",
+   "label": "零部件4",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/零部件4:5"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:3",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/零部件4:6",
+   "label": "零部件4",
+   "kind": "made",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/零部件4:6"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:4",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/MSB04-10:4",
+   "label": "MSB04-10",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:4",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:6"
+   ],
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:7",
+   "label": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:7"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:3"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 7040",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:8",
+   "label": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的",
+   "kind": "fastener",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:8"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:4"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "standard": "ISO 7040",
+    "tool": "wrench"
+   },
+   "removal_direction": [
+    -0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/5909K1:3",
+   "label": "5909K1",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:3"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:3",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
+   "removal_direction": [
+    -0.7818,
+    0.0,
+    -0.6235
+   ]
+  },
+  {
+   "id": "gripper_with_connector:1/Gripper_New:1/5909K1:4",
+   "label": "5909K1",
+   "kind": "purchased",
+   "parts": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:4"
+   ],
+   "touches": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:4",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
+   "removal_direction": [
+    0.7818,
+    0.0,
+    0.6235
+   ]
+  }
+ ],
+ "constraints": [],
+ "order": [],
+ "steps": [
+  {
+   "index": 1,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
+   "label": "零部件1",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Place 零部件1 as the base.",
+    "zh": "放好基件 零部件1。"
+   }
+  },
+  {
+   "index": 2,
+   "item": "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+   "label": "Servo (unit of 2)",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:4"
+   ],
+   "tools": [
+    "hex key 3 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Servo (unit of 2), then fasten with 4 × 内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的 (hex key 3 mm).",
+    "zh": "装上 Servo (unit of 2)，再用 4 × 内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的 固定 (hex key 3 mm)。"
+   }
+  },
+  {
+   "index": 3,
+   "item": "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+   "label": "MGN7R (unit of 3)",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:3"
+   ],
+   "tools": [
+    "hex key 1.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit MGN7R (unit of 3), then fasten with 3 × 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 (hex key 1.5 mm).",
+    "zh": "装上 MGN7R (unit of 3)，再用 3 × 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 固定 (hex key 1.5 mm)。"
+   }
+  },
+  {
+   "index": 4,
+   "item": "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+   "label": "MGN7R (unit of 3)",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:5"
+   ],
+   "tools": [
+    "hex key 1.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit MGN7R (unit of 3), then fasten with 2 × 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 (hex key 1.5 mm).",
+    "zh": "装上 MGN7R (unit of 3)，再用 2 × 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 固定 (hex key 1.5 mm)。"
+   }
+  },
+  {
+   "index": 5,
+   "item": "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
+   "label": "Servo_Crank_Arm",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:4"
+   ],
+   "tools": [
+    "hex key 2 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Servo_Crank_Arm, then fasten with 4 × 内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的 (hex key 2 mm).",
+    "zh": "装上 Servo_Crank_Arm，再用 4 × 内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的 固定 (hex key 2 mm)。"
+   }
+  },
+  {
+   "index": 6,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件4:3",
+   "label": "零部件4",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit 零部件4.",
+    "zh": "装上 零部件4。"
+   }
+  },
+  {
+   "index": 7,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件4:4",
+   "label": "零部件4",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit 零部件4.",
+    "zh": "装上 零部件4。"
+   }
+  },
+  {
+   "index": 8,
+   "item": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
+   "label": "Slider_Connector",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8"
+   ],
+   "tools": [
+    "hex key 1.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Slider_Connector, then fasten with 8 × 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 (hex key 1.5 mm).",
+    "zh": "装上 Slider_Connector，再用 8 × 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 固定 (hex key 1.5 mm)。"
+   }
+  },
+  {
+   "index": 9,
+   "item": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
+   "label": "Slider_Connector",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:11",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:12",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:13",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:14",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:15",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:16"
+   ],
+   "tools": [
+    "hex key 1.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Slider_Connector, then fasten with 8 × 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 (hex key 1.5 mm).",
+    "zh": "装上 Slider_Connector，再用 8 × 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 固定 (hex key 1.5 mm)。"
+   }
+  },
+  {
+   "index": 10,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件4:5",
+   "label": "零部件4",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit 零部件4.",
+    "zh": "装上 零部件4。"
+   }
+  },
+  {
+   "index": 11,
+   "item": "gripper_with_connector:1/Gripper_New:1/零部件4:6",
+   "label": "零部件4",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit 零部件4.",
+    "zh": "装上 零部件4。"
+   }
+  },
+  {
+   "index": 12,
+   "item": "gripper_with_connector:1/Gripper_New:1/Middle_Link:1",
+   "with": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:1",
+    "gripper_with_connector:1/Gripper_New:1/5909K1:4",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:2",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:4"
+   ],
+   "label": "Middle_Link + 2 × 5909K1 + 2 × MSB04-10",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:8"
+   ],
+   "tools": [
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Middle_Link + 2 × 5909K1 + 2 × MSB04-10, then fasten with 2 × 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 (wrench).",
+    "zh": "装上 Middle_Link + 2 × 5909K1 + 2 × MSB04-10，再用 2 × 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 固定 (wrench)。"
+   }
+  },
+  {
+   "index": 13,
+   "item": "gripper_with_connector:1/Gripper_New:1/Middle_Link:2",
+   "with": [
+    "gripper_with_connector:1/Gripper_New:1/5909K1:2",
+    "gripper_with_connector:1/Gripper_New:1/5909K1:3",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:1",
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:3"
+   ],
+   "label": "Middle_Link + 2 × 5909K1 + 2 × MSB04-10",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:7"
+   ],
+   "tools": [
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Middle_Link + 2 × 5909K1 + 2 × MSB04-10, then fasten with 2 × 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 (wrench).",
+    "zh": "装上 Middle_Link + 2 × 5909K1 + 2 × MSB04-10，再用 2 × 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 固定 (wrench)。"
+   }
+  },
+  {
+   "index": 14,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+   "label": "Finger_Base",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:4"
+   ],
+   "tools": [
+    "hex key 2.5 mm",
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Finger_Base, then fasten with 2 × 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的; 2 × 内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的; 2 × 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的; 2 × 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 (hex key 2.5 mm, wrench).",
+    "zh": "装上 Finger_Base，再用 2 × 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的; 2 × 内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的; 2 × 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的; 2 × 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 固定 (hex key 2.5 mm, wrench)。"
+   }
+  },
+  {
+   "index": 15,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+   "label": "Finger_Base",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:2"
+   ],
+   "tools": [
+    "hex key 2.5 mm",
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Finger_Base, then fasten with 2 × 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的; 2 × 内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的; 2 × 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的; 2 × 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 (hex key 2.5 mm, wrench).",
+    "zh": "装上 Finger_Base，再用 2 × 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的; 2 × 内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的; 2 × 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的; 2 × 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 固定 (hex key 2.5 mm, wrench)。"
+   }
+  },
+  {
+   "index": 16,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1",
+   "label": "Finger_Middle_Layer",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:5",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:6",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:7"
+   ],
+   "tools": [
+    "hex key 2.5 mm",
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Finger_Middle_Layer, then fasten with 2 × 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的; 3 × 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的; 5 × 六角普通螺母 ISO 4032 - M3 钢 6 平的 (hex key 2.5 mm, wrench).",
+    "zh": "装上 Finger_Middle_Layer，再用 2 × 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的; 3 × 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的; 5 × 六角普通螺母 ISO 4032 - M3 钢 6 平的 固定 (hex key 2.5 mm, wrench)。"
+   }
+  },
+  {
+   "index": 17,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2",
+   "label": "Finger_Middle_Layer",
+   "fasteners": [
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:1",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:2",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:8",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:9",
+    "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:10"
+   ],
+   "tools": [
+    "hex key 2.5 mm",
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Finger_Middle_Layer, then fasten with 2 × 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的; 3 × 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的; 5 × 六角普通螺母 ISO 4032 - M3 钢 6 平的 (hex key 2.5 mm, wrench).",
+    "zh": "装上 Finger_Middle_Layer，再用 2 × 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的; 3 × 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的; 5 × 六角普通螺母 ISO 4032 - M3 钢 6 平的 固定 (hex key 2.5 mm, wrench)。"
+   }
+  },
+  {
+   "index": 18,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_:1",
+   "label": "Finger_",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit Finger_.",
+    "zh": "装上 Finger_。"
+   }
+  },
+  {
+   "index": 19,
+   "item": "gripper_with_connector:1/Gripper_New:1/Finger_:2",
+   "label": "Finger_",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit Finger_.",
+    "zh": "装上 Finger_。"
+   }
+  }
+ ],
+ "warnings": [],
+ "note": "order from a hand-written sequence, checked by cad2mise-check"
+}

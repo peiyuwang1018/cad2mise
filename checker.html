@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/cad2mise-mark.svg">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="逐步检查一个装配顺序：每一步能不能放进去、和已装部分连不连、放上去稳不稳、工具够不够得到、会不会挡住后面的零件。既能检查 0.1 的计划，也能检查手写的顺序；正向规划器（M3）每一步都要调用它。">
+  <title>检查器（M2） · cad2mise 手册</title>
+  <link rel="stylesheet" href="assets/handbook.css?v=2026-12-12">
+  <link rel="stylesheet" href="assets/project.css?v=2026-12-12">
+<script src="assets/math/temml.min.js" defer></script>
+  <script src="assets/math.js" defer></script>  <script src="assets/search-index.js?v=2026-12-12" defer></script>
+  <script src="assets/portal.js" defer></script>
+  <script src="assets/handbook.js?v=2026-12-12" defer></script>
+</head>
+<body data-home="false" data-root="">
+<a class="skip" href="#main">跳至正文</a>
+<div class="shell">
+  <aside class="side" aria-label="手册章节">
+    <div class="side-top">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/cad2mise-mark.svg" width="38" height="38" alt=""><span>cad2mise<small>装配规划手册</small></span></a>
+      <button class="menu" type="button" aria-controls="side-body" aria-expanded="false" hidden>目录</button>
+    </div>
+    <div id="side-body">
+      <div class="search" hidden>
+        <label for="query">搜索手册</label>
+        <div class="search-field"><span class="lens" aria-hidden="true"></span><input id="query" type="search" placeholder="搜索手册" autocomplete="off"><kbd>/</kbd></div>
+        <div class="results" hidden><span class="count" role="status"></span><ul></ul></div>
+      </div>
+      <nav aria-label="手册章节">
+        <a class="nav-item" href="index.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="nav-text">首页</span></a>
+        <details class="nav-group" data-section="start-here" data-theme="start-here" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="group-name">从这里开始</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="quick-start.html" title="快速开始">
+            <span class="nav-emoji" aria-hidden="true">🚀</span>
+            <span class="nav-text">快速开始</span>
+          </a>
+          <a class="nav-item" data-chapter href="player.html" title="分步播放器">
+            <span class="nav-emoji" aria-hidden="true">▶️</span>
+            <span class="nav-text">分步播放器</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="method" data-theme="method" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span class="group-name">方法参考</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="pipeline.html" title="0.1 流程总览">
+            <span class="nav-emoji" aria-hidden="true">⚙️</span>
+            <span class="nav-text">0.1 流程总览</span>
+          </a>
+          <a class="nav-item" data-chapter href="checker.html" title="检查器（M2）" aria-current="page">
+            <span class="nav-emoji" aria-hidden="true">✅</span>
+            <span class="nav-text">检查器（M2）</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="design-notes" data-theme="design-notes" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="3 页">3</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="gripper-findings.html" title="夹爪测试：0.1 版的问题">
+            <span class="nav-emoji" aria-hidden="true">🔬</span>
+            <span class="nav-text">夹爪测试：0.1 的问题</span>
+          </a>
+          <a class="nav-item" data-chapter href="design-v02.html" title="0.2 设计：经验知识与安装稳定性">
+            <span class="nav-emoji" aria-hidden="true">💡</span>
+            <span class="nav-text">0.2 设计：经验与稳定性</span>
+          </a>
+          <a class="nav-item" data-chapter href="gripper-graph.html" title="夹爪关系图">
+            <span class="nav-emoji" aria-hidden="true">🕸️</span>
+            <span class="nav-text">夹爪关系图</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="project" data-theme="project" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span class="group-name">项目</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="roadmap-log.html" title="路线图与工作日志">
+            <span class="nav-emoji" aria-hidden="true">📅</span>
+            <span class="nav-text">路线图与日志</span>
+          </a>
+          <a class="nav-item" data-chapter href="references.html" title="参考资料">
+            <span class="nav-emoji" aria-hidden="true">🔭</span>
+            <span class="nav-text">参考资料</span>
+          </a>
+        </details>
+      </nav>
+      <footer class="side-footer"><span>手册上次更新</span><time datetime="2026-12-12">2026-12-12</time><a class="license" href="https://github.com/peiyuwang1018/cad2mise/blob/main/LICENSE" rel="license">MIT 许可</a></footer>
+    </div>
+  </aside>
+  <div class="reading">
+    <header class="top">
+      <div class="crumb"><a href="index.html">装配规划手册</a><span aria-hidden="true">/</span><span>方法参考</span></div>
+      <div class="top-right">
+      <nav class="sections" aria-label="手册分区">        <div class="section-menu">
+          <a class="section-tab" href="quick-start.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span>从这里开始</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a><a class="panel-link" href="player.html"><span aria-hidden="true">▶️</span><span>分步播放器</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="pipeline.html" aria-current="true"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>方法</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a><a class="panel-link" href="checker.html"><span aria-hidden="true">✅</span><span>检查器（M2）</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="gripper-findings.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>设计</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a><a class="panel-link" href="gripper-graph.html"><span aria-hidden="true">🕸️</span><span>夹爪关系图</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="roadmap-log.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span>项目</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="roadmap-log.html"><span aria-hidden="true">📅</span><span>路线图与日志</span></a><a class="panel-link" href="references.html"><span aria-hidden="true">🔭</span><span>参考资料</span></a></div></div>
+        </div>      </nav>
+      <div class="tools"><a class="repository" href="https://github.com/peiyuwang1018/cad2mise" title="GitHub 上的源码"><svg class="gh-mark" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="reading-grid">
+      <aside id="outline" hidden><details><summary>本页目录</summary><nav></nav></details></aside>
+      <article>
+        <header class="article-intro"><h1><span class="heading-icon" aria-hidden="true">✅</span>检查器（M2）</h1><p>逐步检查一个装配顺序：每一步能不能放进去、和已装部分连不连、放上去稳不稳、工具够不够得到、会不会挡住后面的零件。既能检查 0.1 的计划，也能检查手写的顺序；正向规划器（M3）每一步都要调用它。</p></header>
+        <div class="prose"><h2 id="status">0. 状态</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本</td>
+<td>2026-12-12，<code>src/cad2mise/check.py</code>，命令 <code>cad2mise-check</code></td>
+</tr>
+<tr>
+<td>用在哪里</td>
+<td>正向规划（<a href="design-v02.html#search">0.2 设计 §2</a>）的每一步；对现有计划逐步复查</td>
+</tr>
+<tr>
+<td>夹爪结果</td>
+<td>按标准答案手写的 19 步顺序：0 步出错，2 步需要注意；0.1 的 27 步计划：16 步出错（§4）</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>夹爪的标准答案约 11 秒，0.1 计划约 25 秒（装了 Embree，见 §6）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step">1. 一步是什么</h2>
+<p>状态 \(S\) 是已经装好的零件和紧固件。一步把一个零件放进 \(S\)，再装上这一步完成后才能装的紧固件：螺钉要等它夹住的零件都到位，螺母要等它的螺钉或销轴到位。紧固件不用手写，检查器自动分配。</p>
+<p>有些零件要几件一起放、用手扶住，直到紧固件装好，比如连杆连同两个轴系的滚针保持架和台阶螺钉。顺序文件里用 <code>group</code> 表示这样的一步。</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">sequence</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"*/Gripper_New:1/零部件1:1"</span><span class="w">            </span><span class="c1"># 每个匹配的零件一步</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"*/Gripper_New:1/MGN7R:1*"</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"*/Middle_Link:1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"*/5909K1:1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"*/5909K1:4"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"*/MSB04-10:2"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"*/MSB04-10:4"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">note</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">连杆 1 连同曲柄侧和连接件侧的轴系</span>
+</code></pre></div></div>
+<h2 id="checks">2. 五项检查</h2>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>问题</th>
+<th>不通过时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>放入 insert</td>
+<td>有没有一条路线让零件到位而不碰到 \(S\)？首选方向有没有被挡住？</td>
+<td>出错</td>
+</tr>
+<tr>
+<td>连接 connect</td>
+<td>零件和 \(S\) 有没有接触？</td>
+<td>出错（悬空）</td>
+</tr>
+<tr>
+<td>固定 hold</td>
+<td>这一步的紧固件装好后，零件是固定在基件上、通过运动副连着，还是只是放着？只是放着时，能不能靠重力放稳？</td>
+<td>注意</td>
+</tr>
+<tr>
+<td>工具 tool</td>
+<td>这一步的每个紧固件，工具够不够得到？分顺手、受限、不能三级</td>
+<td>受限为注意，不能为出错</td>
+</tr>
+<tr>
+<td>后续 lookahead</td>
+<td>这一步之后，后面的零件还能不能放进去，后面紧固件的工具还够不够得到？</td>
+<td>出错</td>
+</tr>
+</tbody>
+</table>
+<p><strong>后续检查是精确的。</strong>\(S\) 只增不减，所以直线阻挡和工具空间只会越来越紧。某个零件这一步之后放不进去，以后也一定放不进去，检查器就把它算作这一步造成的问题。</p>
+<h3 id="insert">2.1 放入</h3>
+<p>先找<strong>首选方向</strong>（<a href="design-v02.html#direction">0.2 设计 §3</a>）：</p>
+<ul>
+<li>被螺钉压住的零件：夹紧螺钉的轴线，钉头一侧；</li>
+<li>台阶螺钉和销轴：头部一侧；</li>
+<li>铜衬套和滚针保持架：座孔开口的一侧。</li>
+</ul>
+<p>首选方向没有被挡住就通过。被挡住了，即使别的方向还空着也算出错，0.1 里导轨从侧面插入就是这样被抓出来的。</p>
+<p>只看直线拆出太严格。零件常常先沿某个方向离开座孔几毫米，然后才能从旁边移开，例如两侧手指相对时的中间层。所以还要试<strong>两段式</strong>路线：先沿首选方向（或任一候选方向）移动 3、8 或 15 mm，再沿任一方向完全移开。</p>
+<p>还不行时，就<strong>让机构动一动</strong>，这对应 <a href="design-v02.html#mechanism">0.2 设计 §5.2</a> 的安装位形：</p>
+<ul>
+<li>骑在滑块上的部分沿导轨推开 4–16 mm；</li>
+<li>曲柄绕舵机轴转 ±15°–90°；</li>
+<li>两侧滑块同时向外推开（张开手指）。</li>
+</ul>
+<p>每种都连同刚性固定在一起的零件和紧固件一起动。动过机构才能放入，记为“注意”，并写明要怎么动。</p>
+<p>这里判断“挡住”比 0.1 严一点：进入对方的射线少于样本数的 1 % 时，当作网格离散化在紧配合处的误差，不算碰撞。舵机装进舵机座时就有这种误差，0.1 因此报过“舵机拆不出来”。</p>
+<h3 id="hold">2.2 固定</h3>
+<p>把已装的零件按连接分组：</p>
+<ul>
+<li><strong>固定</strong>：通过完整的螺纹连接、压入或胶粘连到基件上；</li>
+<li><strong>可动</strong>：中间经过一个装好的运动副（销轴连同螺母、导轨上的滑块、舵机输出）；</li>
+<li><strong>放着</strong>：两者都不是。</li>
+</ul>
+<p>放着的零件要做一次重力检查。设零件 \(k\) 与 \(S\) 的接触点为 \(p_i\)，法向 \(n_i\) 指向 \(k\)，摩擦系数 \(\mu=0.3\)，每个接触点的摩擦锥用 4 条棱 \(e_{ij}\) 近似。检查下面的线性规划有没有可行解：</p>
+\(\sum_{i,j}\lambda_{ij}\,e_{ij} = m g\,\hat u,\qquad \sum_{i,j}\lambda_{ij}\,(p_i-c)\times e_{ij}=0,\qquad \sum_{i,j}\lambda_{ij}\,(e_{ij}\cdot n_i)\le 2\,m g,\qquad \lambda_{ij}\ge 0\)
+<p>\(\hat u\) 取这一步的放入方向，相当于把工件转到零件从上方放入。第三条限制了接触力的总和。没有它的话，孔壁两侧可以无限“夹紧”，摩擦就能托住任何重量，这在零件刚放上去、还没拧紧时并不成立。</p>
+<h3 id="tool">2.3 工具</h3>
+<table>
+<thead>
+<tr>
+<th>紧固件</th>
+<th>顺手</th>
+<th>受限</th>
+<th>不能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内六角螺钉（台阶螺钉同）</td>
+<td>沿轴线 40 mm 内没有遮挡（扳手半径 \(0.6s+0.3\)，\(s\) 为扳手规格）</td>
+<td>倾斜 25° 时 40 mm 内没有遮挡（球头扳手），或轴线方向只有 12 mm 空间（只能用短柄）</td>
+<td>其余情况</td>
+</tr>
+<tr>
+<td>螺母</td>
+<td>落在螺母槽里，不需要扳手；套筒能套上；或开口扳手有 60° 的扇区、40 mm 长的空间</td>
+<td>钳子从侧面夹：30° 的扇区、20 mm 长的空间</td>
+<td>其余情况</td>
+</tr>
+</tbody>
+</table>
+<p>螺母拧在螺钉或台阶螺钉上时，钉头一侧还要用内六角扳手扶住，两边取较差的一级。判断螺母槽的方法：从螺母中心在它的平面内向 12 个方向打射线，至少 10 个方向在角点外 1 mm 内碰到同一个零件。</p>
+<p>螺钉只检查沿轴线、比自身长 5 mm 的一段，离开孔以后在手里是自由的。简化模型往往没有孔和螺纹，所以螺钉穿过它夹住的零件不算碰撞。螺母沿轴线放不进去时，可以从侧面放进缝里扶住，再从另一头拧螺钉；这种情况只作记录。</p>
+<h2 id="m1-fix">3. 对夹爪关系识别的修正</h2>
+<p>写检查器时发现 M1 的一个错误：舵机单元里的舵盘和舵机本体之间是圆柱接触，沿输出轴的平移是自由的，因此被当成了导轨上的滑块，舵机曲柄被判成“沿 y 移动”。</p>
+<p>两者的区别在于法向：圆柱面的所有接触法向都指向同一根轴线，导轨型面的侧面和沟槽则不是。现在在垂直于自由方向的平面里用最小二乘拟合这根轴线，法向线都在 0.3 mm 以内、并且分布在至少 4 个 30° 扇区里的，才算圆柱。修正后，夹爪的移动副是 4 个，全部是滑块连接件沿 \(x\) 移动。手工标注的运动副会替换同一对零件上程序猜出的运动副。</p>
+<h2 id="gripper">4. 夹爪：标准答案与 0.1 计划</h2>
+<figure class="tfig">
+<iframe class="viewer-embed" src="assets/viewer/index.html?dir=../plans/gripper-ref/&amp;model=../gripper-v01/model.glb" title="按标准答案的夹爪顺序和检查结果" loading="lazy"></iframe>
+<figcaption><b>交互.</b> 按标准答案手写的 19 步（<code>eval/gripper/sequence.yaml</code>）。右侧面板底部的“检查”是每一步的检查结果。第 12、13 步是两组连杆：要先把对应的滑块连接件沿导轨推开 4 mm，连杆才能放进去。0.1 计划的检查结果在<a href="player.html">分步播放器</a>里切换到“夹爪 · 0.1 计划”查看。</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>0.1 计划</th>
+<th>标准答案（手写顺序）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>步数</td>
+<td>27</td>
+<td>19</td>
+</tr>
+<tr>
+<td>检查出错的步</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>只需注意的步</td>
+<td>3</td>
+<td>2（推开滑块放连杆）</td>
+</tr>
+<tr>
+<td>先后关系违反（<code>cad2mise-eval</code>）</td>
+<td>11 / 157</td>
+<td>0 / 157</td>
+</tr>
+<tr>
+<td>悬空步数</td>
+<td>21</td>
+<td>0</td>
+</tr>
+<tr>
+<td>装入方向错误</td>
+<td>4 / 4</td>
+<td>0 / 4</td>
+</tr>
+<tr>
+<td>单步最多紧固件</td>
+<td>20</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>0.1 计划里检查器报出的问题，和<a href="gripper-findings.html">夹爪测试</a>里人工找到的一一对应：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>检查</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3、4</td>
+<td>连接</td>
+<td>滑块连接件悬空</td>
+</tr>
+<tr>
+<td>5、6</td>
+<td>放入</td>
+<td>导轨的首选方向 \(-y\) 被两个连接件挡住，只能沿 \(\pm x\) 插入</td>
+</tr>
+<tr>
+<td>7、8</td>
+<td>连接、后续</td>
+<td>外层 <code>Finger_</code> 悬空；装上以后，中间层的螺钉和螺母就够不到了</td>
+</tr>
+<tr>
+<td>11、12</td>
+<td>后续</td>
+<td>台阶螺钉先穿好，滚针保持架就再也放不进去</td>
+</tr>
+<tr>
+<td>13–15、18</td>
+<td>放入</td>
+<td>滚针保持架和连杆放不进去</td>
+</tr>
+<tr>
+<td>24、26</td>
+<td>紧固件、工具、后续</td>
+<td>中间层的螺钉被排在中间层之前；一步 18–20 个紧固件；装上 <code>Finger_Base</code> 后中间层放不进去</td>
+</tr>
+</tbody>
+</table>
+<p>标准答案的检查结果还给了两点新信息：</p>
+<ul>
+<li><strong>连杆要和轴系一起装。</strong>连杆夹在曲柄和连接件之间，两侧都隔着滚针保持架，本身不和任何零件直接接触。只有连同保持架和台阶螺钉作为一组放入，才不算悬空。这正是“每个轴系一起装好”的意思。</li>
+<li><strong>连杆要在机构动过之后才放得进去。</strong>在 CAD 的位形下，连杆被曲柄和连接件的槽封住了。把连接件沿导轨推开 4 mm，它就能从侧面进去。不需要子装配体，也不需要改顺序。</li>
+</ul>
+<h2 id="limits">5. 局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>影响</th>
+<th>以后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>零件只做直线和两段式移动，不会倾斜着放入</td>
+<td>需要转着放进去的零件可能被误判为放不进去</td>
+<td>加入小角度旋转</td>
+</tr>
+<tr>
+<td>机构每次只动一个关节（或两侧滑块一起），不处理闭环</td>
+<td>连杆装好后再推连接件，实际上会带动连杆和曲柄</td>
+<td>安装位形：闭环闭合（<a href="design-v02.html#mechanism">0.2 设计 §5.2</a>）</td>
+</tr>
+<tr>
+<td>重力只在放入的那一步检查，朝向取放入方向</td>
+<td>不跟踪工装上的实际朝向；转向次数只作记录</td>
+<td>基件朝向和翻转代价（§3.3、§7）</td>
+</tr>
+<tr>
+<td><code>group</code> 要手写</td>
+<td>规划器自己还不会把零件组成一组</td>
+<td>M3：放入后悬空、但和轴系元件一起就相连时，自动成组</td>
+</tr>
+<tr>
+<td>工具用几何近似</td>
+<td>扳手形状、手的空间都是粗略的</td>
+<td>用实际遇到的情况校准</td>
+</tr>
+</tbody>
+</table>
+<h2 id="run">6. 运行</h2>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip<span class="w"> </span>install<span class="w"> </span>embreex<span class="w">     </span><span class="c1"># 可选：快 10–20 倍</span>
+cad2mise<span class="w"> </span>local/remibot_simplified_with_gripper.step<span class="w"> </span>-o<span class="w"> </span>local/out<span class="w"> </span>--config<span class="w"> </span>eval/gripper/config.yaml
+cad2mise-check<span class="w"> </span>local/remibot_simplified_with_gripper.step<span class="w"> </span>--config<span class="w"> </span>eval/gripper/config.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--plan<span class="w"> </span>local/out/assembly_plan.json
+cad2mise-check<span class="w"> </span>local/remibot_simplified_with_gripper.step<span class="w"> </span>--config<span class="w"> </span>eval/gripper/config.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--sequence<span class="w"> </span>eval/gripper/sequence.yaml<span class="w"> </span>-o<span class="w"> </span>local/out_ref<span class="w"> </span>--model<span class="w"> </span>local/out/model.glb
+</code></pre></div></div>
+<ul>
+<li>第二条逐步检查 0.1 的计划，结果写进 <code>local/out/check.json</code>。播放器打开这个文件夹时会显示检查结果。</li>
+<li>第三条检查手写的顺序，写出 <code>check.json</code> 和一份 <code>assembly_plan.json</code>，可以直接用播放器打开：<code>viewer/?dir=../local/out_ref/</code>。</li>
+<li>第一次运行时读取 STEP、建立关系图，结果缓存在 STEP 旁边的 <code>.cad2mise-world-*.pkl</code>。STEP 或配置变了缓存会自动失效。</li>
+<li>只要有一步出错，命令的返回码就是 1。</li>
+</ul></div>
+      </article>
+      </div>
+      <div class="article-foot"><a href="https://github.com/peiyuwang1018/cad2mise/edit/main/wiki/pages/checker.md">编辑本页 ↗</a></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

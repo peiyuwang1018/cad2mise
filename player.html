@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="assets/cad2mise-mark.svg">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="在手册里直接查看 cad2mise 生成的分步计划：零件沿拆出方向飞入，右侧是每一步的说明、工具和先后约束的理由。可以在几个示例之间切换。">
+  <meta name="description" content="在手册里直接查看 cad2mise 生成的分步计划：零件沿拆出方向飞入，右侧是每一步的说明、工具、先后约束的理由和检查结果。可以在几个示例之间切换。">
   <title>分步播放器 · cad2mise 手册</title>
-  <link rel="stylesheet" href="assets/handbook.css?v=2026-12-11">
-  <link rel="stylesheet" href="assets/project.css?v=2026-12-11">
-  <script src="assets/search-index.js?v=2026-12-11" defer></script>
+  <link rel="stylesheet" href="assets/handbook.css?v=2026-12-12">
+  <link rel="stylesheet" href="assets/project.css?v=2026-12-12">
+  <script src="assets/search-index.js?v=2026-12-12" defer></script>
   <script src="assets/portal.js" defer></script>
-  <script src="assets/handbook.js?v=2026-12-11" defer></script>
+  <script src="assets/handbook.js?v=2026-12-12" defer></script>
 </head>
 <body data-home="false" data-root="">
 <a class="skip" href="#main">跳至正文</a>
@@ -41,10 +41,14 @@
           </a>
         </details>
         <details class="nav-group" data-section="method" data-theme="method" open>
-          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span class="group-name">方法参考</span><span class="group-count" aria-label="1 页">1</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span class="group-name">方法参考</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
           <a class="nav-item" data-chapter href="pipeline.html" title="0.1 流程总览">
             <span class="nav-emoji" aria-hidden="true">⚙️</span>
             <span class="nav-text">0.1 流程总览</span>
+          </a>
+          <a class="nav-item" data-chapter href="checker.html" title="检查器（M2）">
+            <span class="nav-emoji" aria-hidden="true">✅</span>
+            <span class="nav-text">检查器（M2）</span>
           </a>
         </details>
         <details class="nav-group" data-section="design-notes" data-theme="design-notes" open>
@@ -74,7 +78,7 @@
           </a>
         </details>
       </nav>
-      <footer class="side-footer"><span>手册上次更新</span><time datetime="2026-12-11">2026-12-11</time><a class="license" href="https://github.com/peiyuwang1018/cad2mise/blob/main/LICENSE" rel="license">MIT 许可</a></footer>
+      <footer class="side-footer"><span>手册上次更新</span><time datetime="2026-12-12">2026-12-12</time><a class="license" href="https://github.com/peiyuwang1018/cad2mise/blob/main/LICENSE" rel="license">MIT 许可</a></footer>
     </div>
   </aside>
   <div class="reading">
@@ -86,7 +90,7 @@
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a><a class="panel-link" href="player.html"><span aria-hidden="true">▶️</span><span>分步播放器</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="pipeline.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>方法</span><span class="tab-chevron" aria-hidden="true"></span></a>
-          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a></div></div>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a><a class="panel-link" href="checker.html"><span aria-hidden="true">✅</span><span>检查器（M2）</span></a></div></div>
         </div>        <div class="section-menu">
           <a class="section-tab" href="gripper-findings.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>设计</span><span class="tab-chevron" aria-hidden="true"></span></a>
           <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a><a class="panel-link" href="gripper-graph.html"><span aria-hidden="true">🕸️</span><span>夹爪关系图</span></a></div></div>
@@ -101,12 +105,13 @@
       <div class="reading-grid">
       <aside id="outline" hidden><details><summary>本页目录</summary><nav></nav></details></aside>
       <article>
-        <header class="article-intro"><h1><span class="heading-icon" aria-hidden="true">▶️</span>分步播放器</h1><p>在手册里直接查看 cad2mise 生成的分步计划：零件沿拆出方向飞入，右侧是每一步的说明、工具和先后约束的理由。可以在几个示例之间切换。</p></header>
+        <header class="article-intro"><h1><span class="heading-icon" aria-hidden="true">▶️</span>分步播放器</h1><p>在手册里直接查看 cad2mise 生成的分步计划：零件沿拆出方向飞入，右侧是每一步的说明、工具、先后约束的理由和检查结果。可以在几个示例之间切换。</p></header>
         <div class="prose"><p>点上方的示例切换计划。点一下画面后用 ← / → 切换步骤；拖动旋转，右键拖动平移，滚轮缩放；右上角 EN / 中 切换语言。橙色是当前步骤，半透明是还没装的零件。</p>
 <div class="player-tabs">
 <a href="assets/viewer/index.html?dir=../plans/housing_example/" target="player-frame">箱体例子</a>
 <a href="assets/viewer/index.html?dir=../plans/motor_bracket/" target="player-frame">电机支架</a>
 <a href="assets/viewer/index.html?dir=../plans/gripper-v01/" target="player-frame">夹爪 · 0.1 计划</a>
+<a href="assets/viewer/index.html?dir=../plans/gripper-ref/&amp;model=../gripper-v01/model.glb" target="player-frame">夹爪 · 标准答案</a>
 </div>
 
 <iframe class="viewer-embed player" name="player-frame" src="assets/viewer/index.html?dir=../plans/gripper-v01/" title="分步播放器"></iframe>
@@ -136,11 +141,16 @@
 <tr>
 <td>夹爪 · 0.1 计划</td>
 <td>Remibot 夹爪，27 步</td>
-<td>0.1 算法的问题：第 3–4 步连接件悬空，第 5–6 步导轨沿轴向插入，第 26 步一步 20 颗紧固件。分析见<a href="gripper-findings.html">夹爪测试</a></td>
+<td>0.1 算法的问题：第 3–4 步连接件悬空，第 5–6 步导轨沿轴向插入，第 26 步一步 20 颗紧固件。分析见<a href="gripper-findings.html">夹爪测试</a>。右侧“检查”是检查器的结果，27 步里 16 步出错</td>
+</tr>
+<tr>
+<td>夹爪 · 标准答案</td>
+<td>按标准答案手写的 19 步</td>
+<td>检查器 0 步出错；第 12、13 步连杆连同轴系一起放入，要先把滑块连接件沿导轨推开 4 mm。说明见<a href="checker.html#gripper">检查器 §4</a></td>
 </tr>
 </tbody>
 </table>
-<p>0.2 的规划器（<a href="design-v02.html#search">正着装</a>）实现后，这里会加上新的夹爪计划，和 0.1 的放在一起对照。</p></div>
+<p>两份夹爪计划都带检查结果（右侧面板的“检查”）。0.2 的正向规划器（M3）实现后，这里会加上它自动生成的计划。</p></div>
       </article>
       </div>
       <div class="article-foot"><a href="https://github.com/peiyuwang1018/cad2mise/edit/main/wiki/pages/player.md">编辑本页 ↗</a></div>
