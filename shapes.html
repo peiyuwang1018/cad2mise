@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/cad2mise-mark.svg">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="螺钉、螺母、垫圈、台阶螺钉和销轴现在按几何形状识别，名字只用来补充标准号和公称长度。在夹爪、Remibot J1 和四个 Voron 模块上，形状识别的结果和名字完全一致，共 175 个紧固件。">
+  <title>按形状识别标准件 · cad2mise 手册</title>
+  <link rel="stylesheet" href="assets/handbook.css?v=2026-12-12">
+  <link rel="stylesheet" href="assets/project.css?v=2026-12-12">
+  <script src="assets/search-index.js?v=2026-12-12" defer></script>
+  <script src="assets/portal.js" defer></script>
+  <script src="assets/handbook.js?v=2026-12-12" defer></script>
+</head>
+<body data-home="false" data-root="">
+<a class="skip" href="#main">跳至正文</a>
+<div class="shell">
+  <aside class="side" aria-label="手册章节">
+    <div class="side-top">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/cad2mise-mark.svg" width="38" height="38" alt=""><span>cad2mise<small>装配规划手册</small></span></a>
+      <button class="menu" type="button" aria-controls="side-body" aria-expanded="false" hidden>目录</button>
+    </div>
+    <div id="side-body">
+      <div class="search" hidden>
+        <label for="query">搜索手册</label>
+        <div class="search-field"><span class="lens" aria-hidden="true"></span><input id="query" type="search" placeholder="搜索手册" autocomplete="off"><kbd>/</kbd></div>
+        <div class="results" hidden><span class="count" role="status"></span><ul></ul></div>
+      </div>
+      <nav aria-label="手册章节">
+        <a class="nav-item" href="index.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="nav-text">首页</span></a>
+        <details class="nav-group" data-section="start-here" data-theme="start-here" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span class="group-name">从这里开始</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="quick-start.html" title="快速开始">
+            <span class="nav-emoji" aria-hidden="true">🚀</span>
+            <span class="nav-text">快速开始</span>
+          </a>
+          <a class="nav-item" data-chapter href="player.html" title="分步播放器">
+            <span class="nav-emoji" aria-hidden="true">▶️</span>
+            <span class="nav-text">分步播放器</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="method" data-theme="method" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span class="group-name">方法参考</span><span class="group-count" aria-label="3 页">3</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="pipeline.html" title="0.1 流程总览">
+            <span class="nav-emoji" aria-hidden="true">⚙️</span>
+            <span class="nav-text">0.1 流程总览</span>
+          </a>
+          <a class="nav-item" data-chapter href="shapes.html" title="按形状识别标准件" aria-current="page">
+            <span class="nav-emoji" aria-hidden="true">🔩</span>
+            <span class="nav-text">按形状识别标准件</span>
+          </a>
+          <a class="nav-item" data-chapter href="checker.html" title="检查器（M2）">
+            <span class="nav-emoji" aria-hidden="true">✅</span>
+            <span class="nav-text">检查器（M2）</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="design-notes" data-theme="design-notes" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="group-name">设计笔记</span><span class="group-count" aria-label="3 页">3</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="gripper-findings.html" title="夹爪测试：0.1 版的问题">
+            <span class="nav-emoji" aria-hidden="true">🔬</span>
+            <span class="nav-text">夹爪测试：0.1 的问题</span>
+          </a>
+          <a class="nav-item" data-chapter href="design-v02.html" title="0.2 设计：经验知识与安装稳定性">
+            <span class="nav-emoji" aria-hidden="true">💡</span>
+            <span class="nav-text">0.2 设计：经验与稳定性</span>
+          </a>
+          <a class="nav-item" data-chapter href="gripper-graph.html" title="夹爪关系图">
+            <span class="nav-emoji" aria-hidden="true">🕸️</span>
+            <span class="nav-text">夹爪关系图</span>
+          </a>
+        </details>
+        <details class="nav-group" data-section="project" data-theme="project" open>
+          <summary class="group-label"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span class="group-name">项目</span><span class="group-count" aria-label="2 页">2</span><span class="group-chevron" aria-hidden="true"></span></summary>
+          <a class="nav-item" data-chapter href="roadmap-log.html" title="路线图与工作日志">
+            <span class="nav-emoji" aria-hidden="true">📅</span>
+            <span class="nav-text">路线图与日志</span>
+          </a>
+          <a class="nav-item" data-chapter href="references.html" title="参考资料">
+            <span class="nav-emoji" aria-hidden="true">🔭</span>
+            <span class="nav-text">参考资料</span>
+          </a>
+        </details>
+      </nav>
+      <footer class="side-footer"><span>手册上次更新</span><time datetime="2026-12-12">2026-12-12</time><a class="license" href="https://github.com/peiyuwang1018/cad2mise/blob/main/LICENSE" rel="license">MIT 许可</a></footer>
+    </div>
+  </aside>
+  <div class="reading">
+    <header class="top">
+      <div class="crumb"><a href="index.html">装配规划手册</a><span aria-hidden="true">/</span><span>方法参考</span></div>
+      <div class="top-right">
+      <nav class="sections" aria-label="手册分区">        <div class="section-menu">
+          <a class="section-tab" href="quick-start.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg><span>从这里开始</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="quick-start.html"><span aria-hidden="true">🚀</span><span>快速开始</span></a><a class="panel-link" href="player.html"><span aria-hidden="true">▶️</span><span>分步播放器</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="pipeline.html" aria-current="true"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>方法</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="pipeline.html"><span aria-hidden="true">⚙️</span><span>0.1 流程总览</span></a><a class="panel-link" href="shapes.html"><span aria-hidden="true">🔩</span><span>按形状识别标准件</span></a><a class="panel-link" href="checker.html"><span aria-hidden="true">✅</span><span>检查器（M2）</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="gripper-findings.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>设计</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="gripper-findings.html"><span aria-hidden="true">🔬</span><span>夹爪测试：0.1 的问题</span></a><a class="panel-link" href="design-v02.html"><span aria-hidden="true">💡</span><span>0.2 设计：经验与稳定性</span></a><a class="panel-link" href="gripper-graph.html"><span aria-hidden="true">🕸️</span><span>夹爪关系图</span></a></div></div>
+        </div>        <div class="section-menu">
+          <a class="section-tab" href="roadmap-log.html"><svg class="nav-symbol" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/></svg><span>项目</span><span class="tab-chevron" aria-hidden="true"></span></a>
+          <div class="section-panel"><div class="panel-col"><a class="panel-link" href="roadmap-log.html"><span aria-hidden="true">📅</span><span>路线图与日志</span></a><a class="panel-link" href="references.html"><span aria-hidden="true">🔭</span><span>参考资料</span></a></div></div>
+        </div>      </nav>
+      <div class="tools"><a class="repository" href="https://github.com/peiyuwang1018/cad2mise" title="GitHub 上的源码"><svg class="gh-mark" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="reading-grid">
+      <aside id="outline" hidden><details><summary>本页目录</summary><nav></nav></details></aside>
+      <article>
+        <header class="article-intro"><h1><span class="heading-icon" aria-hidden="true">🔩</span>按形状识别标准件</h1><p>螺钉、螺母、垫圈、台阶螺钉和销轴现在按几何形状识别，名字只用来补充标准号和公称长度。在夹爪、Remibot J1 和四个 Voron 模块上，形状识别的结果和名字完全一致，共 175 个紧固件。</p></header>
+        <div class="prose"><h2 id="why">0. 为什么不用名字</h2>
+<p>名字是人起的，换一个人、一个 CAD 软件、一个供应商就会变：</p>
+<ul>
+<li>Remibot 写 <code>内六角头螺钉 ISO 4762 - M3 x 12</code>，Voron 写 <code>M3x12 SHCS</code>；</li>
+<li>自制件常常只叫 <code>零部件53</code>，它其实是 J1 的同步带。</li>
+</ul>
+<p>零件的面不会变。螺钉是带光杆和头部的回转体，螺母是中间有通孔的六棱柱，垫圈是薄圆环。尺寸也从几何量出来：螺纹规格看光杆（螺母看对边宽度），长度看光杆，内六角扳手的规格看头部的六角孔。</p>
+<h2 id="faces">1. 每个面记下什么</h2>
+<p>读 STEP 时，每个零件的每个面都记成一条 <code>Surface</code>：类型（平面、圆柱、圆锥、球、圆环、自由曲面）、轴线或法向、半径（圆锥记半锥角）、凸还是凹、面积、沿轴线的范围。识别只用这些，不用网格。</p>
+<h2 id="rules">2. 判断规则</h2>
+<p>先找主轴：面积最大的一组共轴回转面。主轴的位置用更宽的容差收集，因为建模出来的螺纹会被切成很多小片，轴线偏几个百分之一毫米。</p>
+<p>然后要求零件基本上是关于这根轴的回转体：90 % 以上的面积由下面几类面组成。</p>
+<ul>
+<li>绕主轴的回转面；</li>
+<li>垂直或平行于主轴的平面（平行的平面是六角头、螺母的对边、六角孔的侧壁）；</li>
+<li>中心在轴上的球面；</li>
+<li>绕着轴的自由曲面，也就是建模出来的螺纹，判断依据是它的面积中心落在轴上。</li>
+</ul>
+<p>剩下的不超过 10 %，比如六角孔底部的斜面、螺纹收尾。</p>
+<table>
+<thead>
+<tr>
+<th>识别为</th>
+<th>条件</th>
+<th>得到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>螺母</td>
+<td>外圈 6 个平面，法向依次相差 60°，到轴的距离一致；有通孔（凹的圆柱和倒角锥面合起来覆盖全长）；高度不超过对边宽度的 1.3 倍</td>
+<td>孔按公称尺寸画时直接得到规格，否则按 ISO 4032 的对边宽度反查</td>
+</tr>
+<tr>
+<td>垫圈</td>
+<td>有通孔的薄圆环：内径不超过 17.5 mm，外内径比 1.5–3.2，厚度为外半径的 12 %–35 %</td>
+<td>规格看内径</td>
+</tr>
+<tr>
+<td>螺钉</td>
+<td>光杆加一端较粗的头部（头部直径为光杆的 1.25–2.8 倍），有拧的地方：内六角孔或外六角头</td>
+<td>光杆直径对应公称直径或小径；长度为杆长，沉头取全长；头形：圆柱头 ISO 4762，半圆头 ISO 7380，90° 锥面 ISO 10642，外六角 ISO 4017；内六角孔的对边宽度就是扳手规格</td>
+</tr>
+<tr>
+<td>台阶螺钉</td>
+<td>光杆远端还有一段更细的圆柱（螺纹段）</td>
+<td>当作销轴，是转动副的轴</td>
+</tr>
+<tr>
+<td>销</td>
+<td>和螺钉一样，但头上没有拧的地方</td>
+<td>当作销轴；名字写着螺钉时仍算螺钉（模型没画内六角孔）</td>
+</tr>
+</tbody>
+</table>
+<p>多于两个实体的零件（轴承、滚针保持架、电机）不参与识别，按外购件处理。</p>
+<h2 id="names">3. 名字的作用</h2>
+<p>形状认出是紧固件以后：</p>
+<ul>
+<li>名字里有标准号时，用名字的标准号；</li>
+<li>名字里的公称长度和几何长度相差不到 1 mm 时，用公称长度；</li>
+<li>形状没量出扳手规格时，用名字推出的。</li>
+</ul>
+<p>形状认不出、名字写着紧固件的零件，仍然当紧固件，但标记为“按名字识别”。在测过的六个模型里，没有出现这种情况。</p>
+<h2 id="check">4. 验证</h2>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>紧固件</th>
+<th>与名字一致</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remibot 夹爪和机械臂（简化模型）</td>
+<td>77 个，另有 4 个台阶螺钉</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>Remibot J1</td>
+<td>64</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>Voron 2.4 Z Drive</td>
+<td>22</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>Voron 2.4 A Drive</td>
+<td>19</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>Voron 2.4 Front Idler A</td>
+<td>8</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>Voron 0.2 XY Joint Left</td>
+<td>21（含自攻螺钉）</td>
+<td>全部</td>
+</tr>
+</tbody>
+</table>
+<p>夹爪的关系图、检查结果和评价指标都和改动之前一样。</p>
+<p>识别过程中淘汰过的规则：</p>
+<ul>
+<li>光杆按“最长的圆柱”找：自攻螺钉的芯径圆柱比牙顶长，会被选中；</li>
+<li>头部按“光杆两端哪一头更长”找：台阶螺钉的螺纹段比头部长，会把方向弄反；</li>
+<li>螺母按“通孔圆柱覆盖全长”判断：两端的倒角锥面会让圆柱变短；</li>
+<li>垫圈只看厚度：J1 的同步带罩盖也是薄圆盘，所以加了外内径比和厚度比的条件。</li>
+</ul>
+<h2 id="split">5. 拆分多实体零件</h2>
+<p>有的 CAD 零件由几个实体组成，实际上是几个分开的零件，比如 J1 的 Link1 有实体3、4、5。配置里写 <code>split: ["Link1:1"]</code>，这个零件就会拆成 <code>Link1:1/body1</code>、<code>body2</code>、<code>body3</code> 三个零件参与规划。</p></div>
+      </article>
+      </div>
+      <div class="article-foot"><a href="https://github.com/peiyuwang1018/cad2mise/edit/main/wiki/pages/shapes.md">编辑本页 ↗</a><a href="checker.html">下一章 · 检查器（M2） →</a></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
