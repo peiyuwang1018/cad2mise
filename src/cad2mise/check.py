@@ -50,7 +50,7 @@ from .semantics import Item, build_items
 from .step_io import read_step
 
 SCHEMA = "cad2mise/check"
-VERSION = "0.2-m3.2"
+VERSION = "0.2-m3.4"
 ANGLE_OK = np.radians(15)          # a free direction this close to the preferred one counts as it
 RIGID = {"threaded", "press", "bonded"}
 MOTION = {"revolute", "prismatic"}
@@ -235,6 +235,22 @@ class World:
                             a = best.axis / np.linalg.norm(best.axis)
                     if k not in out or frac > out[k][2]:
                         out[k] = (j, a, frac)
+        # a sleeve found pressed into a bigger part (a bushing modelled line on line, with no overlap to
+        # see) is prepared in its host just the same. Bought bearings stay separate (seen line on line
+        # they may be a slip fit, and a housing cap must still wait for them)
+        for jt in self.rel["joints"]:
+            if jt.type != "press":
+                continue
+            for k, j in ((jt.a, jt.b), (jt.b, jt.a)):
+                if (k in out or k == self.base or self.role(k) != "sleeve" or self.items[k].kind == "purchased"
+                        or self.items[j].kind == "fastener" or self.items[j].volume <= 2 * self.items[k].volume):
+                    continue
+                cyl = [c for p in self.items[k].parts for c in p.cylinders]
+                a = None
+                if cyl:
+                    best = max(cyl, key=lambda c: c.area)
+                    a = best.axis / np.linalg.norm(best.axis)
+                out[k] = (j, a, 0.0)
         return out
 
     def _belts(self) -> dict:
@@ -662,6 +678,36 @@ def check_insert_rigid(w: World, group: list[int], S: set[int], up: np.ndarray |
                 free=[dir_label(x) for x in free], subassembly=[w.ids[m] for m in group]), d
 
 
+def _returns_clear(w: World, k: int, desc) -> bool:
+    """After part k is in its place, can the moved mechanism go back to the CAD pose without passing
+    through k? Checked at the move's intermediate positions (3/4, 1/2, 1/4 of the way back): k's
+    sample points must not sit inside a moved part. Pushing a slide aside only makes room when k goes
+    into a gap; it does not help a part whose own hole moved away with the slide."""
+    pts = w.analyzer.points[k]
+    for c, kind, amount in desc:
+        for frac in (0.75, 0.5, 0.25):
+            if kind == "shift":
+                T = _translate(frac * amount * c["axis"])
+            else:
+                T = _rotate(c["axis"], c["point"], np.radians(frac * amount))
+            Ti = np.linalg.inv(T)
+            local = _apply(Ti, pts)
+            for j in c["items"]:
+                if j == k or w.items[j].kind == "fastener":
+                    continue
+                lo, hi = w.analyzer.bounds[j]
+                sel = np.all((local >= lo - 0.1) & (local <= hi + 0.1), axis=1)
+                if not sel.any():
+                    continue
+                try:
+                    inside = w.items[j].mesh.contains(local[sel])
+                except Exception:
+                    continue
+                if inside.sum() > max(3, 0.005 * len(pts)):
+                    return False
+    return True
+
+
 def check_insert_moving(w: World, k: int, S: set[int], up: np.ndarray | None):
     """check_insert in the CAD configuration; if that fails, with slides pushed out of the way.
     Returns (message, direction, configuration)."""
@@ -670,7 +716,7 @@ def check_insert_moving(w: World, k: int, S: set[int], up: np.ndarray | None):
         return msg, d, {}
     for cfg, desc in _move_options(w, k, S):
         m2, d2 = check_insert(w, k, S, up, cfg)
-        if m2["level"] != "error":
+        if m2["level"] != "error" and _returns_clear(w, k, desc):
             zh, en = _move_text(w, desc)
             m2["level"] = "warn"
             m2["text"] = {"zh": f"先把 {zh}（机构可动），{m2['text']['zh']}", "en": f"with {en} (the mechanism moves): {m2['text']['en']}"}
@@ -922,20 +968,28 @@ def key_access(w: World, k: int, obstacles: dict[int, np.ndarray], key_mm: float
 
 
 def _nut_trap(w: World, k: int, a: np.ndarray, c: np.ndarray, R: float) -> bool:
-    """Rays from the nut's centre outwards in its plane: if a touching part is met within reach of
-    the corners in 10 of 12 directions, the nut sits in a hexagonal pocket."""
+    """Is nut k held by a hexagonal pocket? Rays from the nut's centre outwards in its plane: in 10 of
+    12 directions a touching part must meet the ray within 0.6 mm of the nut's own outline there,
+    at the flats and at the corners alike. A round counterbore is close at the corners only: it
+    does not stop the nut turning, and the nut still needs a socket."""
     u0, v0 = _basis(a)
-    dirs = np.array([np.cos(t) * u0 + np.sin(t) * v0 for t in np.linspace(0, 2 * np.pi, 12, endpoint=False)])
+    dirs = np.array([np.cos(t) * u0 + np.sin(t) * v0 for t in np.linspace(0, 2 * np.pi, 12, endpoint=False) + 0.13])
+    nut = w.items[k].mesh
+    own = []
+    for d in dirs:   # the nut's outline: its farthest surface along the ray
+        loc, _, _ = nut.ray.intersects_location(c[None, :], d[None, :], multiple_hits=True)
+        own.append(max((float(np.dot(p - c, d)) for p in loc), default=R))
     for j in w.touch[k]:
         if w.items[j].kind == "fastener":
             continue
         mesh = w.items[j].mesh
-        near = 0
-        for d in dirs:
-            loc, ray, _ = mesh.ray.intersects_location(c[None, :], d[None, :], multiple_hits=False)
-            if len(loc) and np.linalg.norm(loc[0] - c) < R + 1.0:
-                near += 1
-        if near >= 10:
+        snug = 0
+        for d, o in zip(dirs, own):
+            loc, _, _ = mesh.ray.intersects_location(c[None, :], d[None, :], multiple_hits=True)
+            dist = [float(np.dot(p - c, d)) for p in loc if np.dot(p - c, d) > o - 0.6]
+            if dist and min(dist) - o < 0.6:      # the wall meets the nut's outline, not its bolt
+                snug += 1
+        if snug >= 10:
             return True
     return False
 
@@ -974,9 +1028,14 @@ def nut_access(w: World, k: int, carrier: int | None, obstacles: dict[int, np.nd
             if dist < blocked_at[s]:
                 blocked_at[s] = dist
             hits[s].add(j)
-    wrench = any(blocked_at[s] >= WRENCH_REACH and blocked_at[(s + 1) % 12] >= WRENCH_REACH for s in range(12))
-    if wrench:
+    # an open-end wrench needs its head in the gap and room to swing the handle: 90° free (three
+    # adjacent 30° sectors) is easy; 60° only lets it turn a flat at a time, flipping the wrench
+    def run(n):
+        return any(all(blocked_at[(s + i) % 12] >= WRENCH_REACH for i in range(n)) for s in range(12))
+    if run(3):
         return "easy", "open-end wrench", []
+    if run(2):
+        return "limited", "open-end wrench, flipped", sorted(set().union(*hits.values())) if hits else []
     if any(blocked_at[s] >= PLIERS_REACH for s in range(12)):
         return "limited", "pliers from the side", sock_hit
     return "impossible", "", sorted(set(sock_hit) | set().union(*hits.values()) if hits else set(sock_hit))
@@ -1018,6 +1077,7 @@ def tool_grade(w: World, f: int, S: set[int], cfg: dict | None = None) -> dict:
 def _tool_text(w: World, f: int, t: dict) -> tuple[str, str]:
     L = w.items[f].label
     zh_tool = {"socket": "套筒", "open-end wrench": "开口扳手", "pliers from the side": "钳子侧夹",
+               "open-end wrench, flipped": "开口扳手（来回翻面）",
                "nut trap": "螺母槽卡住", "wrench": "扳手"}.get(t["tool"], t["tool"])
     zh = f"{L}：{zh_tool} {GRADE_ZH[t['grade']]}"
     en = f"{L}: {t['tool']} {t['grade']}"
@@ -1046,6 +1106,31 @@ def fasteners_ready(w: World, S: set[int], done: set[int]) -> list[int]:
     return out
 
 
+def _bare(w: World, f: int, state: set[int]) -> set[int]:
+    """Fastener f with only the parts it joins and the screw or pin it goes on: what is in its way
+    there is in the design, not in the order."""
+    carriers = {c for c, ns in w.nuts_on.items() if f in ns}
+    return {j for j in state if j in w.needs.get(f, ()) or j in carriers} | (carriers & state)
+
+
+def _nut_trap_of(w: World, f: int) -> bool:
+    cache = w.__dict__.setdefault("_trap_cache", {})
+    if f not in cache:
+        a, c = w.fastener_axis[f]
+        _, r, _ = _radial(w.items[f].mesh.vertices, c, a)
+        cache[f] = _nut_trap(w, f, a, c, float(r.max()))
+    return cache[f]
+
+
+def nut_axial_free(w: World, f: int, state: set[int]) -> bool:
+    """Can nut f come onto its bolt along the axis with `state` in place (trapped nuts always can:
+    they slide into their slot)?"""
+    a, _ = w.fastener_axis[f]
+    skip = set(w.needs.get(f, ()))
+    return not any(w.blocked_short(f, j, a, 5.0, {}) for j in state
+                   if j not in skip and j != f and w.items[j].kind != "fastener" and frozenset((f, j)) not in w.clashes)
+
+
 def check_fastener_insert(w: World, f: int, state: set[int], cfg: dict) -> dict | None:
     """A screw goes in along its axis from the head side; the parts it passes through are not
     obstacles (simplified models leave out holes and threads). A nut comes onto the tip along the
@@ -1063,8 +1148,15 @@ def check_fastener_insert(w: World, f: int, state: set[int], cfg: dict) -> dict 
         for ang in np.linspace(0, 2 * np.pi, 8, endpoint=False):
             d = np.cos(ang) * u0 + np.sin(ang) * v0
             if not w.blockers(f, others, d, cfg):
-                return _msg("info", "fastener", f"{it.label} 沿轴线放不进去，从侧面放进缝里扶住，再拧螺钉",
-                            f"{it.label} cannot come on along the axis: held in the gap from the side while the screw is turned")
+                if it.fastener.type != "nut":   # a washer or shim is slid into its gap as the bolt comes through
+                    return _msg("info", "fastener", f"{it.label} 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+                                f"{it.label} cannot come on along the axis: slid into its gap and lined up as the screw comes through")
+                if _nut_trap_of(w, f):     # a hexagonal slot made for it: sliding in sideways is the design
+                    return _msg("info", "fastener", f"{it.label} 从侧面推进六角槽里，再拧螺钉",
+                                f"{it.label} slides sideways into its hexagonal slot, then the screw is turned")
+                return _msg("warn", "fastener", f"{it.label} 沿轴线放不进去，只能从侧面塞进缝里扶住再拧：空间受限，应在挡住它的零件之前装",
+                            f"{it.label} cannot come on along the axis: it has to be pushed into the gap from the side and held "
+                            f"while the screw is turned; cramped, it should go in before the parts in its way")
     bl = [j for j in others if w.blocked_short(f, j, a, reach, cfg)]
     names = ", ".join(sorted({short(w.ids[j]) for j in bl if w.items[j].kind != "fastener"}, key=natural)) or \
         ", ".join(sorted({w.items[j].label for j in bl}))
@@ -1083,7 +1175,7 @@ def _insertable(w: World, r: int, state: set[int]) -> bool:
             return w.can_go(r, state, cfg)
         return not w.blockers(r, state, dirs[0], cfg) or w.two_stage(r, state, dirs[0], cfg) is not None
 
-    return ok() or any(ok(cfg) for cfg, _ in _move_options(w, r, state))
+    return ok() or any(ok(cfg) and _returns_clear(w, r, desc) for cfg, desc in _move_options(w, r, state))
 
 
 def _stuck_after(w: World, r: int, before: set[int], after: set[int]) -> bool:
@@ -1235,6 +1327,9 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
         else:
             f = todo[0]
         m = check_fastener_insert(w, f, placed, cfg)
+        if m and m["level"] == "warn":
+            # as cramped with only the parts it joins? then no order would help: say so, cost nothing
+            m["intrinsic"] = check_fastener_insert(w, f, _bare(w, f, placed), {}) is not None
         placed.add(f)
         order.append(f)
         todo.remove(f)
@@ -1243,6 +1338,9 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
             msgs.append(m)
     fs = order
     grades = [(f, tool_grade(w, f, S3, cfg)) for f in fs]
+    # grades an order can change: a fastener as hard to reach with only the parts it joins counts as easy
+    grades_cost = [t["grade"] if t["grade"] == "easy" or GRADE[tool_grade(w, f, _bare(w, f, S3))["grade"]] < GRADE[t["grade"]]
+                   else "easy" for f, t in grades]
     if grades:
         worst = max(GRADE[t["grade"]] for _, t in grades)
         counts = defaultdict(int)
@@ -1262,6 +1360,8 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
         msgs.append(_msg({0: "ok", 1: "warn", 2: "error"}[worst], "tool",
                          "工具：" + "，".join(f"{c} 个{GRADE_ZH[g]}" for g, c in order),
                          "tools: " + ", ".join(f"{c} {g}" for g, c in order), details=details))
+        if worst == 1 and all(g == "easy" for g in grades_cost):
+            msgs[-1]["intrinsic"] = True
     if len(fs) > 12:
         msgs.append(_msg("warn", "fastener", f"这一步有 {len(fs)} 个紧固件", f"{len(fs)} fasteners in one step"))
     status = tie_status(w, S3)
@@ -1306,6 +1406,10 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
             if all(np.linalg.norm(np.maximum(0, np.maximum(w.analyzer.bounds[j][0] - head, head - w.analyzer.bounds[j][1])))
                    > KEY_EASY + 15.0 for j in new):
                 continue  # nothing new near this fastener: its access cannot have changed
+            if (w.items[f].fastener.type == "nut" and not _nut_trap_of(w, f)
+                    and nut_axial_free(w, f, S) and not nut_axial_free(w, f, S3)):
+                degraded.append(f)      # the nut now has to be pushed in from the side
+                continue
             g3 = tool_grade(w, f, S3)["grade"]
             if g3 == "easy":
                 continue
@@ -1336,7 +1440,7 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
                       "direction": [round(float(x), 4) for x in d] if d is not None else None,
                       **({"moved": ins.get("data", {}).get("moved", [])} if cfg else {}),
                       "checks": msgs})
-    record["_stats"] = {"turned": turned, "grades": [t["grade"] for _, t in grades], "status": {m: status.get(m, "loose") for m in group}, "fasteners": len(fs), "moved": bool(cfg), "degraded": [w.ids[f] for f in degraded]}
+    record["_stats"] = {"turned": turned, "grades": grades_cost, "status": {m: status.get(m, "loose") for m in group}, "fasteners": len(fs), "moved": bool(cfg), "degraded": [w.ids[f] for f in degraded]}
     return record, new_state
 
 

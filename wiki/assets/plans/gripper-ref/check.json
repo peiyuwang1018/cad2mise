@@ -1,6 +1,6 @@
 {
  "schema": "cad2mise/check",
- "version": "0.2-m2",
+ "version": "0.2-m3.4",
  "base": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
  "steps": [
   {
@@ -64,13 +64,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 零部件1:1",
-      "en": "touches 零部件1:1"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/零部件1:1"
-      ]
+      "zh": "接触 零部件1:1；由 内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的 穿过连到已装部分",
+      "en": "touches 零部件1:1; joined to the rest by 内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的 passing through"
      }
     },
     {
@@ -130,13 +125,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 零部件1:1",
-      "en": "touches 零部件1:1"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/零部件1:1"
-      ]
+      "zh": "接触 零部件1:1；由 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 穿过连到已装部分",
+      "en": "touches 零部件1:1; joined to the rest by 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 passing through"
      }
     },
     {
@@ -203,14 +193,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 =>[0:1:1:15]+1, 零部件1:1",
-      "en": "touches =>[0:1:1:15]+1, 零部件1:1"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
-       "gripper_with_connector:1/Gripper_New:1/零部件1:1"
-      ]
+      "zh": "接触 =>[0:1:1:15]+1, 零部件1:1；由 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 穿过连到已装部分",
+      "en": "touches =>[0:1:1:15]+1, 零部件1:1; joined to the rest by 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 passing through"
      }
     },
     {
@@ -238,6 +222,17 @@
    "index": 5,
    "item": "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
    "label": "Servo_Crank_Arm",
+   "with": [
+    "gripper_with_connector:1/Gripper_New:1/零部件4:3",
+    "gripper_with_connector:1/Gripper_New:1/零部件4:4"
+   ],
+   "directions": {
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
    "fasteners": [
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1",
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2",
@@ -251,6 +246,14 @@
     0.0
    ],
    "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 零部件4:3, 零部件4:4 压入或热熔进 Servo_Crank_Arm:1",
+      "en": "prepared on the bench: 零部件4:3, 零部件4:4 pressed or heat-set into Servo_Crank_Arm:1 first"
+     }
+    },
     {
      "check": "insert",
      "level": "ok",
@@ -273,13 +276,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 =>[0:1:1:15]+1",
-      "en": "touches =>[0:1:1:15]+1"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1"
-      ]
+      "zh": "一起装 3 个零件，手扶住直到紧固件装好；接触 =>[0:1:1:15]+1；由 内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的 穿过连到已装部分",
+      "en": "3 parts put in together and held until fastened; touches =>[0:1:1:15]+1; joined to the rest by 内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的 passing through"
      }
     },
     {
@@ -297,8 +295,24 @@
      "check": "hold",
      "level": "ok",
      "text": {
-      "zh": "已连上，可按设计活动",
-      "en": "tied through a joint that is meant to move"
+      "zh": "Servo_Crank_Arm:1：已连上，可按设计活动",
+      "en": "Servo_Crank_Arm:1：tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "零部件4:3：已连上，可按设计活动",
+      "en": "零部件4:3：tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "零部件4:4：已连上，可按设计活动",
+      "en": "零部件4:4：tied through a joint that is meant to move"
      }
     }
    ]
@@ -319,13 +333,14 @@
      "check": "insert",
      "level": "ok",
      "text": {
-      "zh": "可以放入（可行方向 −y）",
-      "en": "can go in (free directions −y)"
+      "zh": "沿首选方向放入（拆出方向 −y，压入或热熔，从孔的开口一侧）",
+      "en": "goes in along its preferred direction (removal −y: pressed or heat-set in: the open side of its hole)"
      },
      "data": {
       "free": [
        "−y"
-      ]
+      ],
+      "preferred": "−y"
      }
     },
     {
@@ -367,13 +382,14 @@
      "check": "insert",
      "level": "ok",
      "text": {
-      "zh": "可以放入（可行方向 −y）",
-      "en": "can go in (free directions −y)"
+      "zh": "沿首选方向放入（拆出方向 −y，压入或热熔，从孔的开口一侧）",
+      "en": "goes in along its preferred direction (removal −y: pressed or heat-set in: the open side of its hole)"
      },
      "data": {
       "free": [
        "−y"
-      ]
+      ],
+      "preferred": "−y"
      }
     },
     {
@@ -403,6 +419,16 @@
    "index": 8,
    "item": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1",
    "label": "Slider_Connector",
+   "with": [
+    "gripper_with_connector:1/Gripper_New:1/零部件4:6"
+   ],
+   "directions": {
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
    "fasteners": [
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:1",
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:2",
@@ -420,6 +446,14 @@
     0.0
    ],
    "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 零部件4:6 压入或热熔进 Slider_Connector:1",
+      "en": "prepared on the bench: 零部件4:6 pressed or heat-set into Slider_Connector:1 first"
+     }
+    },
     {
      "check": "insert",
      "level": "ok",
@@ -439,14 +473,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 MGN7R:1+2, MGN7R:2+2",
-      "en": "touches MGN7R:1+2, MGN7R:2+2"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
-       "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2"
-      ]
+      "zh": "一起装 2 个零件，手扶住直到紧固件装好；接触 MGN7R:1+2, MGN7R:2+2；由 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 穿过连到已装部分",
+      "en": "2 parts put in together and held until fastened; touches MGN7R:1+2, MGN7R:2+2; joined to the rest by 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 passing through"
      }
     },
     {
@@ -464,8 +492,16 @@
      "check": "hold",
      "level": "ok",
      "text": {
-      "zh": "已连上，可按设计活动",
-      "en": "tied through a joint that is meant to move"
+      "zh": "Slider_Connector:1：已连上，可按设计活动",
+      "en": "Slider_Connector:1：tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "零部件4:6：已连上，可按设计活动",
+      "en": "零部件4:6：tied through a joint that is meant to move"
      }
     }
    ]
@@ -474,6 +510,16 @@
    "index": 9,
    "item": "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2",
    "label": "Slider_Connector",
+   "with": [
+    "gripper_with_connector:1/Gripper_New:1/零部件4:5"
+   ],
+   "directions": {
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
    "fasteners": [
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:9",
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:10",
@@ -491,6 +537,14 @@
     0.0
    ],
    "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 零部件4:5 压入或热熔进 Slider_Connector:2",
+      "en": "prepared on the bench: 零部件4:5 pressed or heat-set into Slider_Connector:2 first"
+     }
+    },
     {
      "check": "insert",
      "level": "ok",
@@ -510,14 +564,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 MGN7R:1+2, MGN7R:2+2",
-      "en": "touches MGN7R:1+2, MGN7R:2+2"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
-       "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2"
-      ]
+      "zh": "一起装 2 个零件，手扶住直到紧固件装好；接触 MGN7R:1+2, MGN7R:2+2；由 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 穿过连到已装部分",
+      "en": "2 parts put in together and held until fastened; touches MGN7R:1+2, MGN7R:2+2; joined to the rest by 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 passing through"
      }
     },
     {
@@ -535,8 +583,16 @@
      "check": "hold",
      "level": "ok",
      "text": {
-      "zh": "已连上，可按设计活动",
-      "en": "tied through a joint that is meant to move"
+      "zh": "Slider_Connector:2：已连上，可按设计活动",
+      "en": "Slider_Connector:2：tied through a joint that is meant to move"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "零部件4:5：已连上，可按设计活动",
+      "en": "零部件4:5：tied through a joint that is meant to move"
      }
     }
    ]
@@ -557,13 +613,15 @@
      "check": "insert",
      "level": "ok",
      "text": {
-      "zh": "可以放入（可行方向 +y）",
-      "en": "can go in (free directions +y)"
+      "zh": "沿首选方向放入（拆出方向 +y，压入或热熔，从孔的开口一侧）",
+      "en": "goes in along its preferred direction (removal +y: pressed or heat-set in: the open side of its hole)"
      },
      "data": {
       "free": [
-       "+y"
-      ]
+       "+y",
+       "−y"
+      ],
+      "preferred": "+y"
      }
     },
     {
@@ -613,13 +671,15 @@
      "check": "insert",
      "level": "ok",
      "text": {
-      "zh": "可以放入（可行方向 +y）",
-      "en": "can go in (free directions +y)"
+      "zh": "沿首选方向放入（拆出方向 +y，压入或热熔，从孔的开口一侧）",
+      "en": "goes in along its preferred direction (removal +y: pressed or heat-set in: the open side of its hole)"
      },
      "data": {
       "free": [
-       "+y"
-      ]
+       "+y",
+       "−y"
+      ],
+      "preferred": "+y"
      }
     },
     {
@@ -787,8 +847,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "一起装 5 个零件，手扶住直到紧固件装好；整组接触 Servo_Crank_Arm:1, Slider_Connector:1, 零部件4:3, 零部件4:6",
-      "en": "5 parts put in together and held until fastened; the group touches Servo_Crank_Arm:1, Slider_Connector:1, 零部件4:3, 零部件4:6"
+      "zh": "一起装 5 个零件，手扶住直到紧固件装好；接触 Servo_Crank_Arm:1, Slider_Connector:1, 零部件4:3, 零部件4:6",
+      "en": "5 parts put in together and held until fastened; touches Servo_Crank_Arm:1, Slider_Connector:1, 零部件4:3, 零部件4:6"
      }
     },
     {
@@ -801,11 +861,12 @@
     },
     {
      "check": "fastener",
-     "level": "info",
+     "level": "warn",
      "text": {
-      "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 沿轴线放不进去，从侧面放进缝里扶住，再拧螺钉",
-      "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 cannot come on along the axis: held in the gap from the side while the screw is turned"
-     }
+      "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 沿轴线放不进去，只能从侧面塞进缝里扶住再拧：空间受限，应在挡住它的零件之前装",
+      "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 cannot come on along the axis: it has to be pushed into the gap from the side and held while the screw is turned; cramped, it should go in before the parts in its way"
+     },
+     "intrinsic": false
     },
     {
      "check": "tool",
@@ -1002,27 +1063,34 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "一起装 5 个零件，手扶住直到紧固件装好；整组接触 Servo_Crank_Arm:1, Slider_Connector:2, 零部件4:4, 零部件4:5",
-      "en": "5 parts put in together and held until fastened; the group touches Servo_Crank_Arm:1, Slider_Connector:2, 零部件4:4, 零部件4:5"
+      "zh": "一起装 5 个零件，手扶住直到紧固件装好；接触 Servo_Crank_Arm:1, Slider_Connector:2, 零部件4:4, 零部件4:5",
+      "en": "5 parts put in together and held until fastened; touches Servo_Crank_Arm:1, Slider_Connector:2, 零部件4:4, 零部件4:5"
      }
     },
     {
      "check": "fastener",
-     "level": "info",
+     "level": "warn",
      "text": {
-      "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 沿轴线放不进去，从侧面放进缝里扶住，再拧螺钉",
-      "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 cannot come on along the axis: held in the gap from the side while the screw is turned"
-     }
+      "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 沿轴线放不进去，只能从侧面塞进缝里扶住再拧：空间受限，应在挡住它的零件之前装",
+      "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 cannot come on along the axis: it has to be pushed into the gap from the side and held while the screw is turned; cramped, it should go in before the parts in its way"
+     },
+     "intrinsic": false
     },
     {
      "check": "tool",
-     "level": "ok",
+     "level": "warn",
      "text": {
-      "zh": "工具：2 个顺手",
-      "en": "tools: 2 easy"
+      "zh": "工具：1 个顺手，1 个受限",
+      "en": "tools: 1 easy, 1 limited"
      },
      "data": {
-      "details": []
+      "details": [
+       {
+        "grade": "limited",
+        "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的：开口扳手（来回翻面） 受限；MSB04-10:1 头部用内六角扶住 顺手（受 5909K1:3, MSB04-10:3, Middle_Link:2, Servo_Crank_Arm:1, Slider_Connector:2, 零部件4:5 影响）",
+        "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的: open-end wrench, flipped limited; hold MSB04-10:1 with a hex key: easy (in the way: 5909K1:3, MSB04-10:3, Middle_Link:2, Servo_Crank_Arm:1, Slider_Connector:2, 零部件4:5)"
+       }
+      ]
      }
     },
     {
@@ -1106,13 +1174,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 Slider_Connector:2",
-      "en": "touches Slider_Connector:2"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
-      ]
+      "zh": "接触 Slider_Connector:2；由 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的 穿过连到已装部分",
+      "en": "touches Slider_Connector:2; joined to the rest by 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的 passing through"
      }
     },
     {
@@ -1183,13 +1246,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 Slider_Connector:1",
-      "en": "touches Slider_Connector:1"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
-      ]
+      "zh": "接触 Slider_Connector:1；由 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的 穿过连到已装部分",
+      "en": "touches Slider_Connector:1; joined to the rest by 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的 passing through"
      }
     },
     {
@@ -1258,13 +1316,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 Finger_Base:1",
-      "en": "touches Finger_Base:1"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/Finger_Base:1"
-      ]
+      "zh": "接触 Finger_Base:1；由 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 穿过连到已装部分",
+      "en": "touches Finger_Base:1; joined to the rest by 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 passing through"
      }
     },
     {
@@ -1341,13 +1394,8 @@
      "check": "connect",
      "level": "ok",
      "text": {
-      "zh": "接触 Finger_Base:2",
-      "en": "touches Finger_Base:2"
-     },
-     "data": {
-      "touches": [
-       "gripper_with_connector:1/Gripper_New:1/Finger_Base:2"
-      ]
+      "zh": "接触 Finger_Base:2；由 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 穿过连到已装部分",
+      "en": "touches Finger_Base:2; joined to the rest by 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 passing through"
      }
     },
     {
@@ -1494,7 +1542,9 @@
   "warn_steps": 2,
   "errors": {},
   "warnings": {
-   "insert": 2
+   "insert": 2,
+   "fastener": 2,
+   "tool": 1
   },
   "turns": 7,
   "loose_at_end": [],

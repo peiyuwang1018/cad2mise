@@ -19,15 +19,21 @@ Candidates
                is it connected.
 
 Cost (lower is better; every term is written into the plan so it can be read and argued with)
-    warning from the checker     +10  (insert needing the mechanism moved: +8)
+    warning that waiting cures   +10  (a part that does not rest yet: later parts may hold it)
+    warning that waiting keeps   +1   (insert, fastener, tool: blocking only grows as parts go in,
+                                       so putting the step off cannot make it easier. Charging it in
+                                       full would only push the step to the end, past the parts that
+                                       make it worse)
     part not fixed after step    +3   (+6 if it does not even rest under gravity)
     work turned                  +4
-    tool limited                 +2 per fastener
+    tool limited                 +0.5 per fastener (kept for the same reason)
     more than 10 fasteners       +1 per extra fastener
     touches the previous step    -3   (keep working where you are)
     same part as the previous    -3   (do the second connector right after the first)
-    glued before the rest is in  +6   (glue and other processes that need curing or a clean surface go last)
-    later fastener harder        +3 per fastener whose tool access this step makes worse (easy to limited)
+    glued before the rest is in  +12  (glue and other processes that need curing or a clean surface go last)
+    later fastener harder        +10 per fastener this step makes harder: tool access worse, or a nut
+                                 that could come on along its bolt now has to be pushed in from the
+                                 side. This is the cost of an order, so it weighs as a warning
     tied after the step          -1 per part that is fixed or moves as designed
     size                         -2 × volume / largest volume (bigger parts first)
 """
@@ -44,9 +50,10 @@ import numpy as np
 from .check import (SeqState, World, check_step, load_world, natural, plan_from_check, report, short,
                     summarise, _config)
 
-COST = {"warn": 10.0, "warn_moved": 8.0, "loose": 3.0, "loose_unstable": 6.0, "turn": 4.0,
-        "limited": 2.0, "many_fasteners": 1.0, "continuity": -3.0, "tied": -1.0, "size": -2.0,
-        "repeat": -3.0, "glue_early": 6.0, "degrades_tool": 3.0}
+SUNK = ("insert", "fastener", "tool")     # checks whose warnings only get worse with waiting
+COST = {"warn": 10.0, "warn_sunk": 1.0, "loose": 3.0, "loose_unstable": 6.0, "turn": 4.0,
+        "limited": 0.5, "many_fasteners": 1.0, "continuity": -3.0, "tied": -1.0, "size": -2.0,
+        "repeat": -3.0, "glue_early": 12.0, "degrades_tool": 10.0}
 MAX_BACKTRACK = 30
 
 
@@ -167,8 +174,8 @@ def cost(w: World, rec: dict, prev: list[int], vmax: float, remaining: set[int] 
     st = rec["_stats"]
     terms: list[tuple[str, float]] = []
     for m in rec["checks"]:
-        if m["level"] == "warn":
-            terms.append((f"warning: {m['check']}", COST["warn_moved"] if (m["check"] == "insert" and st["moved"]) else COST["warn"]))
+        if m["level"] == "warn" and not m.get("intrinsic"):
+            terms.append((f"warning: {m['check']}", COST["warn_sunk"] if m["check"] in SUNK else COST["warn"]))
     loose = [k for k, s in st["status"].items() if s == "loose" and k != w.base]
     unstable = sum(1 for m in rec["checks"] if m["check"] == "hold" and m["level"] == "warn")
     if loose:
