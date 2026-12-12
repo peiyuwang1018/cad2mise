@@ -106,6 +106,8 @@ def ring_role(it: Item) -> str | None:
 def is_pin(it: Item) -> bool:
     if it.kind == "fastener" or len(it.parts) != 1:
         return False
+    if getattr(it, "shape", None) is not None and it.shape.kind in ("shoulder", "pin"):
+        return True                     # a shoulder screw: shaft of a pin joint, thread at the end
     if _PIN_NAME.search(it.label):
         return True
     return False

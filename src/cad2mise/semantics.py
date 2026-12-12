@@ -44,6 +44,7 @@ class FastenerInfo:
     length: float | None         # nominal length, mm (screws)
     standard: str | None         # e.g. "ISO 4762"
     tool: str | None             # e.g. "hex key 2.5 mm"
+    source: str = "name"         # shape | name: what recognised it as a fastener
 
     def to_dict(self) -> dict:
         return {k: v for k, v in self.__dict__.items() if v is not None}
@@ -59,6 +60,7 @@ class Item:
     fastener: FastenerInfo | None = None
     label: str = ""              # name shown to people, e.g. "ISO 4762 - M3 x 12"
     mesh: trimesh.Trimesh = field(default=None, repr=False)
+    shape: object = field(default=None, repr=False)   # shapes.Shape when recognised (screw, shoulder, nut, washer)
 
     def __post_init__(self):
         if self.mesh is None:
@@ -182,10 +184,37 @@ def build_items(parts: list[Part], unit_patterns: list[str] | None = None, conta
     for p, u in zip(parts, in_unit):
         if u:
             continue
-        name = f"{p.product} {p.name}"
-        f = classify_fastener(name)
-        if f:
-            items.append(Item(p.id, [p], "fastener", f))
-        else:
-            items.append(Item(p.id, [p], "purchased" if is_purchased(name) else "made"))
+        items.append(classify_part(p))
     return items
+
+
+def classify_part(p: Part) -> Item:
+    """Fastener, bought or made part: by shape first, by name second.
+
+    The shape decides whether a part is a screw, nut or washer and gives its size and drive; a name
+    such as "ISO 4762 - M3 x 12" only fills in the standard and the nominal length when it agrees.
+    A part whose name says fastener but whose shape is not recognised stays a fastener, marked as
+    recognised by name (a model with free-form threads, an odd head)."""
+    from .shapes import recognise
+
+    name = f"{p.product} {p.name}"
+    by_name = classify_fastener(name)
+    shape = recognise(p)
+    if shape is not None and shape.kind == "pin" and by_name and by_name.type == "screw":
+        shape.kind = "screw"            # drawn without its socket; the name says screw
+    if shape is not None and shape.kind in ("screw", "nut", "washer"):
+        std = by_name.standard if by_name and by_name.standard else shape.standard
+        length = shape.length
+        if by_name and by_name.length and length and abs(by_name.length - length) <= 1.0:
+            length = by_name.length
+        tool = shape.tool
+        if tool is None and shape.kind == "screw" and by_name:
+            tool = by_name.tool
+        info = FastenerInfo(shape.kind, shape.thread, length if shape.kind == "screw" else None, std, tool, "shape")
+        return Item(p.id, [p], "fastener", info, shape=shape)
+    if shape is not None and shape.kind in ("shoulder", "pin"):
+        return Item(p.id, [p], "purchased", shape=shape)
+    if by_name:
+        return Item(p.id, [p], "fastener", by_name)
+    bought = is_purchased(name) or p.solids >= 5      # many solids: a bearing, a motor, a cable chain
+    return Item(p.id, [p], "purchased" if bought else "made")

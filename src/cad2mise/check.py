@@ -50,7 +50,7 @@ from .semantics import Item, build_items
 from .step_io import read_step
 
 SCHEMA = "cad2mise/check"
-VERSION = "0.2-m2"
+VERSION = "0.2-m2.1"
 ANGLE_OK = np.radians(15)          # a free direction this close to the preferred one counts as it
 RIGID = {"threaded", "press", "bonded"}
 MOTION = {"revolute", "prismatic"}
@@ -399,7 +399,7 @@ def load_world(step: str, config: dict, contact_tol: float = 0.2, cache_dir: str
             for m in [it.mesh] + [p.mesh for p in it.parts]:
                 m._cache.clear()
     else:
-        parts = read_step(step)
+        parts = read_step(step, split=config.get("split", []))
         only = config.get("only", [])
         if only:
             parts = [p for p in parts if any(fnmatch.fnmatch(p.id, pat) for pat in only)]

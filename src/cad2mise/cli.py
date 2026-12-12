@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
         args.unit = args.unit or config.get("unit", [])
         args.base = args.base or config.get("base")
 
-    parts = read_step(args.step)
+    parts = read_step(args.step, split=config.get("split", []))
     if args.only:
         parts = [p for p in parts if any(fnmatch.fnmatch(p.id, pat) for pat in args.only)]
         if not parts:
