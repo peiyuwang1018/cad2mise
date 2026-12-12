@@ -173,6 +173,7 @@ function panel() {
   let html = `<div class="count">${t.step(current + 1, n)}</div><p class="step">${esc(st.text[lang])}</p><div class="chips">`;
   for (const tool of st.tools) html += `<span class="chip tool">${esc(tool)}</span>`;
   for (const a of st.after) html += `<span class="chip">${t.after} ${a}</span>`;
+  if (st.why) for (const w of st.why[lang]) lines.push(`<li>${esc(w)}</li>`);   // a forward plan explains its choice
   html += `</div><h2>${t.why}</h2>` + (lines.length ? `<ul>${lines.join("")}</ul>` : `<p class="empty">${t.none}</p>`);
   const cs = check && check.steps[current];
   if (cs) {
