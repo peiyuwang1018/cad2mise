@@ -172,3 +172,110 @@ def read_step(path: str | Path, lin_tol: float = 0.1, ang_tol: float = 0.3) -> l
     for i in range(1, free.Length() + 1):
         walk(free.Value(i), TopLoc_Location(), [])
     return parts
+
+
+# ----------------------------------------------------------------------------- tree and extraction
+
+def _load_doc(path: str | Path):
+    doc = TDocStd_Document(TCollection_ExtendedString("cad2mise"))
+    reader = STEPCAFControl_Reader()
+    reader.SetNameMode(True)
+    if reader.ReadFile(str(path)) != IFSelect_RetDone:
+        raise IOError(f"cannot read STEP file {path}")
+    reader.Transfer(doc)
+    return doc, XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+
+
+def walk_leaves(path: str | Path):
+    """Yield (id, instance name, product name, assembly path, located shape) for every leaf solid,
+    without meshing. Ids are the same as read_step's."""
+    doc, tool = _load_doc(path)
+    used: set[str] = set()
+    out = []
+
+    def walk(label, loc, apath):
+        referred = TDF_Label()
+        if XCAFDoc_ShapeTool.IsReference_s(label):
+            XCAFDoc_ShapeTool.GetReferredShape_s(label, referred)
+            loc = loc.Multiplied(XCAFDoc_ShapeTool.GetLocation_s(label))
+        else:
+            referred = label
+        inst = _name(label)
+        if XCAFDoc_ShapeTool.IsAssembly_s(referred):
+            comps = _LabelSeq()
+            XCAFDoc_ShapeTool.GetComponents_s(referred, comps, False)
+            sub = apath + [inst] if label != referred else apath
+            for i in range(1, comps.Length() + 1):
+                walk(comps.Value(i), loc, sub)
+            return
+        shape = XCAFDoc_ShapeTool.GetShape_s(referred)
+        if shape.IsNull():
+            return
+        pid = "/".join(apath + [inst])
+        base, k = pid, 2
+        while pid in used:
+            pid, k = f"{base}#{k}", k + 1
+        used.add(pid)
+        out.append((pid, inst, _name(referred), list(apath), shape, loc))
+
+    free = _LabelSeq()
+    tool.GetFreeShapes(free)
+    for i in range(1, free.Length() + 1):
+        walk(free.Value(i), TopLoc_Location(), [])
+    return out, doc
+
+
+def print_tree(path: str | Path, depth: int = 3) -> str:
+    """Assembly tree down to `depth` levels with the number of leaf solids under each node."""
+    leaves, _ = walk_leaves(path)
+    counts: dict[tuple, int] = {}
+    for pid, inst, prod, apath, _, _ in leaves:
+        for d in range(1, min(depth, len(apath)) + 1):
+            counts[tuple(apath[:d])] = counts.get(tuple(apath[:d]), 0) + 1
+    lines = [f"{len(leaves)} leaf solids"]
+    for key in sorted(counts):
+        lines.append("  " * (len(key) - 1) + f"{key[-1]}  [{counts[key]}]")
+    return "\n".join(lines)
+
+
+def extract_step(path: str | Path, patterns: list[str], out: str | Path, name: str = "extract") -> int:
+    """Write the leaf solids whose id matches any of the fnmatch patterns to a new STEP file, keeping
+    their assembly paths, instance names and placement. Returns the number of solids written."""
+    import fnmatch
+
+    from OCP.STEPCAFControl import STEPCAFControl_Writer
+    from OCP.STEPControl import STEPControl_AsIs
+
+    leaves, _ = walk_leaves(path)
+    sel = [lf for lf in leaves if any(fnmatch.fnmatch(lf[0], p) for p in patterns)]
+    if not sel:
+        raise ValueError("no solid matches the patterns")
+    doc = TDocStd_Document(TCollection_ExtendedString("cad2mise-extract"))
+    st = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    root = st.NewShape()
+    TDataStd_Name.Set_s(root, TCollection_ExtendedString(name, True))
+    asm: dict[tuple, TDF_Label] = {(): root}
+
+    def assembly(key: tuple) -> TDF_Label:
+        if key in asm:
+            return asm[key]
+        parent = assembly(key[:-1])
+        lab = st.NewShape()
+        TDataStd_Name.Set_s(lab, TCollection_ExtendedString(key[-1], True))
+        asm[key] = lab
+        comp = st.AddComponent(parent, lab, TopLoc_Location())
+        TDataStd_Name.Set_s(comp, TCollection_ExtendedString(key[-1], True))
+        return lab
+
+    for pid, inst, prod, apath, shape, loc in sel:
+        parent = assembly(tuple(apath))
+        prod_lab = st.AddShape(shape, False)
+        TDataStd_Name.Set_s(prod_lab, TCollection_ExtendedString(prod, True))
+        comp = st.AddComponent(parent, prod_lab, loc)
+        TDataStd_Name.Set_s(comp, TCollection_ExtendedString(inst, True))
+    st.UpdateAssemblies()
+    w = STEPCAFControl_Writer()
+    w.SetNameMode(True)
+    w.Transfer(doc, STEPControl_AsIs)
+    w.Write(str(out))
+    return len(sel)
