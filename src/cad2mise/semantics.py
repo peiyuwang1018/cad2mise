@@ -16,15 +16,23 @@ from .step_io import Part
 
 # Standards and words that identify fasteners. Order matters: nuts and washers before screws.
 _FASTENER_RULES = [
-    ("nut", re.compile(r"ISO\s*(4032|4035|7040|10511)|DIN\s*(934|985|439)|\bnut\b|mutter|螺母", re.I)),
-    ("washer", re.compile(r"ISO\s*(7089|7090|7092)|DIN\s*(125|433)|\bwasher\b|scheibe|垫圈", re.I)),
+    ("nut", re.compile(r"ISO\s*(4032|4035|7040|10511)|DIN\s*(934|985|439)|\bnut\b|hex\s*nut|mutter|螺母", re.I)),
+    ("washer", re.compile(r"ISO\s*(7089|7090|7092)|DIN\s*(125|433)|\bwasher\b|\bshim\b|scheibe|垫圈", re.I)),
     ("screw", re.compile(r"ISO\s*(4762|4014|4017|7380|10642|14579|7045|1207)|DIN\s*(912|933|931|7984|7991|965)"
-                         r"|\bscrew\b|\bbolt\b|schraube|螺钉|螺栓", re.I)),
+                         r"|\b(SHCS|BHCS|FHCS)\b|self[ -]?tapp|\bscrew\b|\bbolt\b|schraube|螺钉|螺栓", re.I)),
 ]
-# Socket head cap screws (ISO 4762 / DIN 912): hex key across flats in mm, by thread size.
+# Shop abbreviations (common in open-source hardware such as Voron) and the standard they stand for.
+_ABBREV = {"SHCS": "ISO 4762", "BHCS": "ISO 7380", "FHCS": "ISO 10642"}
+# Hex key across flats in mm, by thread size: socket head cap (ISO 4762 / DIN 912), button head
+# (ISO 7380) and countersunk (ISO 10642 / DIN 7991) screws.
 _HEX_KEY_ISO4762 = {1.6: 1.5, 2.0: 1.5, 2.5: 2.0, 3.0: 2.5, 4.0: 3.0, 5.0: 4.0, 6.0: 5.0,
                     8.0: 6.0, 10.0: 8.0, 12.0: 10.0}
-_PURCHASED = re.compile(r"\b(ISO|DIN|EN)\s*\d|^MGN\d|^MSB\d|^\d{4,5}[A-Z]\d+|bearing|lager|轴承", re.I)
+_HEX_KEY_LOW = {2.0: 1.3, 2.5: 1.5, 3.0: 2.0, 4.0: 2.5, 5.0: 3.0, 6.0: 4.0, 8.0: 5.0, 10.0: 6.0, 12.0: 8.0}
+_HEX_KEY = {"ISO 4762": _HEX_KEY_ISO4762, "DIN 912": _HEX_KEY_ISO4762, "ISO 7380": _HEX_KEY_LOW,
+            "ISO 10642": _HEX_KEY_LOW, "DIN 7991": _HEX_KEY_LOW}
+_PURCHASED = re.compile(r"\b(ISO|DIN|EN)\s*\d|^MGN\d|^MSB\d|^\d{4,5}[A-Z]\d+|bearing|lager|轴承"
+                        r"|^\s*F?\d{3,5}[- ]?(2RS|ZZ|RS|2Z|Z)\b|\bNEMA\s*\d|stepper|\bGT2\b|\bHTD\s*\d"
+                        r"|threaded insert", re.I)
 _THREAD = re.compile(r"\bM\s*(\d+(?:\.\d+)?)", re.I)
 _LENGTH = re.compile(r"\bM\s*\d+(?:\.\d+)?\s*[x×]\s*(\d+(?:\.\d+)?)", re.I)
 
@@ -100,9 +108,12 @@ def classify_fastener(name: str) -> FastenerInfo | None:
             length = float(m.group(1)) if m and ftype == "screw" else None
             std = re.search(r"(ISO|DIN)\s*\d+", name, re.I)
             standard = re.sub(r"\s+", " ", std.group(0)).upper() if std else None
+            if standard is None:
+                ab = re.search(r"\b(SHCS|BHCS|FHCS)\b", name, re.I)
+                standard = _ABBREV[ab.group(1).upper()] if ab else None
             tool = None
-            if ftype == "screw" and standard in ("ISO 4762", "DIN 912") and thread in _HEX_KEY_ISO4762:
-                tool = f"hex key {_HEX_KEY_ISO4762[thread]:g} mm"
+            if ftype == "screw" and thread in _HEX_KEY.get(standard, {}):
+                tool = f"hex key {_HEX_KEY[standard][thread]:g} mm"
             elif ftype == "nut" and thread:
                 tool = "wrench"
             return FastenerInfo(ftype, thread, length, standard, tool)
@@ -115,7 +126,7 @@ def is_purchased(name: str) -> bool:
 
 def contact_pairs(meshes: list[trimesh.Trimesh], tol: float = 0.2, samples: int = 1500) -> set[tuple[int, int]]:
     """Index pairs (a < b) whose surfaces come within `tol` mm of each other."""
-    pts = [m.sample(samples) if m.area > 0 else m.vertices for m in meshes]
+    pts = [trimesh.sample.sample_surface(m, samples, seed=0)[0] if m.area > 0 else m.vertices for m in meshes]
     pairs = set()
     bounds = [m.bounds for m in meshes]
     for a in range(len(meshes)):
