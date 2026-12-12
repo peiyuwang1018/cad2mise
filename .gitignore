@@ -11,6 +11,10 @@ tests/fixtures/out/
 # Local CAD, never committed: real assemblies often contain vendor models (McMaster, Misumi, HIWIN, ...)
 # whose licences do not allow redistribution. Put them here.
 local/
+# Reference assemblies for testing the planner (open-source printers, lab mechanisms). Only the
+# README is tracked; the models keep their own licences and stay on your machine.
+reference_models/*
+!reference_models/README.md
 *.STEP
 *.stp
 *.STP
