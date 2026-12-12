@@ -132,7 +132,7 @@ def cylindrical_fits(items: list[Item], touch: dict[int, set[int]]) -> list[Fit]
 
 
 def _contact_normals(a: trimesh.Trimesh, b: trimesh.Trimesh, tol: float, samples: int) -> np.ndarray:
-    pts = a.sample(samples)
+    pts, _ = trimesh.sample.sample_surface(a, samples, seed=0)
     lo, hi = b.bounds[0] - tol, b.bounds[1] + tol
     pts = pts[np.all((pts >= lo) & (pts <= hi), axis=1)]
     if len(pts) == 0:
@@ -161,7 +161,7 @@ def contact_freedom(a: trimesh.Trimesh, b: trimesh.Trimesh, tol: float = 0.2, sa
 
 
 def _contact_pn(a: trimesh.Trimesh, b: trimesh.Trimesh, tol: float, samples: int) -> tuple[np.ndarray, np.ndarray]:
-    pts = a.sample(samples)
+    pts, _ = trimesh.sample.sample_surface(a, samples, seed=0)
     lo, hi = b.bounds[0] - tol, b.bounds[1] + tol
     pts = pts[np.all((pts >= lo) & (pts <= hi), axis=1)]
     if len(pts) == 0:

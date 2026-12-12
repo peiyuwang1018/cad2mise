@@ -630,7 +630,7 @@ def contact_points(w: World, k: int, others: set[int], tol: float = 0.25, n: int
             continue
         mj = w.items[j].mesh
         lo, hi = mj.bounds[0] - tol, mj.bounds[1] + tol
-        pts = mk.sample(n)
+        pts, _ = trimesh.sample.sample_surface(mk, n, seed=0)
         pts = pts[np.all((pts >= lo) & (pts <= hi), axis=1)]
         if len(pts) == 0:
             continue
