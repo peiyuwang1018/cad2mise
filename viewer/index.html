@@ -119,13 +119,24 @@ async function findPlans() {
       return [...doc.querySelectorAll("a")].map(a => a.getAttribute("href")).filter(h => h && h.endsWith("/") && !h.startsWith("."));
     } catch (e) { return []; }
   };
-  const has = async (d) => { try { return (await fetch(d + "assembly_plan.json", { method: "HEAD" })).ok; } catch (e) { return false; } };
+  // read the plan to say what it is: 0.1 (partial order), hand-written sequence, or M3 forward plan
+  const describe = async (d) => {
+    try {
+      const r = await fetch(d + "assembly_plan.json");
+      if (!r.ok) return null;
+      const p = await r.json();
+      const kind = p.planner ? "M3 规划" : /hand-written/.test(p.note || "") ? "手写顺序" : String(p.version || "").startsWith("0.1") ? "0.1 计划" : "";
+      const src = p.source && p.source.file ? p.source.file.replace(/\.(step|stp)$/i, "") : "";
+      return [kind, `${p.steps.length} 步`, src].filter(Boolean).join(" · ");
+    } catch (e) { return null; }
+  };
   const roots = [["../reference_models/", true], ["../local/", false], ["../out/", false]];
   for (const [root, nested] of roots) {
     for (const sub of await subdirs(root)) {
       const name = decodeURIComponent(sub.replace(/\/$/, ""));
       const d = root + sub + (nested ? "out/" : "");
-      if (await has(d)) add(name, d, null, root.replace(/^\.\.\//, "").replace(/\/$/, ""));
+      const what = await describe(d);
+      if (what !== null) add(`${name}  （${what}）`, d, null, root.replace(/^\.\.\//, "").replace(/\/$/, ""));
     }
   }
   return found;
