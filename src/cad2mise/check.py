@@ -880,173 +880,244 @@ def check_fastener_insert(w: World, f: int, state: set[int], cfg: dict) -> dict 
     return _msg("error", "fastener", f"{it.label} 放不进去，被 {names} 挡住", f"{it.label} cannot go in: {names} in the way")
 
 
+def _insertable(w: World, r: int, state: set[int]) -> bool:
+    """Could part r still go in the way the insert check wants it: along its preferred direction if it
+    has one (straight, or out of its seat and aside), otherwise along any direction; with the
+    mechanism moved if need be."""
+    pref = w.preferred.get(r)
+    dirs = [pref[0]] if pref is not None else None
+
+    def ok(cfg=None):
+        if dirs is None:
+            return w.can_go(r, state, cfg)
+        return not w.blockers(r, state, dirs[0], cfg) or w.two_stage(r, state, dirs[0], cfg) is not None
+
+    return ok() or any(ok(cfg) for cfg, _ in _move_options(w, r, state))
+
+
 def _stuck_after(w: World, r: int, before: set[int], after: set[int]) -> bool:
-    """Part r could get in before this step but cannot after it, even with the slides pushed."""
-    if w.can_go(r, after) or not w.can_go(r, before):
+    """Part r could get in before this step but cannot after it. Blocking only grows with the state,
+    so a part shut out now stays shut out."""
+    if not (after - before) or not any(w.items[j].kind != "fastener" for j in after - before):
         return False
-    return not any(w.can_go(r, after, cfg) for cfg, _ in _move_options(w, r, after))
+    pref = w.preferred.get(r)
+    d = pref[0] if pref is not None else None
+    # quick exit: nothing new blocks r along its preferred direction (or at all)
+    new = after - before
+    if d is not None and not any(w.blocked(r, j, d) for j in new) and _insertable_cached(w, r, before):
+        return False
+    if _insertable(w, r, after):
+        return False
+    return _insertable_cached(w, r, before)
+
+
+def _insertable_cached(w: World, r: int, state: set[int]) -> bool:
+    key = ("insertable", r, frozenset(state))
+    hit = w._bcache.get(key)
+    if hit is None:
+        hit = w._bcache[key] = _insertable(w, r, state)
+    return hit
+
+
+@dataclass
+class SeqState:
+    """What a sequence has built so far."""
+
+    S: set = field(default_factory=set)
+    done_f: set = field(default_factory=set)
+    up: np.ndarray | None = None
+    turns: int = 0
+    loose_since: dict = field(default_factory=dict)
+    bad_tool_seen: set = field(default_factory=set)
+    n: int = 0
+
+    def copy(self) -> "SeqState":
+        return SeqState(set(self.S), set(self.done_f), self.up, self.turns, dict(self.loose_since),
+                        set(self.bad_tool_seen), self.n)
+
+
+def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahead: bool = True):
+    """Check one step on top of `state` without changing it. Returns (record, new state)."""
+    S, done_f, up, turns = state.S, state.done_f, state.up, state.turns
+    loose_since, bad_tool_seen = dict(state.loose_since), set(state.bad_tool_seen)
+    n = state.n + 1
+    turned = False
+    degraded: list[int] = []
+    group = st["items"]
+    k = group[0]
+    msgs = []
+    member_dirs: dict[int, list[float]] = {}
+    cfg: dict = {}
+    d = None
+    inside = set(S)
+    for m in group:
+        if m == w.base:
+            ins, dm, cm = _msg("ok", "insert", "基件", "base"), None, {}
+        else:
+            ins, dm, cm = check_insert_moving(w, m, inside, up)
+        if len(group) > 1:
+            ins["text"] = {lg: f"{short(w.ids[m])}：{t}" for lg, t in ins["text"].items()}
+        msgs.append(ins)
+        cfg = cfg or cm
+        if dm is not None:
+            member_dirs[m] = [round(float(x), 4) for x in dm]
+            d = d if d is not None else dm
+        inside.add(m)
+    if len(group) == 1:
+        msgs.append(check_connect(w, k, S))
+    else:
+        on = sorted({j for m in group for j in w.touch[m] if j in S and w.items[j].kind != "fastener"},
+                    key=lambda j: natural(w.ids[j]))
+        names = ", ".join(short(w.ids[j]) for j in on)
+        msgs.append(_msg("ok" if on else "error", "connect",
+                         f"一起装 {len(group)} 个零件，手扶住直到紧固件装好；整组接触 {names}" if on else "整组悬空",
+                         f"{len(group)} parts put in together and held until fastened; the group touches {names}" if on
+                         else "the group floats"))
+    if d is not None:
+        if up is not None and _angle(d, up) > np.radians(30):
+            turns += 1
+            msgs.append(_msg("info", "orient", f"工件转向：放入方向由 {dir_label(up)} 变为 {dir_label(d)}",
+                             f"work turned: insertion side changes from {dir_label(up)} to {dir_label(d)}"))
+        up = d
+    S2 = S | set(group)
+    fs = fasteners_ready(w, S2, done_f) if st.get("fasteners") is None else list(st["fasteners"])
+    fs.sort(key=lambda f: w.items[f].fastener.type != "screw")
+    for f in fs:
+        missing = [j for j in w.needs.get(f, ()) if j not in S2 and j not in fs]
+        if missing:
+            names = ", ".join(sorted({short(w.ids[j]) for j in missing}, key=natural))
+            m = _msg("error", "fastener", f"{w.items[f].label} 早于它要固定的 {names}",
+                     f"{w.items[f].label} comes before {names}, which it fastens")
+            if all(x["text"] != m["text"] for x in msgs):
+                msgs.append(m)
+    S3 = S2 | set(fs)
+    seen_msg = set()
+    placed = set(S2)
+    for f in fs:  # in order: screws, then nuts; each with what is in place by then
+        m = check_fastener_insert(w, f, placed, cfg)
+        placed.add(f)
+        if m and m["text"]["zh"] not in seen_msg:
+            seen_msg.add(m["text"]["zh"])
+            msgs.append(m)
+    grades = [(f, tool_grade(w, f, S3, cfg)) for f in fs]
+    if grades:
+        worst = max(GRADE[t["grade"]] for _, t in grades)
+        counts = defaultdict(int)
+        for _, t in grades:
+            counts[t["grade"]] += 1
+        details, seen = [], set()
+        for f, t in grades:
+            if t["grade"] == "easy":
+                continue
+            zh, en = _tool_text(w, f, t)
+            key = re.sub(r":\d+", "", zh)
+            if key in seen:
+                continue
+            seen.add(key)
+            details.append({"grade": t["grade"], "zh": zh, "en": en})
+        order = sorted(counts.items(), key=lambda x: GRADE[x[0]])
+        msgs.append(_msg({0: "ok", 1: "warn", 2: "error"}[worst], "tool",
+                         "工具：" + "，".join(f"{c} 个{GRADE_ZH[g]}" for g, c in order),
+                         "tools: " + ", ".join(f"{c} {g}" for g, c in order), details=details))
+    if len(fs) > 12:
+        msgs.append(_msg("warn", "fastener", f"这一步有 {len(fs)} 个紧固件", f"{len(fs)} fasteners in one step"))
+    status = tie_status(w, S3)
+    for m in group:
+        s = status.get(m, "loose")
+        pre = f"{short(w.ids[m])}：" if len(group) > 1 else ""
+        dm = np.array(member_dirs[m]) if m in member_dirs else None
+        if m == w.base:
+            continue
+        if s == "fixed":
+            msgs.append(_msg("ok", "hold", pre + "已固定", pre + "fixed"))
+        elif s == "moves":
+            msgs.append(_msg("ok", "hold", pre + "已连上，可按设计活动", pre + "tied through a joint that is meant to move"))
+        elif dm is not None and rests(w, m, S3 - {m}, dm):
+            msgs.append(_msg("info", "hold", pre + f"还没有固定，工件 {dir_label(dm)} 朝上时能放稳",
+                             pre + f"not fixed yet; rests with {dir_label(dm)} up"))
+        else:
+            msgs.append(_msg("warn", "hold", pre + "还没有固定，也放不稳，需要扶住", pre + "not fixed and does not rest: needs holding"))
+        if s == "loose":
+            loose_since.setdefault(m, n)
+    for j in list(loose_since):
+        if status.get(j) in ("fixed", "moves"):
+            del loose_since[j]
+    long_loose = [j for j, n0 in loose_since.items() if n - n0 == 3]
+    if long_loose:
+        names = ", ".join(sorted({short(w.ids[j]) for j in long_loose}, key=natural))
+        msgs.append(_msg("warn", "hold", f"已经 3 步以上没有固定：{names}", f"loose for 3 steps or more: {names}"))
+    if lookahead:
+        rest = [r for r in w.solid if r not in S3 and r in planned]
+        k = group[-1]
+        new_stuck = [r for r in rest if _stuck_after(w, r, S, S3)]
+        if new_stuck:
+            names = ", ".join(sorted({short(w.ids[r]) for r in new_stuck}, key=natural))
+            msgs.append(_msg("error", "lookahead", f"装上 {w.items[k].label} 之后，{names} 就装不进去了",
+                             f"once {w.items[k].label} is in, {names} can no longer get in"))
+        bad_tool, degraded = [], []
+        new = S3 - S
+        for f in set(w.needs) - done_f - set(fs):
+            if f in bad_tool_seen:
+                continue
+            head = w.fastener_axis[f][1]
+            if all(np.linalg.norm(np.maximum(0, np.maximum(w.analyzer.bounds[j][0] - head, head - w.analyzer.bounds[j][1])))
+                   > KEY_EASY + 15.0 for j in new):
+                continue  # nothing new near this fastener: its access cannot have changed
+            g3 = tool_grade(w, f, S3)["grade"]
+            if g3 == "easy":
+                continue
+            g0 = tool_grade(w, f, S)["grade"]
+            if GRADE[g3] > GRADE[g0]:
+                degraded.append(f)      # this step makes a later fastener harder to reach
+            if g3 == "impossible":
+                bad_tool_seen.add(f)
+                if g0 != "impossible":
+                    bad_tool.append(f)
+        if bad_tool:
+            names = sorted({w.items[f].label for f in bad_tool})
+            msgs.append(_msg("error", "lookahead",
+                             f"装上 {w.items[k].label} 之后，工具够不到后面的 {len(bad_tool)} 个紧固件（{'; '.join(names)}）",
+                             f"once {w.items[k].label} is in, the tool can no longer reach {len(bad_tool)} later "
+                             f"fastener(s) ({'; '.join(names)})", fasteners=[w.ids[f] for f in bad_tool]))
+    new_state = state.copy()
+    new_state.S, new_state.done_f, new_state.up, new_state.turns = S3, done_f | set(fs), up, turns
+    new_state.loose_since, new_state.bad_tool_seen, new_state.n = loose_since, bad_tool_seen, n
+    level = "error" if any(m["level"] == "error" for m in msgs) else "warn" if any(m["level"] == "warn" for m in msgs) else "ok"
+    k = group[0]
+    record = ({"index": n, "item": w.ids[k], "label": w.items[k].label,
+                      **({"with": [w.ids[m] for m in group[1:]]} if len(group) > 1 else {}),
+                      **({"note": st["note"]} if st.get("note") else {}),
+                      **({"directions": {w.ids[m]: v for m, v in member_dirs.items()}} if len(group) > 1 else {}),
+                      "fasteners": [w.ids[f] for f in fs], "level": level,
+                      "direction": [round(float(x), 4) for x in d] if d is not None else None,
+                      **({"moved": ins.get("data", {}).get("moved", [])} if cfg else {}),
+                      "checks": msgs})
+    record["_stats"] = {"turned": turned, "grades": [t["grade"] for _, t in grades], "status": {m: status.get(m, "loose") for m in group}, "fasteners": len(fs), "moved": bool(cfg), "degraded": [w.ids[f] for f in degraded]}
+    return record, new_state
 
 
 def check_sequence(w: World, steps: list[dict], lookahead: bool = True) -> dict:
-    """steps: [{"item": index, "fasteners": [index, ...] or None}]. With fasteners None, they are
-    assigned automatically (the first step after which they can go in)."""
-    S: set[int] = set()
-    done_f: set[int] = set()
-    out_steps = []
-    loose_since: dict[int, int] = {}
-    up = None
+    """steps: [{"items": [index, ...], "fasteners": [index, ...] or None}]. With fasteners None, they
+    are assigned automatically (the first step after which they can go in)."""
+    state = SeqState()
     planned = {m for s in steps for m in s["items"]}
-    bad_tool_seen: set[int] = set()
-    turns = 0
-    for n, st in enumerate(steps, 1):
-        group = st["items"]
-        k = group[0]
-        msgs = []
-        member_dirs: dict[int, list[float]] = {}
-        cfg: dict = {}
-        d = None
-        inside = set(S)
-        for m in group:
-            if m == w.base:
-                ins, dm, cm = _msg("ok", "insert", "基件", "base"), None, {}
-            else:
-                ins, dm, cm = check_insert_moving(w, m, inside, up)
-            if len(group) > 1:
-                ins["text"] = {lg: f"{short(w.ids[m])}：{t}" for lg, t in ins["text"].items()}
-            msgs.append(ins)
-            cfg = cfg or cm
-            if dm is not None:
-                member_dirs[m] = [round(float(x), 4) for x in dm]
-                d = d if d is not None else dm
-            inside.add(m)
-        if len(group) == 1:
-            msgs.append(check_connect(w, k, S))
-        else:
-            on = sorted({j for m in group for j in w.touch[m] if j in S and w.items[j].kind != "fastener"},
-                        key=lambda j: natural(w.ids[j]))
-            names = ", ".join(short(w.ids[j]) for j in on)
-            msgs.append(_msg("ok" if on else "error", "connect",
-                             f"一起装 {len(group)} 个零件，手扶住直到紧固件装好；整组接触 {names}" if on else "整组悬空",
-                             f"{len(group)} parts put in together and held until fastened; the group touches {names}" if on
-                             else "the group floats"))
-        if d is not None:
-            if up is not None and _angle(d, up) > np.radians(30):
-                turns += 1
-                msgs.append(_msg("info", "orient", f"工件转向：放入方向由 {dir_label(up)} 变为 {dir_label(d)}",
-                                 f"work turned: insertion side changes from {dir_label(up)} to {dir_label(d)}"))
-            up = d
-        S2 = S | set(group)
-        fs = fasteners_ready(w, S2, done_f) if st.get("fasteners") is None else list(st["fasteners"])
-        fs.sort(key=lambda f: w.items[f].fastener.type != "screw")
-        for f in fs:
-            missing = [j for j in w.needs.get(f, ()) if j not in S2 and j not in fs]
-            if missing:
-                names = ", ".join(sorted({short(w.ids[j]) for j in missing}, key=natural))
-                m = _msg("error", "fastener", f"{w.items[f].label} 早于它要固定的 {names}",
-                         f"{w.items[f].label} comes before {names}, which it fastens")
-                if all(x["text"] != m["text"] for x in msgs):
-                    msgs.append(m)
-        S3 = S2 | set(fs)
-        seen_msg = set()
-        placed = set(S2)
-        for f in fs:  # in order: screws, then nuts; each with what is in place by then
-            m = check_fastener_insert(w, f, placed, cfg)
-            placed.add(f)
-            if m and m["text"]["zh"] not in seen_msg:
-                seen_msg.add(m["text"]["zh"])
-                msgs.append(m)
-        grades = [(f, tool_grade(w, f, S3, cfg)) for f in fs]
-        if grades:
-            worst = max(GRADE[t["grade"]] for _, t in grades)
-            counts = defaultdict(int)
-            for _, t in grades:
-                counts[t["grade"]] += 1
-            details, seen = [], set()
-            for f, t in grades:
-                if t["grade"] == "easy":
-                    continue
-                zh, en = _tool_text(w, f, t)
-                key = re.sub(r":\d+", "", zh)
-                if key in seen:
-                    continue
-                seen.add(key)
-                details.append({"grade": t["grade"], "zh": zh, "en": en})
-            order = sorted(counts.items(), key=lambda x: GRADE[x[0]])
-            msgs.append(_msg({0: "ok", 1: "warn", 2: "error"}[worst], "tool",
-                             "工具：" + "，".join(f"{c} 个{GRADE_ZH[g]}" for g, c in order),
-                             "tools: " + ", ".join(f"{c} {g}" for g, c in order), details=details))
-        if len(fs) > 12:
-            msgs.append(_msg("warn", "fastener", f"这一步有 {len(fs)} 个紧固件", f"{len(fs)} fasteners in one step"))
-        status = tie_status(w, S3)
-        for m in group:
-            s = status.get(m, "loose")
-            pre = f"{short(w.ids[m])}：" if len(group) > 1 else ""
-            dm = np.array(member_dirs[m]) if m in member_dirs else None
-            if m == w.base:
-                continue
-            if s == "fixed":
-                msgs.append(_msg("ok", "hold", pre + "已固定", pre + "fixed"))
-            elif s == "moves":
-                msgs.append(_msg("ok", "hold", pre + "已连上，可按设计活动", pre + "tied through a joint that is meant to move"))
-            elif dm is not None and rests(w, m, S3 - {m}, dm):
-                msgs.append(_msg("info", "hold", pre + f"还没有固定，工件 {dir_label(dm)} 朝上时能放稳",
-                                 pre + f"not fixed yet; rests with {dir_label(dm)} up"))
-            else:
-                msgs.append(_msg("warn", "hold", pre + "还没有固定，也放不稳，需要扶住", pre + "not fixed and does not rest: needs holding"))
-            if s == "loose":
-                loose_since.setdefault(m, n)
-        for j in list(loose_since):
-            if status.get(j) in ("fixed", "moves"):
-                del loose_since[j]
-        long_loose = [j for j, n0 in loose_since.items() if n - n0 == 3]
-        if long_loose:
-            names = ", ".join(sorted({short(w.ids[j]) for j in long_loose}, key=natural))
-            msgs.append(_msg("warn", "hold", f"已经 3 步以上没有固定：{names}", f"loose for 3 steps or more: {names}"))
-        if lookahead:
-            rest = [r for r in w.solid if r not in S3 and r in planned]
-            k = group[-1]
-            new_stuck = [r for r in rest if _stuck_after(w, r, S, S3)]
-            if new_stuck:
-                names = ", ".join(sorted({short(w.ids[r]) for r in new_stuck}, key=natural))
-                msgs.append(_msg("error", "lookahead", f"装上 {w.items[k].label} 之后，{names} 就装不进去了",
-                                 f"once {w.items[k].label} is in, {names} can no longer get in"))
-            bad_tool = []
-            new = S3 - S
-            for f in set(w.needs) - done_f - set(fs):
-                if f in bad_tool_seen:
-                    continue
-                head = w.fastener_axis[f][1]
-                if all(np.linalg.norm(np.maximum(0, np.maximum(w.analyzer.bounds[j][0] - head, head - w.analyzer.bounds[j][1])))
-                       > KEY_EASY + 15.0 for j in new):
-                    continue  # nothing new near this fastener: its access cannot have changed
-                if tool_grade(w, f, S3)["grade"] == "impossible":
-                    bad_tool_seen.add(f)
-                    if tool_grade(w, f, S)["grade"] != "impossible":
-                        bad_tool.append(f)
-            if bad_tool:
-                names = sorted({w.items[f].label for f in bad_tool})
-                msgs.append(_msg("error", "lookahead",
-                                 f"装上 {w.items[k].label} 之后，工具够不到后面的 {len(bad_tool)} 个紧固件（{'; '.join(names)}）",
-                                 f"once {w.items[k].label} is in, the tool can no longer reach {len(bad_tool)} later "
-                                 f"fastener(s) ({'; '.join(names)})", fasteners=[w.ids[f] for f in bad_tool]))
-        S, done_f = S3, done_f | set(fs)
-        level = "error" if any(m["level"] == "error" for m in msgs) else "warn" if any(m["level"] == "warn" for m in msgs) else "ok"
-        k = group[0]
-        out_steps.append({"index": n, "item": w.ids[k], "label": w.items[k].label,
-                          **({"with": [w.ids[m] for m in group[1:]]} if len(group) > 1 else {}),
-                          **({"note": st["note"]} if st.get("note") else {}),
-                          **({"directions": {w.ids[m]: v for m, v in member_dirs.items()}} if len(group) > 1 else {}),
-                          "fasteners": [w.ids[f] for f in fs], "level": level,
-                          "direction": [round(float(x), 4) for x in d] if d is not None else None,
-                          **({"moved": ins.get("data", {}).get("moved", [])} if cfg else {}),
-                          "checks": msgs})
+    out_steps = []
+    for st in steps:
+        rec, state = check_step(w, state, st, planned, lookahead)
+        rec.pop("_stats", None)
+        out_steps.append(rec)
+    return summarise(w, state, out_steps)
+
+
+def summarise(w: World, state: "SeqState", out_steps: list[dict]) -> dict:
+    S, done_f = state.S, state.done_f
     final = tie_status(w, S)
     summary = {
         "steps": len(out_steps),
         "error_steps": sum(s["level"] == "error" for s in out_steps),
         "warn_steps": sum(s["level"] == "warn" for s in out_steps),
         "errors": {}, "warnings": {},
-        "turns": turns,
+        "turns": state.turns,
         "loose_at_end": [w.ids[k] for k in w.solid if k in S and final.get(k) == "loose"],
         "parts_missing": [w.ids[k] for k in w.solid if k not in S],
         "fasteners_unused": [w.ids[f] for f in w.needs if f not in done_f],
