@@ -93,7 +93,8 @@ const ACCENT = 0xd9731f;
 
 const params = new URLSearchParams(location.search);
 const dir = (params.get("dir") || "../out/housing_example/").replace(/\/?$/, "/");
-const modelUrl = params.get("model") || dir + "model.glb";   // a sequence can reuse the model of another run
+// a sequence can reuse the model of another run; ?model= is read relative to ?dir=
+const modelUrl = params.get("model") ? new URL(params.get("model"), new URL(dir, location.href)).href : dir + "model.glb";
 document.getElementById("src").textContent = dir;
 
 const view = document.getElementById("view");
