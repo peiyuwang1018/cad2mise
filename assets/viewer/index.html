@@ -45,6 +45,7 @@
   ul.checks li.ok::before { content:"✓"; color:#2f6b3a; } ul.checks li.warn::before { content:"!"; color:#b4741a; left:6px; }
   ul.checks li.error::before { content:"✗"; color:#b23a2a; } ul.checks li.info::before { content:"·"; color:#8a929c; left:6px; }
   ul.checks ul { padding-left:14px; margin:4px 0 0; font-size:12px; color:#555; } ul.checks ul li.error { color:#9c2f22; }
+  #picker { margin-top:8px; width:100%; font:inherit; font-size:12.5px; padding:5px 6px; border:1px solid var(--line); border-radius:6px; background:#fff; color:inherit; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -58,7 +59,8 @@
   <div id="legend"><span><i style="background:#9fb3c8"></i><span data-t="made"></span></span><span><i style="background:#d8bd86"></i><span data-t="purchased"></span></span><span><i style="background:#6f7783"></i><span data-t="fastener"></span></span><span><i style="background:#d9731f"></i><span data-t="current"></span></span></div>
 </div>
 <aside>
-  <header><h1>cad2mise · <span data-t="title"></span></h1><div class="src" id="src"></div></header>
+  <header><h1>cad2mise · <span data-t="title"></span></h1><div class="src" id="src"></div>
+    <select id="picker" title="plan" hidden></select></header>
   <div class="bar">
     <button id="prev" title="←">◀</button>
     <button id="play">▶︎</button>
@@ -95,6 +97,69 @@ const params = new URLSearchParams(location.search);
 const dir = (params.get("dir") || "../out/housing_example/").replace(/\/?$/, "/");
 // a sequence can reuse the model of another run; ?model= is read relative to ?dir=
 const modelUrl = params.get("model") ? new URL(params.get("model"), new URL(dir, location.href)).href : dir + "model.glb";
+
+// ---- plan picker: every plan this page can reach, so there is one page to open instead of many URLs.
+// Sources: plans.json next to this page (the handbook writes one), and the folder listings of a local
+// server (python -m http.server at the repository root): reference_models/*/out/, local/*/, out/*/.
+async function findPlans() {
+  const found = [], seen = new Set();
+  const add = (label, d, model, group) => {
+    const key = new URL(d, location.href).href;
+    if (!seen.has(key)) { seen.add(key); found.push({ label, dir: d, model, group }); }
+  };
+  try {
+    const r = await fetch("plans.json");
+    if (r.ok) for (const p of await r.json()) add(p.label, p.dir, p.model, p.group || "");
+  } catch (e) { /* no manifest */ }
+  const subdirs = async (root) => {
+    try {
+      const r = await fetch(root);
+      if (!r.ok || !(r.headers.get("content-type") || "").includes("html")) return [];
+      const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+      return [...doc.querySelectorAll("a")].map(a => a.getAttribute("href")).filter(h => h && h.endsWith("/") && !h.startsWith("."));
+    } catch (e) { return []; }
+  };
+  const has = async (d) => { try { return (await fetch(d + "assembly_plan.json", { method: "HEAD" })).ok; } catch (e) { return false; } };
+  const roots = [["../reference_models/", true], ["../local/", false], ["../out/", false]];
+  for (const [root, nested] of roots) {
+    for (const sub of await subdirs(root)) {
+      const name = decodeURIComponent(sub.replace(/\/$/, ""));
+      const d = root + sub + (nested ? "out/" : "");
+      if (await has(d)) add(name, d, null, root.replace(/^\.\.\//, "").replace(/\/$/, ""));
+    }
+  }
+  return found;
+}
+findPlans().then(plans => {
+  const sel = document.getElementById("picker");
+  if (!plans.length) return;
+  if (!params.get("dir")) {        // opened without a plan: show the first one found
+    const q = new URLSearchParams({ dir: plans[0].dir });
+    if (plans[0].model) q.set("model", plans[0].model);
+    location.search = q.toString();
+    return;
+  }
+  const here = new URL(dir, location.href).href;
+  if (!plans.some(p => new URL(p.dir, location.href).href === here)) plans.unshift({ label: dir, dir, group: "" });
+  const groups = [...new Set(plans.map(p => p.group))];
+  for (const g of groups) {
+    const parent = g ? Object.assign(document.createElement("optgroup"), { label: g }) : sel;
+    if (g) sel.appendChild(parent);
+    for (const p of plans.filter(p => p.group === g)) {
+      const o = document.createElement("option");
+      o.value = JSON.stringify(p); o.textContent = p.label;
+      o.selected = new URL(p.dir, location.href).href === here;
+      parent.appendChild(o);
+    }
+  }
+  sel.hidden = false;
+  sel.addEventListener("change", () => {
+    const p = JSON.parse(sel.value), q = new URLSearchParams({ dir: p.dir });
+    if (p.model) q.set("model", p.model);
+    if (params.get("lang")) q.set("lang", params.get("lang"));
+    location.search = q.toString();
+  });
+});
 document.getElementById("src").textContent = dir;
 
 const view = document.getElementById("view");

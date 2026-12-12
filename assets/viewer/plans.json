@@ -1,0 +1,29 @@
+[
+ {
+  "label": "箱体例子",
+  "dir": "../plans/housing_example/",
+  "group": "手册"
+ },
+ {
+  "label": "电机支架",
+  "dir": "../plans/motor_bracket/",
+  "group": "手册"
+ },
+ {
+  "label": "夹爪 · 0.1 计划",
+  "dir": "../plans/gripper-v01/",
+  "group": "手册"
+ },
+ {
+  "label": "夹爪 · 标准答案",
+  "dir": "../plans/gripper-ref/",
+  "group": "手册",
+  "model": "../gripper-v01/model.glb"
+ },
+ {
+  "label": "夹爪 · M3 规划",
+  "dir": "../plans/gripper-m3/",
+  "group": "手册",
+  "model": "../gripper-v01/model.glb"
+ }
+]
