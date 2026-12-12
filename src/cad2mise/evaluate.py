@@ -55,7 +55,8 @@ def evaluate(plan: dict, reference: dict) -> dict:
     items = {it["id"]: it for it in plan["items"]}
     step_of = {}
     for st in plan["steps"]:
-        step_of[st["item"]] = st["index"]
+        for x in [st["item"], *st.get("with", [])]:
+            step_of[x] = st["index"]
         for f in st["fasteners"]:
             step_of[f] = st["index"]
     stages = {s["id"]: s for s in reference["stages"]}
@@ -82,7 +83,7 @@ def evaluate(plan: dict, reference: dict) -> dict:
     floating = []
     fitted: set[str] = set()
     for st in sorted(plan["steps"], key=lambda s: s["index"]):
-        fitted |= {st["item"], *st["fasteners"]}
+        fitted |= {st["item"], *st.get("with", []), *st["fasteners"]}
         parts = fitted & solid
         if len(parts) < 2:
             continue

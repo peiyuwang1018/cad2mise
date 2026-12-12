@@ -22,11 +22,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+fast = ["embreex"]
 dev = ["pytest", "jsonschema", "cadquery"]
 
 [project.scripts]
 cad2mise = "cad2mise.cli:main"
 cad2mise-eval = "cad2mise.evaluate:main"
+cad2mise-check = "cad2mise.check:main"
 
 [project.urls]
 Repository = "https://github.com/peiyuwang1018/cad2mise"

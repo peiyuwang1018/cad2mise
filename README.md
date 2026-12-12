@@ -21,7 +21,8 @@ uv venv && uv pip install -e ".[dev]"      # or: pip install -e ".[dev]"
 ```
 
 Python 3.10 or newer. The CAD kernel is OpenCascade through `cadquery-ocp`; `cadquery` is only needed
-to build the test assemblies.
+to build the test assemblies. `pip install -e ".[fast]"` adds Embree (`embreex`) for ray casting,
+which makes blocking analysis and checks 10–20 times faster.
 
 ## Use
 
@@ -36,6 +37,11 @@ cad2mise gripper.step -o out/ --only "*Gripper_New:1/*" \
 cad2mise gripper.step -o out/ --config eval/gripper/config.yaml
 # score a plan against a reference order written by a person
 cad2mise-eval out/ eval/gripper/reference.yaml
+# check a plan step by step: insertion, contact, hold, tool access, later parts (writes out/check.json)
+cad2mise-check gripper.step --config eval/gripper/config.yaml --plan out/assembly_plan.json
+# check an order written by hand, and write a plan the viewer can play
+cad2mise-check gripper.step --config eval/gripper/config.yaml --sequence eval/gripper/sequence.yaml \
+    -o out_ref/ --model out/model.glb
 ```
 
 Outputs in `out/`:
@@ -118,13 +124,17 @@ pytest
 
 Testing on the Remibot gripper showed that 0.1 only guarantees "no geometric conflict", not "a person
 would assemble it this way": parts left hanging, a rail slid in along its axis, screws grouped with
-the wrong step. Version 0.2 plans by searching disassembly states and adds:
+the wrong step. Version 0.2 plans forward, from the base part, one checked step at a time:
 
-1. a known-answer test for the gripper and an evaluation script (precedence violations, floating steps);
-2. preferred insertion directions from the screws that clamp each part, fastener ownership, fixture orientation;
-3. connectivity and gravity stability of every intermediate state, moving parts (carriages, links);
-4. sub-assembly detection and a tree-shaped plan;
-5. component recipes (linear guide, pin joint, servo) as explicit, reviewable entries.
+1. done: a known-answer test for the gripper and an evaluation script (M0); a relation graph of
+   threaded, press, glued and moving joints (M1); a step checker for insertion along the preferred
+   direction, contact, hold under gravity, graded tool access and later parts, which can move the
+   mechanism (push a slide, turn the crank) to make room (M2). The hand-written gripper order passes
+   it, the 0.1 plan fails 16 of 27 steps;
+2. next: a forward rule planner on top of the checker, replacing the 0.1 topological sort (M3),
+   then an LLM planner compared against it (M4);
+3. later: closed-loop installation configurations, optional modules and parallel branches, component
+   recipes (linear guide, pin joint, servo).
 
 The analysis and the design are in the handbook (below).
 

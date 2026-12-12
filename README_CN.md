@@ -14,7 +14,7 @@
 uv venv && uv pip install -e ".[dev]"      # 或者 pip install -e ".[dev]"
 ```
 
-需要 Python 3.10 或更新版本。CAD 内核是 OpenCascade，通过 `cadquery-ocp` 调用；`cadquery` 只在生成测试装配体时需要。
+需要 Python 3.10 或更新版本。CAD 内核是 OpenCascade，通过 `cadquery-ocp` 调用；`cadquery` 只在生成测试装配体时需要。`pip install -e ".[fast]"` 会装上 Embree（`embreex`）做射线求交，阻挡分析和检查快 10–20 倍。
 
 ## 使用
 
@@ -29,6 +29,11 @@ cad2mise gripper.step -o out/ --only "*Gripper_New:1/*" \
 cad2mise gripper.step -o out/ --config eval/gripper/config.yaml
 # 把计划和人写的标准答案对比打分
 cad2mise-eval out/ eval/gripper/reference.yaml
+# 逐步检查计划：放入、接触、固定、工具、后续零件（写出 out/check.json）
+cad2mise-check gripper.step --config eval/gripper/config.yaml --plan out/assembly_plan.json
+# 检查手写的顺序，并写出播放器能打开的计划
+cad2mise-check gripper.step --config eval/gripper/config.yaml --sequence eval/gripper/sequence.yaml \
+    -o out_ref/ --model out/model.glb
 ```
 
 `out/` 中的输出：
@@ -93,19 +98,17 @@ pytest
 
 ## 下一步
 
-在 Remibot 夹爪上的测试表明，0.1 只保证“几何上不冲突”，不保证“人会这样装”：有悬空的零件、沿轴向插入的导轨、归错步骤的螺钉。0.2 改为在拆卸状态上搜索，并加入：
+在 Remibot 夹爪上的测试表明，0.1 只保证“几何上不冲突”，不保证“人会这样装”：有悬空的零件、沿轴向插入的导轨、归错步骤的螺钉。0.2 改为正向规划：从基件开始，每一步都经过检查再往前走。
 
-1. 夹爪的标准答案测试和评价脚本（先后关系违反率、悬空步数）；
-2. 由夹紧螺钉推出的首选装入方向、紧固件归属、基件朝向；
-3. 每个中间状态的连通性和重力稳定性，以及活动件（滑块、连杆）；
-4. 子装配体识别和树状计划；
-5. 组件配方（线轨、销轴连接、舵机），写成显式、可检查的条目。
+1. 已完成：夹爪标准答案和评价脚本（M0）；螺纹、压入、胶粘、运动副的关系图（M1）；逐步检查器，检查沿首选方向放入、接触、重力下的固定、分级的工具可达和后续零件，必要时让机构动一动（推开滑块、转动曲柄）腾出空间（M2）。按标准答案手写的夹爪顺序全部通过，0.1 的计划 27 步里 16 步出错；
+2. 下一步：在检查器上做正向规则规划器，取代 0.1 的拓扑排序（M3），再做 LLM 规划器与之对比（M4）；
+3. 以后：闭环的安装位形、可选模块与并行支路、组件配方（线轨、销轴连接、舵机）。
 
 分析和设计写在手册里（见下）。
 
 ## 手册
 
-手册网址：<https://peiyuwang1018.github.io/cad2mise/>。内容包括快速开始、0.1 流程总览、夹爪测试、0.2 设计、参考资料和按日期记录的工作日志，目前只有中文，英文版随后补上。源文件在 `wiki/`；`python tools/build_wiki.py` 生成到 `site/`，`tools/publish_wiki.sh` 把生成结果提交到 `gh-pages` 分支。
+手册网址：<https://peiyuwang1018.github.io/cad2mise/>。内容包括快速开始、分步播放器、0.1 流程总览、检查器、夹爪测试、0.2 设计、参考资料和按日期记录的工作日志，目前只有中文，英文版随后补上。源文件在 `wiki/`；`python tools/build_wiki.py` 生成到 `site/`，`tools/publish_wiki.sh` 把生成结果提交到 `gh-pages` 分支。
 
 ## 许可
 

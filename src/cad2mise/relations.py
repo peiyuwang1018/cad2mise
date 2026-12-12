@@ -160,6 +160,56 @@ def contact_freedom(a: trimesh.Trimesh, b: trimesh.Trimesh, tol: float = 0.2, sa
     return v[:, w < 0.05].T
 
 
+def _contact_pn(a: trimesh.Trimesh, b: trimesh.Trimesh, tol: float, samples: int) -> tuple[np.ndarray, np.ndarray]:
+    pts = a.sample(samples)
+    lo, hi = b.bounds[0] - tol, b.bounds[1] + tol
+    pts = pts[np.all((pts >= lo) & (pts <= hi), axis=1)]
+    if len(pts) == 0:
+        return np.zeros((0, 3)), np.zeros((0, 3))
+    try:
+        cp, dist, tri = trimesh.proximity.closest_point(b, pts)
+    except IndexError:
+        return np.zeros((0, 3)), np.zeros((0, 3))
+    sel = dist < tol
+    return cp[sel], b.face_normals[tri[sel]]
+
+
+def is_cylindrical(a: trimesh.Trimesh, b: trimesh.Trimesh, d: np.ndarray, tol: float = 0.2,
+                   samples: int = 4000) -> bool:
+    """True when the contact around the free direction d is a cylinder (a shaft or horn turning in
+    its seat), not a slide.
+
+    Both leave d free. On a cylinder every contact normal points at one common axis; on a rail
+    profile the normals of the flanks and grooves do not. The axis is fitted by least squares in the
+    plane normal to d; a cylinder has its normal lines within 0.3 mm of it, all around (4 of the 30°
+    sectors at least).
+    """
+    P, N = _contact_pn(a, b, tol, samples)
+    if len(P) < 8:
+        P, N = _contact_pn(b, a, tol, samples)
+    if len(P) < 8:
+        return False
+    u = np.cross(d, [1, 0, 0] if abs(d[0]) < 0.9 else [0, 1, 0])
+    u /= np.linalg.norm(u)
+    v = np.cross(d, u)
+    q = np.stack([P @ u, P @ v], axis=1)
+    m = np.stack([N @ u, N @ v], axis=1)
+    ln = np.linalg.norm(m, axis=1)
+    keep = ln > 0.5
+    if keep.sum() < 8:
+        return False
+    q, m = q[keep], m[keep] / ln[keep, None]
+    proj = np.eye(2)[None] - m[:, :, None] * m[:, None, :]
+    A = proj.sum(axis=0)
+    if abs(np.linalg.det(A)) < 1e-9:
+        return False
+    c = np.linalg.solve(A, np.einsum("nij,nj->i", proj, q))
+    res = np.sqrt(np.mean(np.einsum("nij,nj->ni", proj, c - q) ** 2 * 2))
+    ang = np.degrees(np.arctan2(*(q - c).T[::-1])) % 360
+    sectors = len(np.unique((ang // 30).astype(int)))
+    return bool(res < 0.3 and sectors >= 4)
+
+
 def screw_chain(items: list[Item], touch: dict[int, set[int]], k: int) -> list[tuple[int, int]]:
     """Items (and their member part index) along the shank of screw k, from the head down.
 
@@ -224,6 +274,8 @@ def analyse(items: list[Item], contact_tol: float = 0.2, touch: dict[int, set[in
                 if len(free) != 1:
                     continue
                 d = free[0]
+                if is_cylindrical(parts[i].mesh, parts[j].mesh, d, contact_tol):
+                    continue  # a shaft or horn turning in its seat, not a slide
                 ext = [np.ptp(p.mesh.vertices @ d) for p in (parts[i], parts[j])]
                 rail, car = (i, j) if ext[0] > ext[1] else (j, i)
                 slides[(k, car)] = (rail, d)
@@ -320,11 +372,14 @@ def annotate(rel: dict, items: list[Item], config: dict) -> dict:
     def match(pattern: str) -> list[int]:
         return [k for k, it in enumerate(items) if fnmatch.fnmatch(it.id, pattern)]
 
+    motion = {"revolute", "prismatic"}
     for spec in config.get("joints", []):
         for a in match(spec["a"]):
             for b in match(spec["b"]):
                 if a != b and b in rel["touch"][a]:
-                    rel["joints"] = [j for j in rel["joints"] if not (j.type == "contact" and {j.a, j.b} == {a, b})]
+                    # a person's joint replaces a plain contact, and a geometric guess of the same family
+                    rel["joints"] = [j for j in rel["joints"] if not ({j.a, j.b} == {a, b} and (
+                        j.type == "contact" or (j.source != "annotation" and j.type in motion and spec["type"] in motion)))]
                     rel["joints"].append(Joint(spec["type"], a, b, note=spec.get("note", ""), source="annotation", confirmed=True))
     for spec in config.get("confirm", []):
         sel = set(match(spec.get("a", "*")))

@@ -100,9 +100,11 @@ mkdir -p local
 cp ../Remibot/kitchen_arm_ws/sim/cad/remibot_simplified_with_gripper.step local/
 cad2mise local/remibot_simplified_with_gripper.step -o local/out --config eval/gripper/config.yaml
 cad2mise-eval local/out eval/gripper/reference.yaml
+cad2mise-check local/remibot_simplified_with_gripper.step --config eval/gripper/config.yaml \
+    --plan local/out/assembly_plan.json
 ```
 
-第一条生成计划和关系图，第二条把计划和标准答案对比，打印先后关系违反、悬空步数等指标。`--config` 读入项目配置 `eval/gripper/config.yaml`，它等价于下面这些参数，另外还带着胶粘、舵机输出这类几何看不出来的连接：
+第一条生成计划和关系图，第二条把计划和标准答案对比，打印先后关系违反、悬空步数等指标，第三条逐步检查这份计划能不能真的装出来（[检查器](checker.html)）。先 `pip install embreex` 会快很多。`--config` 读入项目配置 `eval/gripper/config.yaml`，它等价于下面这些参数，另外还带着胶粘、舵机输出这类几何看不出来的连接：
 
 ```bash
 cad2mise local/remibot_simplified_with_gripper.step -o local/out \

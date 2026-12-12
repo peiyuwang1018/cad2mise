@@ -1,0 +1,36 @@
+# A full assembly sequence for the Remibot gripper, one part per step, following the reference
+# order in reference.yaml (Peiyu Wang, 11 Dec 2026). Fasteners are not listed: each goes in at the
+# first step after which everything it clamps is in place.
+#
+#   cad2mise-check local/remibot_simplified_with_gripper.step --config eval/gripper/config.yaml \
+#       --sequence eval/gripper/sequence.yaml -o local/out_ref --model local/out/model.glb
+#
+# Choices the reference leaves open, taken here as follows:
+#   - bushings (零部件4) are pressed into the crank and the connectors right after those are mounted;
+#     on the bench before mounting would be the same for the checker, which has no sub-assemblies yet
+#   - a link goes in as one step with its two pivots (link, needle cages, shoulder screws, then the
+#     lock nuts), held by hand until the nuts are on: "one shaft system at a time"
+#   - the soft outer layer (Finger_) is glued on last
+
+sequence:
+  - "*/Gripper_New:1/零部件1:1"
+  - "*/Gripper_New:1/Servo:1/*"
+  - "*/Gripper_New:1/MGN7R:1*"
+  - "*/Gripper_New:1/MGN7R:2*"
+  - "*/Gripper_New:1/Servo_Crank_Arm:1"
+  - ["*/Gripper_New:1/零部件4:3", "*/Gripper_New:1/零部件4:4"]
+  - "*/Gripper_New:1/Slider_Connector:1"
+  - "*/Gripper_New:1/Slider_Connector:2"
+  - ["*/Gripper_New:1/零部件4:5", "*/Gripper_New:1/零部件4:6"]
+  # each link goes in with its pivots: link, needle cages, shoulder screws (lock nuts follow)
+  - group: ["*/Gripper_New:1/Middle_Link:1", "*/Gripper_New:1/5909K1:1", "*/Gripper_New:1/5909K1:4",
+            "*/Gripper_New:1/MSB04-10:2", "*/Gripper_New:1/MSB04-10:4"]
+    note: link 1 with the crank pivot (5909K1:1, MSB04-10:2) and the connector 1 pivot (5909K1:4, MSB04-10:4)
+  - group: ["*/Gripper_New:1/Middle_Link:2", "*/Gripper_New:1/5909K1:2", "*/Gripper_New:1/5909K1:3",
+            "*/Gripper_New:1/MSB04-10:1", "*/Gripper_New:1/MSB04-10:3"]
+    note: link 2 with the crank pivot (5909K1:2, MSB04-10:1) and the connector 2 pivot (5909K1:3, MSB04-10:3)
+  - "*/Gripper_New:1/Finger_Base:1"
+  - "*/Gripper_New:1/Finger_Base:2"
+  - "*/Gripper_New:1/Finger_Middle_Layer:1"
+  - "*/Gripper_New:1/Finger_Middle_Layer:2"
+  - "*/Gripper_New:1/Finger_:*"
