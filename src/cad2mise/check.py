@@ -50,7 +50,7 @@ from .semantics import Item, build_items
 from .step_io import read_step
 
 SCHEMA = "cad2mise/check"
-VERSION = "0.2-m3.4"
+VERSION = "0.2-m3.5"
 ANGLE_OK = np.radians(15)          # a free direction this close to the preferred one counts as it
 RIGID = {"threaded", "press", "bonded"}
 MOTION = {"revolute", "prismatic"}
@@ -301,11 +301,33 @@ class World:
             span = max(float(np.ptp(pu)), float(np.ptp(pv)))
             if len(inside) >= 2 and apart and width < 0.5 * span:
                 out[k] = sorted(j for j, _ in inside)
+                self.belt_axis = getattr(self, "belt_axis", {})
+                self.belt_axis[k] = a0
         return out
 
+    def belt_way(self, k: int, S: set[int]) -> tuple[np.ndarray | None, list[int]]:
+        """A belt is slipped over the ends of its pulleys along their axis, from one side or the
+        other. Being flexible, it can be laid into a channel of the housing before the pulleys go
+        in, so housing walls do not stop it; what does is a part closing a pulley's end (a flange,
+        a cover screwed onto the pulley, a retainer). Returns the free side (or None) and what
+        blocks the better side."""
+        a = self.belt_axis[k]
+        skip = set(self.belts[k])
+        ends = {j for p in skip for j in self.touch[p]}
+        others = [j for j in S if j in ends and j not in skip and self.items[j].kind != "fastener"]
+        best = None
+        for d in (a, -a):
+            bl = self.blockers(k, others, d)
+            if not bl:
+                return d, []
+            if best is None or len(bl) < len(best):
+                best = bl
+        return None, best
+
     def _clashes(self) -> set:
-        """Pairs of screws that overlap each other in the CAD (more than 5 % of one inside the other):
-        a modelling clash, reported, but not treated as one screw blocking the other."""
+        """Pairs of screws that overlap each other in the CAD (any real overlap: two screws cannot
+        share material): a modelling clash, reported, but not treated as one screw blocking the
+        other."""
         out = set()
         fs = [f for f in self.needs if self.items[f].fastener.type == "screw"]
         for i, a in enumerate(fs):
@@ -317,7 +339,7 @@ class World:
                                float(self.items[b].mesh.contains(self.analyzer.points[a]).mean()))
                 except Exception:
                     continue
-                if frac > 0.05:
+                if frac > 0.005:
                     out.add(frozenset((a, b)))
         return out
 
@@ -738,7 +760,13 @@ def check_insert(w: World, k: int, S: set[int], up: np.ndarray | None, cfg: dict
         if missing:
             return _msg("error", "insert", f"{L} 是同步带，要等 {names} 都装好再套上",
                         f"{L} is a belt: it goes on once {names} are all in place"), None
-        return _msg("ok", "insert", f"同步带，套到 {names} 上", f"belt, slipped over {names}", belt=True), None
+        d, bl = w.belt_way(k, S)
+        if d is None:
+            bn = ", ".join(sorted({short(w.ids[j]) for j in bl}, key=natural))
+            return _msg("error", "insert", f"{L} 是同步带，要沿带轮轴线从一侧套上去，可两侧都被 {bn} 挡住了",
+                        f"{L} is a belt: it slips on along the pulley axis, but both sides are closed by {bn}"), None
+        return _msg("ok", "insert", f"同步带，从 {dir_label(d)} 一侧套到 {names} 上",
+                    f"belt, slipped over {names} from the {dir_label(d)} side", belt=True), d
     dirs = w.directions(k)
     blocked = {i: w.blockers(k, S, d, cfg) for i, d in enumerate(dirs)}
     free = [dirs[i] for i in blocked if not blocked[i]]
@@ -1055,13 +1083,18 @@ def tool_grade(w: World, f: int, S: set[int], cfg: dict | None = None) -> dict:
     """Access to fastener f with everything in S (except f) in place, slides shifted by cfg."""
     it = w.items[f]
     near = w.fastener_axis[f][1]
-    obs = _obstacles(w, S, {f}, cfg, near)
+    partners = {j for c in w.clashes if f in c for j in c}     # overlapping in the CAD: not obstacles
+    obs = _obstacles(w, S, {f} | partners, cfg, near)
     if it.fastener.type == "washer":
         return {"grade": "easy", "tool": "by hand", "blockers": []}
     if it.fastener.type == "screw":
         g, hit, clear = key_access(w, f, obs, _key_mm(w, f))
         tool = it.fastener.tool or "hex key"
-        return {"grade": g, "tool": tool, "blockers": hit, "clearance": None if np.isinf(clear) else round(clear, 1)}
+        out = {"grade": g, "tool": tool, "blockers": hit, "clearance": None if np.isinf(clear) else round(clear, 1)}
+        if g == "impossible" and partners:
+            # a screw overlapping another one is a modelling problem: what blocks it is not to be trusted
+            out.update(grade="limited", model=True)
+        return out
     carriers = [j for j, ns in w.nuts_on.items() if f in ns]
     carrier = carriers[0] if carriers else None
     g, how, hit = nut_access(w, f, carrier, obs)
@@ -1090,6 +1123,9 @@ def _tool_text(w: World, f: int, t: dict) -> tuple[str, str]:
     if names and t["grade"] != "easy":
         zh += f"（受 {', '.join(names)} 影响）"
         en += f" (in the way: {', '.join(names)})"
+    if t.get("model"):
+        zh += "；它在 CAD 里和别的螺钉重叠，够不到按模型问题处理"
+        en += "; it overlaps another screw in the CAD, so the lack of access is taken as a modelling problem"
     return zh, en
 
 
@@ -1184,7 +1220,8 @@ def _stuck_after(w: World, r: int, before: set[int], after: set[int]) -> bool:
     if not (after - before) or not any(w.items[j].kind != "fastener" for j in after - before):
         return False
     if r in w.belts:
-        return False            # flexible: it goes over whatever is in the way
+        # flexible: only the ends of the pulleys matter; once both are closed it cannot go on
+        return w.belt_way(r, before)[0] is not None and w.belt_way(r, after)[0] is None
     grp = w.shaft_group_of(r)
     if grp and not any(m in after for m in grp):
         # it may come as part of a shaft assembly: judge the assembly as one piece

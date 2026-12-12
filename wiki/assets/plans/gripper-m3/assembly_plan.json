@@ -1,6 +1,6 @@
 {
  "schema": "cad2mise/assembly_plan",
- "version": "0.2-m3.4",
+ "version": "0.2-m3.5",
  "units": "mm",
  "source": {
   "file": "remibot_simplified_with_gripper.step"
@@ -2411,11 +2411,15 @@
    "why": {
     "zh": [
      "代价 +5.5：touches the previous step -3.0；makes 1 later fastener(s) harder to reach +10.0；1 part(s) tied after the step -1.0；size -0.5",
-     "其他可行的候选：MGN7R:1+2（+8.5），Servo_Crank_Arm:1（+13.6）"
+     "其他可行的候选：MGN7R:1+2（+8.5），MSB04-10:2, 5909K1:1, Middle_Link:1, Servo_Crank_Arm:1, 5909K1:2（+13.6），Servo_Crank_Arm:1（+13.6）",
+     "不选 Middle_Link:1, 5909K1:1, Servo_Crank_Arm:1, 5909K1:2：装上 零部件4 之后，Slider_Connector:1 就装不进去了",
+     "不选 Middle_Link:2, 5909K1:2, Servo_Crank_Arm:1, 5909K1:1：装上 零部件4 之后，Slider_Connector:2 就装不进去了"
     ],
     "en": [
      "cost +5.5: touches the previous step -3.0; makes 1 later fastener(s) harder to reach +10.0; 1 part(s) tied after the step -1.0; size -0.5",
-     "other feasible candidates: MGN7R:1+2 (+8.5), Servo_Crank_Arm:1 (+13.6)"
+     "other feasible candidates: MGN7R:1+2 (+8.5), MSB04-10:2, 5909K1:1, Middle_Link:1, Servo_Crank_Arm:1, 5909K1:2 (+13.6), Servo_Crank_Arm:1 (+13.6)",
+     "not Middle_Link:1, 5909K1:1, Servo_Crank_Arm:1, 5909K1:2: once 零部件4 is in, Slider_Connector:1 can no longer get in",
+     "not Middle_Link:2, 5909K1:2, Servo_Crank_Arm:1, 5909K1:1: once 零部件4 is in, Slider_Connector:2 can no longer get in"
     ]
    }
   },
@@ -2439,15 +2443,17 @@
    "why": {
     "zh": [
      "代价 +5.5：makes 1 later fastener(s) harder to reach +10.0；same part as the previous step -3.0；1 part(s) tied after the step -1.0；size -0.5",
-     "其他可行的候选：Servo_Crank_Arm:1（+6.6）",
+     "其他可行的候选：Servo_Crank_Arm:1（+6.6），MSB04-10:2, 5909K1:1, Middle_Link:1, Servo_Crank_Arm:1, 5909K1:2（+19.6），MSB04-10:1, 5909K1:2, Middle_Link:2, Servo_Crank_Arm:1, 5909K1:1（+22.1）",
      "不选 Slider_Connector:1：装上 零部件4 之后，MGN7R:1+2 就装不进去了",
-     "不选 Slider_Connector:2：装上 零部件4 之后，MGN7R:1+2 就装不进去了"
+     "不选 Slider_Connector:2：装上 零部件4 之后，MGN7R:1+2 就装不进去了",
+     "不选 Slider_Connector:1, 5909K1:4：装上 零部件4 之后，MGN7R:1+2 就装不进去了"
     ],
     "en": [
      "cost +5.5: makes 1 later fastener(s) harder to reach +10.0; same part as the previous step -3.0; 1 part(s) tied after the step -1.0; size -0.5",
-     "other feasible candidates: Servo_Crank_Arm:1 (+6.6)",
+     "other feasible candidates: Servo_Crank_Arm:1 (+6.6), MSB04-10:2, 5909K1:1, Middle_Link:1, Servo_Crank_Arm:1, 5909K1:2 (+19.6), MSB04-10:1, 5909K1:2, Middle_Link:2, Servo_Crank_Arm:1, 5909K1:1 (+22.1)",
      "not Slider_Connector:1: once 零部件4 is in, MGN7R:1+2 can no longer get in",
-     "not Slider_Connector:2: once 零部件4 is in, MGN7R:1+2 can no longer get in"
+     "not Slider_Connector:2: once 零部件4 is in, MGN7R:1+2 can no longer get in",
+     "not Slider_Connector:1, 5909K1:4: once 零部件4 is in, MGN7R:1+2 can no longer get in"
     ]
    }
   },
@@ -2479,11 +2485,17 @@
    "why": {
     "zh": [
      "代价 -5.6：touches the previous step -3.0；2 part(s) tied after the step -2.0；size -0.6",
-     "其他可行的候选：Slider_Connector:2（-5.6），Servo_Crank_Arm:1（-3.4）"
+     "其他可行的候选：Slider_Connector:2（-5.6），Servo_Crank_Arm:1（-3.4），Slider_Connector:1, 5909K1:4（-2.6）",
+     "不选 MSB04-10:3, 5909K1:3, Middle_Link:2, Slider_Connector:2：内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 放不进去，被 Middle_Link:2 挡住",
+     "不选 MSB04-10:4, 5909K1:4, Middle_Link:1, Slider_Connector:1：内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 放不进去，被 Middle_Link:1 挡住",
+     "不选 Middle_Link:1, 5909K1:1, Servo_Crank_Arm:1, 5909K1:2：装上 零部件4 之后，Slider_Connector:1 就装不进去了"
     ],
     "en": [
      "cost -5.6: touches the previous step -3.0; 2 part(s) tied after the step -2.0; size -0.6",
-     "other feasible candidates: Slider_Connector:2 (-5.6), Servo_Crank_Arm:1 (-3.4)"
+     "other feasible candidates: Slider_Connector:2 (-5.6), Servo_Crank_Arm:1 (-3.4), Slider_Connector:1, 5909K1:4 (-2.6)",
+     "not MSB04-10:3, 5909K1:3, Middle_Link:2, Slider_Connector:2: 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 cannot go in: Middle_Link:2 in the way",
+     "not MSB04-10:4, 5909K1:4, Middle_Link:1, Slider_Connector:1: 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 cannot go in: Middle_Link:1 in the way",
+     "not Middle_Link:1, 5909K1:1, Servo_Crank_Arm:1, 5909K1:2: once 零部件4 is in, Slider_Connector:1 can no longer get in"
     ]
    }
   },
@@ -2509,15 +2521,17 @@
    "why": {
     "zh": [
      "代价 -6.1：touches the previous step -3.0；3 part(s) tied after the step -3.0；size -0.1",
-     "其他可行的候选：Slider_Connector:2（-5.6），Servo_Crank_Arm:1（-3.4），5909K1:4（-0.0）",
+     "其他可行的候选：Slider_Connector:2（-5.6），Servo_Crank_Arm:1（-3.4），Slider_Connector:2, 5909K1:3（-2.6）",
      "不选 MSB04-10:4：装上 MSB04-10 之后，5909K1:4, Middle_Link:1 就装不进去了",
-     "不选 MSB04-10:4, 5909K1:4, Middle_Link:1：组件（MSB04-10:4, 5909K1:4, Middle_Link:1）整体放不进去：每个直线方向都被挡住"
+     "不选 MSB04-10:4, 5909K1:4, Middle_Link:1：组件（MSB04-10:4, 5909K1:4, Middle_Link:1）整体放不进去：每个直线方向都被挡住",
+     "不选 MSB04-10:3, 5909K1:3, Middle_Link:2, Slider_Connector:2：内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 放不进去，被 Middle_Link:2 挡住"
     ],
     "en": [
      "cost -6.1: touches the previous step -3.0; 3 part(s) tied after the step -3.0; size -0.1",
-     "other feasible candidates: Slider_Connector:2 (-5.6), Servo_Crank_Arm:1 (-3.4), 5909K1:4 (-0.0)",
+     "other feasible candidates: Slider_Connector:2 (-5.6), Servo_Crank_Arm:1 (-3.4), Slider_Connector:2, 5909K1:3 (-2.6)",
      "not MSB04-10:4: once MSB04-10 is in, 5909K1:4, Middle_Link:1 can no longer get in",
-     "not MSB04-10:4, 5909K1:4, Middle_Link:1: the sub-assembly (MSB04-10:4, 5909K1:4, Middle_Link:1) cannot go in as one piece: every straight direction is blocked"
+     "not MSB04-10:4, 5909K1:4, Middle_Link:1: the sub-assembly (MSB04-10:4, 5909K1:4, Middle_Link:1) cannot go in as one piece: every straight direction is blocked",
+     "not MSB04-10:3, 5909K1:3, Middle_Link:2, Slider_Connector:2: 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 cannot go in: Middle_Link:2 in the way"
     ]
    }
   },
@@ -2550,13 +2564,17 @@
    "why": {
     "zh": [
      "代价 -7.4：warning: fastener +1.0；touches the previous step -3.0；5 part(s) tied after the step -5.0；size -0.4",
-     "其他可行的候选：Servo_Crank_Arm:1（-3.4），Finger_Base:2（-3.0），Slider_Connector:2（-2.6）",
-     "不选 MSB04-10:2：装上 MSB04-10 之后，5909K1:1 就装不进去了"
+     "其他可行的候选：MSB04-10:1, 5909K1:2, Middle_Link:2, Servo_Crank_Arm:1, 5909K1:1（-3.9），Servo_Crank_Arm:1（-3.4），Finger_Base:2（-3.0）",
+     "不选 MSB04-10:2：装上 MSB04-10 之后，5909K1:1 就装不进去了",
+     "不选 MSB04-10:3, 5909K1:3, Middle_Link:2, Slider_Connector:2：内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 放不进去，被 Middle_Link:2 挡住",
+     "不选 Middle_Link:2, 5909K1:2, Servo_Crank_Arm:1, 5909K1:1：装上 零部件4 之后，Slider_Connector:2 就装不进去了"
     ],
     "en": [
      "cost -7.4: warning: fastener +1.0; touches the previous step -3.0; 5 part(s) tied after the step -5.0; size -0.4",
-     "other feasible candidates: Servo_Crank_Arm:1 (-3.4), Finger_Base:2 (-3.0), Slider_Connector:2 (-2.6)",
-     "not MSB04-10:2: once MSB04-10 is in, 5909K1:1 can no longer get in"
+     "other feasible candidates: MSB04-10:1, 5909K1:2, Middle_Link:2, Servo_Crank_Arm:1, 5909K1:1 (-3.9), Servo_Crank_Arm:1 (-3.4), Finger_Base:2 (-3.0)",
+     "not MSB04-10:2: once MSB04-10 is in, 5909K1:1 can no longer get in",
+     "not MSB04-10:3, 5909K1:3, Middle_Link:2, Slider_Connector:2: 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 cannot go in: Middle_Link:2 in the way",
+     "not Middle_Link:2, 5909K1:2, Servo_Crank_Arm:1, 5909K1:1: once 零部件4 is in, Slider_Connector:2 can no longer get in"
     ]
    }
   },
@@ -2853,8 +2871,8 @@
    "degrades_tool": 10.0
   },
   "backtracks": 0,
-  "evaluated": 56,
-  "seconds": 24.8,
+  "evaluated": 98,
+  "seconds": 34.5,
   "complete": true
  }
 }

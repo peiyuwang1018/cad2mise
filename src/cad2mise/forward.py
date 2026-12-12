@@ -13,6 +13,9 @@ Candidates
                bolt), put in together and held until the screw goes through
     shaft      a shaft (or a motor's output shaft) with the parts on it (bearings, pulleys), built on
                the bench and put in as one rigid piece
+    housing    a housing with the bearings pressed into it. A rolling bearing is a press fit on one
+               ring only, so it can ride in with its shaft or with its housing; both are offered,
+               and so is the whole cartridge (shaft, bearings and housings)
     pin group  a part that turns on pins, put in together with the pins and the loose elements of
                those pin joints (needle cages, thrust washers), held by hand until the nuts are on.
                A link sandwiched between two needle cages touches nothing directly; only as a group
@@ -95,6 +98,39 @@ def _mounted_on(w: World, j: int, s: int) -> bool:
     return False
 
 
+def _ring(w: World, b: int) -> bool:
+    """A bearing-like ring: a bought part with a bore and an outer cylinder on the same axis."""
+    if w.items[b].kind not in ("purchased", "unit"):
+        return False
+    cyl = [c for p in w.items[b].parts for c in p.cylinders]
+    for o in cyl:
+        if not o.convex:
+            continue
+        for i in cyl:
+            if i.convex or i.radius >= o.radius - 0.5 or abs(abs(float(i.axis @ o.axis)) - 1) > 1e-3:
+                continue
+            d = i.point - o.point
+            if np.linalg.norm(d - (d @ o.axis) * o.axis) < 0.3:
+                return True
+    return False
+
+
+def housing_assemblies(w: World, remaining: set[int]) -> list[list[int]]:
+    """A housing with the bearings whose outer rings sit in its bores. A rolling bearing is a press fit
+    on one ring and a slip fit on the other: pressed onto its shaft it goes in with the shaft (a shaft
+    assembly), pressed into its housing it goes in with the housing. Both are offered; the checker
+    finds which one can be built."""
+    out = []
+    for h in sorted(remaining, key=lambda k: natural(w.ids[k])):
+        if w.items[h].kind == "fastener" or h in w.belts or h in w.child_of:
+            continue
+        rings = [b for b in w.touch[h] if b in remaining and b not in w.child_of and _ring(w, b)
+                 and w.items[b].volume < w.items[h].volume and _mounted_on(w, h, b)]
+        if rings:
+            out.append([h] + sorted(rings, key=lambda j: natural(w.ids[j])))
+    return out
+
+
 def shaft_assemblies(w: World, remaining: set[int]) -> list[list[int]]:
     """A shaft and the parts on it (bearings, pulleys, collars), to be built on the bench: a part with
     other parts mounted on its shaft surfaces, or a long thin part with coaxial parts on it."""
@@ -157,8 +193,21 @@ def candidates(w: World, state: SeqState, remaining: set[int]) -> list[tuple[lis
                 and not (len(rest) == 1 and (rest[0],) in seen):
             out.append((rest, False))
             seen.add(tuple(rest))
+            if len(rest) > 1 and not any(j not in rest and j not in w.belts and w.items[j].kind != "fastener"
+                                         for m in rest for j in w.touch[m]):
+                # parts that touch only each other (a sleeve inside an idler's bearing) may also be
+                # built on the bench and put on as one
+                out.append((rest, True))
     # shaft assembly: a shaft with what sits on it, built on the bench and put in as one piece
-    for g in shaft_assemblies(w, remaining):
+    shafts = shaft_assemblies(w, remaining)
+    housings = housing_assemblies(w, remaining)
+    groups = list(shafts) + list(housings)
+    # the whole cartridge: a shaft assembly together with the housings its bearings sit in
+    for g in shafts:
+        hs = [hg for hg in housings if any(b in g for b in hg[1:]) and hg[0] not in g]
+        if hs:
+            groups.append(g + [m for hg in hs for m in hg if m not in g])
+    for g in groups:
         if any(j in solid_in for m in g for j in w.touch[m]) and tuple(g) not in seen:
             out.append((g, True))
             seen.add(tuple(g))

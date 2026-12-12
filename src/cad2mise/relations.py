@@ -216,7 +216,9 @@ def screw_chain(items: list[Item], touch: dict[int, set[int]], k: int) -> list[t
     """Items (and their member part index) along the shank of screw k, from the head down.
 
     A part touching only the head is not clamped; a part touching only the tip (a plain disk in a
-    simplified model) is where the thread ends.
+    simplified model) is where the thread ends. A part the shank passes through is clamped even when
+    it does not touch the screw: a clearance hole leaves a gap all round, and a head standing a
+    little proud of its counterbore does not touch the part below it.
     """
     it = items[k]
     ax, head, _ = screw_axis(it.mesh, it.axes)
@@ -224,8 +226,36 @@ def screw_chain(items: list[Item], touch: dict[int, set[int]], k: int) -> list[t
     radius = float(it.fastener.thread or 3) / 2
     tip = head - ax * length
     along = []
-    for j in touch[k]:
+    lo = np.minimum(head, tip) - radius - 1.5
+    hi = np.maximum(head, tip) + radius + 1.5
+    near = set(touch[k])
+    for j, other in enumerate(items):
+        if j != k and other.kind != "fastener" and j not in near:
+            b = other.mesh.bounds
+            if np.all(b[0] <= hi) and np.all(b[1] >= lo):
+                near.add(j)
+    for j in near:
         if items[j].kind == "fastener":
+            continue
+        if j not in touch[k]:
+            # not touching: only a hole round the shank counts (points close to the axis on most of
+            # the way round), not a part that merely comes near
+            for m, part in enumerate(items[j].parts):
+                v = part.mesh.vertices
+                rel = v - head
+                s = rel @ ax
+                perp = rel - np.outer(s, ax)
+                rad = np.linalg.norm(perp, axis=1)
+                sel = (s < -0.3) & (s > -length + 0.5) & (rad < radius + 1.0) & (rad > radius - 0.2)
+                if np.count_nonzero(sel) < 6:
+                    continue
+                u0 = np.cross(ax, [1.0, 0, 0] if abs(ax[0]) < 0.9 else [0, 1.0, 0])
+                u0 /= np.linalg.norm(u0)
+                v0 = np.cross(ax, u0)
+                ang = np.arctan2(perp[sel] @ v0, perp[sel] @ u0)
+                if len(np.unique(np.floor((ang + np.pi) / (np.pi / 4)))) >= 6:   # a hole: 6 of 8 sectors
+                    along.append((float(s[sel].mean()), j, m))
+                    break
             continue
         for m, part in enumerate(items[j].parts):
             v = part.mesh.vertices
