@@ -116,6 +116,20 @@ def main() -> int:
     # <iframe class="viewer-embed" src="assets/viewer/index.html?dir=../plans/NAME/">; plans live in wiki/assets/plans/
     (OUT / "assets/viewer").mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "viewer/index.html", OUT / "assets/viewer/index.html")
+    # the viewer's plan picker: every plan published with the handbook
+    plan_names = {"housing_example": "箱体例子", "motor_bracket": "电机支架", "gripper-v01": "夹爪 · 0.1 计划",
+              "gripper-ref": "夹爪 · 标准答案", "gripper-m3": "夹爪 · M3 规划"}
+    shared_model = {"gripper-ref": "../gripper-v01/model.glb", "gripper-m3": "../gripper-v01/model.glb"}
+    plans = []
+    for d in sorted((ROOT / "wiki/assets/plans").iterdir()):
+        if (d / "assembly_plan.json").exists():
+            e = {"label": plan_names.get(d.name, d.name), "dir": f"../plans/{d.name}/", "group": "手册"}
+            if d.name in shared_model:
+                e["model"] = shared_model[d.name]
+            plans.append(e)
+    order = list(plan_names)
+    plans.sort(key=lambda e: order.index(e["dir"].split("/")[-2]) if e["dir"].split("/")[-2] in order else 99)
+    (OUT / "assets/viewer/plans.json").write_text(json.dumps(plans, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
 
     env = Environment(loader=FileSystemLoader(SRC / "templates"), autoescape=False, trim_blocks=True, lstrip_blocks=True)
