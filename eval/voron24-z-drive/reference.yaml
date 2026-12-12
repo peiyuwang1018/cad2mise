@@ -1,0 +1,32 @@
+# Reference order for the Voron 2.4 Z drive (reference_models/voron24-z-drive). From the official
+# Voron 2.4r2 assembly manual, "Z Drive", pp. 31-45: heat-set inserts first; the belt drive shaft
+# assembly (5x60 shaft, GT2 20T, 625 bearings, GT2 80T, shims) is built on the bench; the GT2 188 mm
+# belt loop goes over it; it is laid into one housing half and the other half closes it with 6 x
+# M3x40; the base plate (with its M5 nut) is screwed on; the motor with its GT2 16T pulley and motor
+# mount is built on the bench and slid into place, its pulley entering the belt loop; the belt
+# tensioner goes on, is closed, and the rubber foot goes last.
+# Written 13 Dec 2026 by Claude from the manual pictures; not yet checked by a person.
+stages:
+  - id: shaft_assembly
+    items: ["*/5x60 Shaft - With Flat (1):1", "*/625 2RS*", "*/GT2 20T 9mm (2):1", "*/GT2 80T Pulley Powge:1"]
+    after: []
+  - id: belt
+    items: ["*/GT2 188mm Belt Loop:1"]
+    after: [shaft_assembly]
+  - id: housing
+    note: either half may take the shaft first; the second closes it (body1 takes the M3x40 heads in the CAD)
+    items: ["*/=>[[]0:1:1:605]/body1", "*/=>[[]0:1:1:605]/body2"]
+    after: [shaft_assembly, belt]
+    last_only: true
+  - id: base_plate
+    items: ["*/Base Plate:1/*"]
+    after: [housing]
+  - id: motor
+    items: ["*/Z Motor Unit:1/*"]
+    after: [housing]
+  - id: tensioner
+    items: ["*/Belt Tensioner:1"]
+    after: [motor]
+  - id: foot
+    items: ["*/Rubber Foot (3):1"]
+    after: [base_plate]

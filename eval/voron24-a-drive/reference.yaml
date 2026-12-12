@@ -1,0 +1,25 @@
+# Reference order for the Voron 2.4 A drive (reference_models/voron24-a-drive). From the official
+# Voron 2.4r2 assembly manual, "A Drive", pp. 73-76: upside-down assembly. The frame part that takes
+# the M5x30 heads (Upper in the CAD) lies on the bench with the bolts pointing up; the F695 stacks with
+# their shims go onto the bolts; the other frame part (Lower) goes on top. The GT2 20T pulley is set on
+# the motor shaft first (16.5 mm, thread locker), then the motor goes in from below with 3 x M3x30.
+# The order of the two frame parts is a convenience: the constraint is that the stacks are in before
+# the second frame part (last_only).
+# Written 13 Dec 2026 by Claude from the manual pictures; not yet checked by a person.
+stages:
+  - id: stacks
+    items: ["*/Idler Assembly (*):1/F695 ZZ*"]
+    after: []
+  - id: frame
+    note: either frame part may go first (the manual lays Upper on the bench); the second closes the stacks in
+    items: ["*/A Drive Frame Upper:1", "*/A Drive Frame Lower:1"]
+    after: [stacks]
+    last_only: true
+  - id: pulley
+    note: on the motor shaft, on the bench
+    items: ["*/GT2 20T 6mm (1):1"]
+    after: []
+  - id: motor
+    items: ["*/NEMA17 Black:2"]
+    after: [frame, pulley]
+# Not ordered by these pages: Cable Cover, Z Belt Clamp Upper (1), Chain Retainer Bracket, the inserts.

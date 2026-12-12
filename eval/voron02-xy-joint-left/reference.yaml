@@ -1,0 +1,17 @@
+# Reference order for the Voron 0.2 XY joint left (reference_models/voron02-xy-joint-left). From the
+# official Voron V0.2r1 assembly manual, "X Axis - XY Joint Left", pp. 115-116: heat-set inserts first;
+# upside-down assembly: the part that takes the M3x25 heads (Upper in the CAD) lies on the bench with
+# the two bolts pointing up, the spacers, shims and F623 bearings are stacked on them, the part with the
+# inserts (Lower) goes on and the bolts are tightened; then the M2x10 self-tappers.
+# As for the A drive, the constraint is "stacks before the second part" (last_only).
+# Written 13 Dec 2026 by Claude from the manual pictures; not yet checked by a person.
+stages:
+  - id: stacks
+    items: ["*/F623-RS*", "*/Spacers:1/body*"]
+    after: []
+  - id: parts
+    note: either printed part may go first (the manual starts from Upper); the second closes the stacks in
+    items: ["*/XY Joint Left Upper:1", "*/XY Joint Left Lower:1"]
+    after: [stacks]
+    last_only: true
+# Not ordered: the heat-set inserts (in Lower, before it goes on).

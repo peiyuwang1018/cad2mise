@@ -207,6 +207,12 @@ def candidates(w: World, state: SeqState, remaining: set[int]) -> list[tuple[lis
         hs = [hg for hg in housings if any(b in g for b in hg[1:]) and hg[0] not in g]
         if hs:
             groups.append(g + [m for hg in hs for m in hg if m not in g])
+    # a belt hung on a pulley of the assembly on the bench, then put in with it (the loop round the
+    # pulley inside a housing that the belt could not reach later)
+    for g in list(groups):
+        for b in w.belts:
+            if b in remaining and any(p in g for p in w.belts[b]):
+                groups.append(g + [b])
     for g in groups:
         if any(j in solid_in for m in g for j in w.touch[m]) and tuple(g) not in seen:
             out.append((g, True))
@@ -222,11 +228,18 @@ def cost(w: World, rec: dict, prev: list[int], vmax: float, remaining: set[int] 
     """Cost of a checked step and the terms that make it up (for the plan's explanation)."""
     st = rec["_stats"]
     terms: list[tuple[str, float]] = []
+    held = False
     for m in rec["checks"]:
         if m["level"] == "warn" and not m.get("intrinsic"):
+            if st.get("rigid") and m["check"] == "hold":
+                if held:
+                    continue        # a sub-assembly built on the bench is one body: one hand holds it
+                held = True
             terms.append((f"warning: {m['check']}", COST["warn_sunk"] if m["check"] in SUNK else COST["warn"]))
     loose = [k for k, s in st["status"].items() if s == "loose" and k != w.base]
     unstable = sum(1 for m in rec["checks"] if m["check"] == "hold" and m["level"] == "warn")
+    if st.get("rigid") and loose:
+        loose, unstable = loose[:1], min(unstable, 1)
     if loose:
         terms.append((f"{len(loose)} part(s) not fixed", COST["loose"] * len(loose) + (COST["loose_unstable"] - COST["loose"]) * unstable))
     if st["turned"]:
@@ -338,10 +351,14 @@ def plan_forward(w: World, lookahead: bool = True, log=print) -> dict:
     return result
 
 
-def _score(r: dict) -> tuple:
+def _score(r: dict, size: float = 0.0) -> tuple:
+    """Rank whole plans (for the choice of base): complete first, then most parts placed, fewest
+    errors and warnings, lowest cost. A bigger base is worth up to 20 of cost: the base is what
+    the work stands on, and a spacer that happens to give a cheap order is not one."""
     p, s = r["planner"], r["summary"]
-    total = sum(c["cost"] for c in r["choices"])
-    return (not p["complete"], s["error_steps"], s["warn_steps"], total)
+    total = sum(c["cost"] for c in r["choices"]) - 20.0 * size
+    placed = sum(1 + len(st.get("with", [])) for st in r["steps"])
+    return (not p["complete"], -placed if not p["complete"] else 0, s["error_steps"], s["warn_steps"], total)
 
 
 def choose_base(step: str, config: dict, tol: float, w: World, lookahead: bool = True, n: int = 5):
@@ -352,6 +369,7 @@ def choose_base(step: str, config: dict, tol: float, w: World, lookahead: bool =
     cands = sorted((k for k in w.solid if k not in w.child_of and k not in w.belts),
                    key=lambda k: (-degree(k), -w.items[k].volume))[:n]
     best = None
+    vmax = max(w.items[j].volume for j in w.solid)
     for k in cands:
         wk = load_world(step, dict(config, base=w.ids[k]), tol)
         print(f"base candidate {short(w.ids[k])} ({degree(k)} parts touching):")
@@ -361,9 +379,11 @@ def choose_base(step: str, config: dict, tol: float, w: World, lookahead: bool =
               f"{r['summary']['error_steps']} with errors, {r['summary']['warn_steps']} with warnings, "
               f"cost {sum(c['cost'] for c in r['choices']):+.1f}")
         r["planner"]["base_candidates"] = r["planner"].get("base_candidates", [])
-        if best is None or _score(r) < _score(best[1]):
+        r["_size"] = w.items[k].volume / vmax
+        if best is None or _score(r, r["_size"]) < _score(best[1], best[1]["_size"]):
             best = (wk, r)
     wk, r = best
+    r.pop("_size", None)
     r["planner"]["base_chosen"] = wk.ids[wk.base]
     r["planner"]["base_candidates"] = [wk.ids[k] for k in cands]
     print(f"base {short(wk.ids[wk.base])} chosen")

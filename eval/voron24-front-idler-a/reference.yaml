@@ -1,0 +1,22 @@
+# Reference order for the Voron 2.4 front idler A (reference_models/voron24-front-idler-a, cut from the
+# Voron 2.4r2 assembly STEP). From the official Voron 2.4r2 assembly manual, "A Idler", pp. 64-67:
+# the bearing stack goes onto the bottom part over an assembly-aid bolt, the top part goes over it,
+# then the aid bolt comes out and the tension arm slides in between them, then the M5x40 goes through
+# and the M3x40 tension screw with its washer goes into the insert of the tension arm.
+# Written 13 Dec 2026 by Claude from the manual pictures; not yet checked by a person.
+stages:
+  - id: base
+    items: ["*/Front Idler A Bottom:1"]
+    after: []
+  - id: bearings
+    note: F695 stack (with M5 shims) on the assembly-aid bolt
+    items: ["*/F695 ZZ (15):1", "*/F695 ZZ (16):1"]
+    after: [base]
+  - id: top
+    items: ["*/Front Idler A Top:1"]
+    after: [bearings]
+  - id: tension_arm
+    note: slides in after the aid bolt is removed; its heat-set insert is put in beforehand (p. 64)
+    items: ["*/Tensioner A:1/=>[[]0:1:1:328]", "*/Tensioner A:1/M3 Threaded Insert (15):1"]
+    after: [top]
+# Not ordered by these pages: Z Belt Clamp Upper (3) (fitted with the Z belts later in the build).

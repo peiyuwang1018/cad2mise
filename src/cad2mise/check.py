@@ -50,7 +50,7 @@ from .semantics import Item, build_items
 from .step_io import read_step
 
 SCHEMA = "cad2mise/check"
-VERSION = "0.2-m3.5"
+VERSION = "0.2-m3.6"
 ANGLE_OK = np.radians(15)          # a free direction this close to the preferred one counts as it
 RIGID = {"threaded", "press", "bonded"}
 MOTION = {"revolute", "prismatic"}
@@ -306,23 +306,47 @@ class World:
         return out
 
     def belt_way(self, k: int, S: set[int]) -> tuple[np.ndarray | None, list[int]]:
-        """A belt is slipped over the ends of its pulleys along their axis, from one side or the
-        other. Being flexible, it can be laid into a channel of the housing before the pulleys go
-        in, so housing walls do not stop it; what does is a part closing a pulley's end (a flange,
-        a cover screwed onto the pulley, a retainer). Returns the free side (or None) and what
-        blocks the better side."""
+        """A belt is a flexible loop: it is laid round its pulleys one by one, each time slipped over
+        that pulley's end along its axis, from either side. So every pulley already in place needs
+        one open end. What
+        turns with a pulley or carries it (a shaft, bearings: parts on its axis clearly smaller
+        than it) does not close an end, nor do the other pulleys; a flange or cover on its axis, a
+        housing round it, or a plate across its end does. Returns the side the first pulley is
+        reached from (or None) and what closes the worst pulley."""
         a = self.belt_axis[k]
-        skip = set(self.belts[k])
-        ends = {j for p in skip for j in self.touch[p]}
-        others = [j for j in S if j in ends and j not in skip and self.items[j].kind != "fastener"]
-        best = None
-        for d in (a, -a):
-            bl = self.blockers(k, others, d)
-            if not bl:
-                return d, []
-            if best is None or len(bl) < len(best):
-                best = bl
-        return None, best
+        pulleys = list(self.belts[k])
+        first, worst = None, []
+        # a pulley not in yet is no constraint: the belt goes round it on the bench, or the pulley goes
+        # in through the loop
+        for p in [q for q in pulleys if q in S]:
+            mp = self.items[p].mesh
+            c = mp.centroid
+            r_p = float(np.linalg.norm((mp.vertices - c) - np.outer((mp.vertices - c) @ a, a), axis=1).max())
+            others = []
+            for j in S:
+                if j in pulleys or self.items[j].kind == "fastener":
+                    continue
+                v = self.items[j].mesh.vertices - c
+                r_j = float(np.linalg.norm(v - np.outer(v @ a, a), axis=1).max())
+                coax = any(abs(abs(float(cy.axis @ a) / np.linalg.norm(cy.axis)) - 1) < 1e-3
+                           and np.linalg.norm((cy.point - c) - ((cy.point - c) @ a) * a) < 0.5
+                           for part in self.items[j].parts for cy in part.cylinders)
+                if coax and r_j < r_p - 1.0:      # clearly smaller: the belt stretches over it
+                    continue
+                others.append(j)
+            sides = []
+            for d in (a, -a):
+                bl = self.blockers(p, others, d)
+                if not bl:
+                    sides.append(d)
+                    break
+                if not worst or len(bl) < len(worst):
+                    worst = bl
+            if not sides:
+                return None, worst
+            if first is None:
+                first = sides[0]
+        return first, []
 
     def _clashes(self) -> set:
         """Pairs of screws that overlap each other in the CAD (any real overlap: two screws cannot
@@ -464,8 +488,10 @@ class World:
     def blockers(self, k: int, others, d: np.ndarray, cfg: dict | None = None) -> list[int]:
         skip = self._embed_skip(k, d)
         clash = getattr(self, "clashes", set())
+        belts = getattr(self, "belts", {})
+        # a belt in place is a slack loop: it is pushed aside, it does not stop a part
         return [j for j in others if j != k and j != skip and frozenset((k, j)) not in clash
-                and self.blocked(k, j, d, cfg)]
+                and j not in belts and self.blocked(k, j, d, cfg)]
 
     def _embed_skip(self, k: int, d: np.ndarray) -> int | None:
         """The host of an embedded part, when d is the part's own axis (or it has none)."""
@@ -687,8 +713,9 @@ def check_insert_rigid(w: World, group: list[int], S: set[int], up: np.ndarray |
             if all(_angle(d, e) > np.radians(3) for e in dirs):
                 dirs.append(d)
     free = []
+    rigid = [m for m in group if m not in w.belts]      # a belt hung on the assembly hangs loose
     for d in dirs:
-        if not any(w.blocked(m, j, d) for m in group for j in S if j not in group):
+        if not any(w.blocked(m, j, d) for m in rigid for j in S if j not in group and j not in w.belts):
             free.append(d)
     if not free:
         return _msg("error", "insert", f"组件（{names}）整体放不进去：每个直线方向都被挡住",
@@ -755,16 +782,15 @@ def check_insert(w: World, k: int, S: set[int], up: np.ndarray | None, cfg: dict
         return _msg("error", "insert", f"{L} 压入或热熔在 {h} 里，要和 {h} 一起（先在台面上装进 {h}）",
                     f"{L} is pressed or heat-set into {h}: it goes in with {h}, prepared on the bench"), None
     if k in w.belts:
-        missing = [j for j in w.belts[k] if j not in S]
         names = ", ".join(short(w.ids[j]) for j in w.belts[k])
-        if missing:
-            return _msg("error", "insert", f"{L} 是同步带，要等 {names} 都装好再套上",
-                        f"{L} is a belt: it goes on once {names} are all in place"), None
+        if not any(j in S for j in w.belts[k]):
+            return _msg("error", "insert", f"{L} 是同步带，至少要有一个带轮（{names}）在位才能挂上",
+                        f"{L} is a belt: it needs at least one of its pulleys ({names}) in place to hang on"), None
         d, bl = w.belt_way(k, S)
         if d is None:
             bn = ", ".join(sorted({short(w.ids[j]) for j in bl}, key=natural))
-            return _msg("error", "insert", f"{L} 是同步带，要沿带轮轴线从一侧套上去，可两侧都被 {bn} 挡住了",
-                        f"{L} is a belt: it slips on along the pulley axis, but both sides are closed by {bn}"), None
+            return _msg("error", "insert", f"{L} 是同步带，要沿轴线套过每个带轮的一端，可有一个带轮两端都被 {bn} 封住了",
+                        f"{L} is a belt: it slips over one end of each pulley along its axis, but a pulley has both ends closed by {bn}"), None
         return _msg("ok", "insert", f"同步带，从 {dir_label(d)} 一侧套到 {names} 上",
                     f"belt, slipped over {names} from the {dir_label(d)} side", belt=True), d
     dirs = w.directions(k)
@@ -1174,7 +1200,8 @@ def check_fastener_insert(w: World, f: int, state: set[int], cfg: dict) -> dict 
     it = w.items[f]
     a, _ = w.fastener_axis[f]
     skip = set(w.needs.get(f, ()))
-    others = [j for j in state if j not in skip and j != f and frozenset((f, j)) not in w.clashes]
+    others = [j for j in state if j not in skip and j != f and frozenset((f, j)) not in w.clashes
+              and j not in w.belts]
     # out of its hole a fastener is free in the hand: only the stretch along the axis matters
     reach = float(it.fastener.length or 0) + 5.0 if it.fastener.type == "screw" else 5.0
     if not any(w.blocked_short(f, j, a, reach, cfg) for j in others):
@@ -1221,15 +1248,33 @@ def _stuck_after(w: World, r: int, before: set[int], after: set[int]) -> bool:
         return False
     if r in w.belts:
         # flexible: only the ends of the pulleys matter; once both are closed it cannot go on
-        return w.belt_way(r, before)[0] is not None and w.belt_way(r, after)[0] is None
+        ok_before = w.belt_way(r, before)[0] is not None or not any(q in before for q in w.belts[r])
+        ok_after = w.belt_way(r, after)[0] is not None or not any(q in after for q in w.belts[r])
+        return ok_before and not ok_after
     grp = w.shaft_group_of(r)
-    if grp and not any(m in after for m in grp):
-        # it may come as part of a shaft assembly: judge the assembly as one piece
-        def rigid_ok(state):
-            dirs = [d for m in grp for d in w.directions(m)]
-            return any(not any(w.blocked(m, j, d) for m in grp for j in state if j not in grp) for d in dirs)
-        if rigid_ok(after):
-            return False
+    if grp:
+        # it comes with what is left of its shaft assembly (a shaft and the pulleys and bearings on it
+        # are built on the bench): judge what is left as one piece. Once part of the assembly is in,
+        # the rest still has to fit round it, so a bearing laid in its seat alone can shut out the
+        # shaft with its pulleys
+        def rigid_ok(state, rest):
+            dirs = [d for m in rest for d in w.directions(m)]
+            return any(not any(w.blocked(m, j, d) for m in rest for j in state if j not in rest and j not in w.belts)
+                       for d in dirs)
+        rest_a = [m for m in grp if m not in after]
+        rest_b = [m for m in grp if m not in before]
+        # only a real shaft assembly (bought bearings or pulleys on a shaft); a link on its pin goes
+        # in first and the pin after it
+        real = not any(w.role(m) == "pin" or (w.items[m].shape is not None and w.items[m].shape.kind in ("pin", "shoulder"))
+                       for m in grp) and any(w.items[m].kind in ("purchased", "unit") for m in grp)
+        # and only where shims sit between its parts: then they go on the shaft one after another, on
+        # the bench. Without shims a pulley may go onto a shaft that is already through a plate
+        shims = [f for f in w.needs if w.items[f].fastener.type == "washer"
+                 and len(set(w.needs[f]) & set(grp)) >= 2]
+        if len(rest_a) > 1 and rigid_ok(after, rest_a):
+            return False        # what is left of the assembly can still go in as one piece
+        if real and shims and len(rest_a) > 1 and rigid_ok(before, rest_b):
+            return True
     pref = w.preferred.get(r)
     d = pref[0] if pref is not None else None
     # quick exit: nothing new blocks r along its preferred direction (or at all)
@@ -1443,6 +1488,15 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
             if all(np.linalg.norm(np.maximum(0, np.maximum(w.analyzer.bounds[j][0] - head, head - w.analyzer.bounds[j][1])))
                    > KEY_EASY + 15.0 for j in new):
                 continue  # nothing new near this fastener: its access cannot have changed
+            if w.items[f].fastener.type == "washer":
+                # a shim between parts on a shaft: once nothing lets it in, the order is dead
+                before = check_fastener_insert(w, f, S - {f}, {})
+                if before is None or before["level"] != "error":
+                    after = check_fastener_insert(w, f, S3 - {f}, {})
+                    if after is not None and after["level"] == "error":
+                        bad_tool_seen.add(f)
+                        bad_tool.append(f)
+                continue
             if (w.items[f].fastener.type == "nut" and not _nut_trap_of(w, f)
                     and nut_axial_free(w, f, S) and not nut_axial_free(w, f, S3)):
                 degraded.append(f)      # the nut now has to be pushed in from the side
@@ -1460,7 +1514,7 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
         if bad_tool:
             names = sorted({w.items[f].label for f in bad_tool})
             msgs.append(_msg("error", "lookahead",
-                             f"装上 {w.items[k].label} 之后，工具够不到后面的 {len(bad_tool)} 个紧固件（{'; '.join(names)}）",
+                             f"装上 {w.items[k].label} 之后，后面的 {len(bad_tool)} 个紧固件或垫片就够不到、放不进了（{'; '.join(names)}）",
                              f"once {w.items[k].label} is in, the tool can no longer reach {len(bad_tool)} later "
                              f"fastener(s) ({'; '.join(names)})", fasteners=[w.ids[f] for f in bad_tool]))
     new_state = state.copy()
@@ -1477,7 +1531,8 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
                       "direction": [round(float(x), 4) for x in d] if d is not None else None,
                       **({"moved": ins.get("data", {}).get("moved", [])} if cfg else {}),
                       "checks": msgs})
-    record["_stats"] = {"turned": turned, "grades": grades_cost, "status": {m: status.get(m, "loose") for m in group}, "fasteners": len(fs), "moved": bool(cfg), "degraded": [w.ids[f] for f in degraded]}
+    record["_stats"] = {"turned": turned, "grades": grades_cost, "status": {m: status.get(m, "loose") for m in group}, "fasteners": len(fs), "moved": bool(cfg), "degraded": [w.ids[f] for f in degraded],
+                          "rigid": bool(st.get("rigid") and len(st["items"]) > 1)}
     return record, new_state
 
 

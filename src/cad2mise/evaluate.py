@@ -11,6 +11,10 @@ floating steps     steps after which the fitted parts do not form one connected 
 directions         items whose removal direction differs from the reference by more than 15°
 fasteners per step the largest number of fasteners fitted in one step
 Items not named in any stage, and fasteners, are not scored for order.
+
+A stage marked `last_only: true` constrains only whichever of its items is placed last: two plates
+with bearing stacks between them can be assembled from either plate (a manual's "upside-down
+assembly" is a convenience), but the stacks must be in before the second plate closes them.
 """
 from __future__ import annotations
 
@@ -71,8 +75,13 @@ def evaluate(plan: dict, reference: dict) -> dict:
     # order
     pairs, violations = 0, []
     scored = [i for i in stage_of if i in step_of]
+    last_step = {}
+    for i in scored:
+        last_step[stage_of[i]] = max(last_step.get(stage_of[i], 0), step_of[i])
     for x in scored:
         for y in scored:
+            if stages[stage_of[y]].get("last_only") and step_of[y] < last_step[stage_of[y]]:
+                continue        # not the member that closes the stage
             if stage_of[x] in before[stage_of[y]]:
                 pairs += 1
                 if step_of[y] < step_of[x]:
