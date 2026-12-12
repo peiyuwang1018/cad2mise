@@ -964,10 +964,10 @@
     },
     {
      "check": "hold",
-     "level": "warn",
+     "level": "info",
      "text": {
-      "zh": "还没有固定，也放不稳，需要扶住",
-      "en": "not fixed and does not rest: needs holding"
+      "zh": "还没有固定，工件 (-0.58, 0.00, 0.82) 朝上时能放稳",
+      "en": "not fixed yet; rests with (-0.58, 0.00, 0.82) up"
      }
     },
     {
@@ -1855,7 +1855,7 @@
    "tool": 2
   },
   "warnings": {
-   "hold": 13,
+   "hold": 12,
    "fastener": 2
   },
   "turns": 8,
