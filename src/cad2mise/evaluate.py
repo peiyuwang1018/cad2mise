@@ -10,7 +10,12 @@ order violations   pairs (x, y) with x's stage before y's stage in the reference
 floating steps     steps after which the fitted parts do not form one connected piece
 directions         items whose removal direction differs from the reference by more than 15°
 fasteners per step the largest number of fasteners fitted in one step
-Items not named in any stage, and fasteners, are not scored for order.
+fasteners          every fastener of the product fitted exactly once (missing, repeated), and none
+                   fitted before a part it fastens (needs the plan's 'fastens' lists)
+Items not named in any stage, and fasteners, are not scored for order. Order violations are also
+split into direct ones (the two stages are linked directly in the reference) and those that follow
+through the transitive closure: one part fitted early can break many pairs. Pairs fitted in the
+same step are counted apart: the order inside a step is not scored.
 
 A stage marked `last_only: true` constrains only whichever of its items is placed last: two plates
 with bearing stacks between them can be assembled from either plate (a manual's "upside-down
@@ -57,12 +62,15 @@ def _closure(stages: dict[str, dict]) -> dict[str, set[str]]:
 
 def evaluate(plan: dict, reference: dict) -> dict:
     items = {it["id"]: it for it in plan["items"]}
-    step_of = {}
+    step_of, pos_of = {}, {}
+    fastener_count: dict[str, int] = {}
     for st in plan["steps"]:
-        for x in [st["item"], *st.get("with", [])]:
+        for p, x in enumerate([st["item"], *st.get("with", [])]):
             step_of[x] = st["index"]
+            pos_of[x] = p                 # order within the step, as listed
         for f in st["fasteners"]:
             step_of[f] = st["index"]
+            fastener_count[f] = fastener_count.get(f, 0) + 1
     stages = {s["id"]: s for s in reference["stages"]}
     stage_of = {}
     for sid, s in stages.items():
@@ -73,7 +81,8 @@ def evaluate(plan: dict, reference: dict) -> dict:
     before = _closure(stages)
 
     # order
-    pairs, violations = 0, []
+    pairs, violations, direct = 0, [], 0
+    same_step, same_step_reversed = 0, 0
     scored = [i for i in stage_of if i in step_of]
     last_step = {}
     for i in scored:
@@ -86,6 +95,12 @@ def evaluate(plan: dict, reference: dict) -> dict:
                 pairs += 1
                 if step_of[y] < step_of[x]:
                     violations.append((x, y))
+                    if stage_of[x] in stages[stage_of[y]].get("after", []):
+                        direct += 1       # broken directly; the rest follow through the closure
+                elif step_of[y] == step_of[x]:
+                    same_step += 1        # fitted in one step: the order inside it is not scored
+                    if pos_of.get(y, 0) < pos_of.get(x, 0):
+                        same_step_reversed += 1
     # floating: after each step the fitted non-fastener items must be one connected piece
     solid = {i for i, it in items.items() if it["kind"] != "fastener"}
     touches = {i: set(it.get("touches", [])) for i, it in items.items()}
@@ -128,14 +143,28 @@ def evaluate(plan: dict, reference: dict) -> dict:
             if angle > 15:
                 wrong.append({"item": iid, "expected": s["removal"], "got": items[iid]["removal_direction"], "angle": round(angle, 1)})
     per_step = sorted(((len(st["fasteners"]), st["index"]) for st in plan["steps"]), reverse=True)
+    # fasteners: every fastener in the product fitted exactly once, and not before a part it touches
+    fasteners = sorted(i for i, it in items.items() if it["kind"] == "fastener")
+    missing = [f for f in fasteners if f not in fastener_count]
+    repeated = [f for f, c in fastener_count.items() if c > 1]
+    # what a fastener fastens is in the plan from v0.2-m3.7 on ("fastens"); older plans only have
+    # contacts, which include parts a screw head merely touches, so they are not scored
+    has_fastens = all("fastens" in items[f] for f in fasteners) if fasteners else False
+    early = [{"fastener": f, "before": sorted(j for j in items[f]["fastens"] if step_of.get(j, 0) > step_of[f])}
+             for f in fasteners if has_fastens and f in step_of
+             and any(step_of.get(j, 0) > step_of[f] for j in items[f]["fastens"])] if has_fastens else None
     return {
         "steps": len(plan["steps"]),
         "order": {"pairs": pairs, "violations": len(violations),
                   "rate": round(len(violations) / pairs, 3) if pairs else 0.0,
+                  "direct": direct, "transitive": len(violations) - direct,
+                  "same_step_pairs": same_step, "same_step_listed_reversed": same_step_reversed,
                   "examples": [{"before": a, "after": b} for a, b in violations[:12]]},
         "floating": {"count": len(floating), "steps": floating},
         "directions": {"checked": checked, "wrong": len(wrong), "items": wrong},
         "fasteners_per_step": {"max": per_step[0][0] if per_step else 0, "step": per_step[0][1] if per_step else None},
+        "fasteners": {"total": len(fasteners), "missing": missing, "repeated": repeated,
+                      "before_their_parts": early},
         "unscored": sorted(i for i in solid if i not in stage_of),
     }
 
@@ -161,7 +190,13 @@ def short(iid: str) -> str:
 def report(r: dict) -> str:
     o, f, d = r["order"], r["floating"], r["directions"]
     lines = [f"steps                 {r['steps']}",
-             f"order violations      {o['violations']} of {o['pairs']} pairs ({100 * o['rate']:.1f} %)",
+             f"order violations      {o['violations']} of {o['pairs']} pairs ({100 * o['rate']:.1f} %): "
+             f"{o['direct']} direct, {o['transitive']} through the closure",
+             f"same-step pairs       {o['same_step_pairs']} not scored ({o['same_step_listed_reversed']} listed in reverse)",
+             f"fasteners             {r['fasteners']['total']}: {len(r['fasteners']['missing'])} missing, "
+             f"{len(r['fasteners']['repeated'])} repeated, "
+             + (f"{len(r['fasteners']['before_their_parts'])} before a part they fasten"
+                if r['fasteners']['before_their_parts'] is not None else "order not scored (plan has no 'fastens')"),
              f"floating steps        {f['count']}" + (f"  (steps {', '.join(str(s['step']) for s in f['steps'])})" if f["count"] else ""),
              f"wrong directions      {d['wrong']} of {d['checked']} checked",
              f"fasteners in one step {r['fasteners_per_step']['max']} (step {r['fasteners_per_step']['step']})"]

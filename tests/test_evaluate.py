@@ -26,3 +26,18 @@ def test_floating_and_wrong_order():
     assert r["order"]["violations"] == 1                       # b before a
     assert [s["step"] for s in r["floating"]["steps"]] == [2]  # b touches nothing fitted yet
     assert r["directions"]["wrong"] == 1
+
+
+def test_direct_transitive_and_fasteners():
+    """b fitted before base breaks base->a? no; it breaks a->b (direct) and base->b (through the
+    closure). A screw missing from the steps, or fitted before the part it fastens, is reported."""
+    p = plan(["b", "base", "a"], {"base": ["a"], "a": ["base", "b"], "b": ["a"]})
+    r = evaluate(p, REFERENCE)
+    assert r["order"]["violations"] == 2 and r["order"]["direct"] == 1 and r["order"]["transitive"] == 1
+    p = plan(["base", "a", "b"], {"base": ["a"], "a": ["base", "b"], "b": ["a"]})
+    p["items"] += [{"id": "s1", "kind": "fastener", "touches": ["a", "b"], "fastens": ["a", "b"]},
+                   {"id": "s2", "kind": "fastener", "touches": ["a"], "fastens": ["a"]}]
+    p["steps"][1]["fasteners"] = ["s1"]                       # s1 with a, but it also fastens b (step 3)
+    r = evaluate(p, REFERENCE)
+    assert r["fasteners"]["missing"] == ["s2"]
+    assert [e["fastener"] for e in r["fasteners"]["before_their_parts"]] == ["s1"]

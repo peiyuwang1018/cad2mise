@@ -1700,6 +1700,7 @@ def plan_from_check(w: World, result: dict, base_plan: dict | None, source: str)
              "touches": sorted(w.ids[j] for j in w.touch[k])}
         if it.fastener:
             e["fastener"] = it.fastener.to_dict()
+            e["fastens"] = sorted(w.ids[j] for j in w.needs.get(k, ()))
             e["removal_direction"] = [round(float(x), 4) for x in w.fastener_axis.get(k, (np.array([0, 0, 1.0]), None))[0]]
         elif it.id in dirs:
             e["removal_direction"] = dirs[it.id]
