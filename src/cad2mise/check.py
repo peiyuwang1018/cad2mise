@@ -46,11 +46,11 @@ import trimesh
 
 from .blocking import BlockingAnalyzer, candidate_directions, screw_axis
 from .relations import analyse, annotate, contact_freedom, is_cylindrical, screw_chain
-from .semantics import Item, build_items
+from .semantics import Item, build_items, reconcile_size
 from .step_io import read_step
 
 SCHEMA = "cad2mise/check"
-VERSION = "0.2-m3.6"
+VERSION = "0.2-m3.7"
 ANGLE_OK = np.radians(15)          # a free direction this close to the preferred one counts as it
 RIGID = {"threaded", "press", "bonded"}
 MOTION = {"revolute", "prismatic"}
@@ -167,6 +167,9 @@ class World:
                   or self.role(j) == "pin"]
             for j in on:
                 self.nuts_on[j].append(k)
+                # a nut and the screw it sits on share a thread: one more piece of size evidence
+                if (it.fastener.type == "nut" and items[j].kind == "fastener" and items[j].fastener.thread):
+                    reconcile_size(it.fastener, f"on {items[j].label}", [items[j].fastener.thread])
             self.needs[k] = set(on) | {j for j in touch[k] if items[j].kind != "fastener"}
             carrier = on[0] if on else None
             if carrier is not None:

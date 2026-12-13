@@ -45,9 +45,29 @@ class FastenerInfo:
     standard: str | None         # e.g. "ISO 4762"
     tool: str | None             # e.g. "hex key 2.5 mm"
     source: str = "name"         # shape | name: what recognised it as a fastener
+    size_evidence: list | None = None   # [(what, [sizes it allows])]: shape, name, mating fastener
+    size_uncertain: bool | None = None  # the evidence does not agree on one size
 
     def to_dict(self) -> dict:
         return {k: v for k, v in self.__dict__.items() if v is not None}
+
+
+def reconcile_size(info: FastenerInfo, what: str, sizes: list[float]) -> None:
+    """Add a piece of size evidence (the part name, the screw a nut sits on) to a fastener. If the
+    evidence so far allows several sizes and this one picks one of them, take it; if it contradicts
+    the chosen size, keep the size from the shape and mark it uncertain."""
+    if any(w == what for w, _ in (info.size_evidence or [])):
+        return
+    info.size_evidence = (info.size_evidence or []) + [[what, list(sizes)]]
+    allowed = [set(s) for _, s in info.size_evidence if s]
+    common = set.intersection(*allowed) if allowed else set()
+    if info.thread in common and len(common) == 1:
+        info.size_uncertain = None
+    elif len(common) == 1:
+        info.thread = next(iter(common))
+        info.size_uncertain = None
+    elif info.thread not in sizes:
+        info.size_uncertain = True
 
 
 @dataclass
@@ -217,6 +237,11 @@ def classify_part(p: Part) -> Item:
         if tool is None and shape.kind == "screw" and by_name:
             tool = by_name.tool
         info = FastenerInfo(shape.kind, shape.thread, length if shape.kind == "screw" else None, std, tool, "shape")
+        if shape.size_evidence:
+            info.size_evidence = [list(e) for e in shape.size_evidence]
+            info.size_uncertain = shape.size_uncertain or None
+        if by_name and by_name.thread:
+            reconcile_size(info, f"name {p.name!r}", [by_name.thread])
         return Item(p.id, [p], "fastener", info, shape=shape)
     if shape is not None and shape.kind in ("shoulder", "pin"):
         return Item(p.id, [p], "purchased", shape=shape)

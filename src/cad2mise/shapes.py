@@ -12,7 +12,7 @@ also the answer for anything unusual (a model with no B-rep faces, a bearing of 
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -22,6 +22,9 @@ THREADS = [1.6, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0]
 # width across flats of hexagon nuts (ISO 4032 / DIN 934, both series where they differ)
 NUT_FLATS = {1.6: [3.2], 2.0: [4.0], 2.5: [5.0], 3.0: [5.5], 4.0: [7.0], 5.0: [8.0], 6.0: [10.0],
              8.0: [13.0], 10.0: [16.0, 17.0], 12.0: [18.0, 19.0], 16.0: [24.0]}
+# coarse pitch, for the minor diameter D1 = d - 1.0825 p of an internal thread drawn cut
+PITCH = {1.6: 0.35, 2.0: 0.4, 2.5: 0.45, 3.0: 0.5, 4.0: 0.7, 5.0: 0.8, 6.0: 1.0, 8.0: 1.25, 10.0: 1.5,
+         12.0: 1.75, 16.0: 2.0}
 ANG = np.radians(2.0)
 
 
@@ -35,6 +38,9 @@ class Shape:
     drive: str | None            # "hex socket 2.5", "hex 5.5" (outer, for a wrench), or None
     standard: str | None         # best guess from the head shape
     note: str = ""
+    # the sizes each piece of evidence allows: [(what, [sizes])]; uncertain when they do not agree
+    size_evidence: list = field(default_factory=list)
+    size_uncertain: bool = False
 
     @property
     def tool(self) -> str | None:
@@ -97,6 +103,26 @@ def _merge_cylinders(cyls: list[Surface], a: np.ndarray, p0: np.ndarray) -> list
         else:
             out.append(Surface("cylinder", a.copy(), p0.copy(), c.radius, c.convex, c.area, (lo, hi), c.centroid))
     return out
+
+
+def nut_size(s_flat: float, hole: float) -> tuple[float, list, bool]:
+    """Thread size of a nut from its width across flats and its hole. The hole may be drawn at the
+    nominal diameter or at the minor diameter of the thread (an M3 nut's hole is often Ø2.46, which is
+    also within 2 % of M2.5), so the hole alone is ambiguous; the width across flats is a standard
+    size per thread. Take the size both allow; if they disagree, follow the flats and say so."""
+    by_flats = [d for d in THREADS if min(abs(s_flat - f) for f in NUT_FLATS[d]) <= 0.06 * s_flat]
+    nominal = [d for d in THREADS if abs(hole - d) <= 0.05 * d]
+    minor = [d for d in THREADS if abs(hole - (d - 1.0825 * PITCH[d])) <= 0.05 * d and d not in nominal]
+    by_hole = nominal + minor            # a hole at the nominal size first: that is how most CAD draws it
+    evidence = [(f"across flats {s_flat:.2f} mm", by_flats), (f"hole Ø{hole:.2f} (nominal or minor diameter)", by_hole)]
+    both = [d for d in by_flats if d in by_hole]
+    if both:
+        return both[0], evidence, len(both) > 1
+    if by_flats:
+        return by_flats[0], evidence, bool(by_hole)
+    if by_hole:
+        return by_hole[0], evidence, len(by_hole) > 1
+    return _thread_from_shank(hole), evidence, True
 
 
 def _thread_from_shank(dia: float) -> float:
@@ -203,13 +229,10 @@ def recognise(part: Part) -> Shape | None:
         s_flat = 2 * outer_hex
         r_hole = min(h.radius for h in through)
         if L <= 1.3 * s_flat and r_hole < outer_hex:
-            # a hole drawn at the nominal size gives the thread directly; otherwise the width across flats
-            nominal = [d for d in THREADS if abs(2 * r_hole - d) <= 0.05 * d]
-            thread = nominal[0] if nominal else min(NUT_FLATS, key=lambda d: min(abs(s_flat - f) for f in NUT_FLATS[d]))
-            if not nominal and min(abs(s_flat - f) for f in NUT_FLATS[thread]) > 0.12 * s_flat:
-                thread = _thread_from_shank(2 * r_hole)
+            thread, evidence, uncertain = nut_size(s_flat, 2 * r_hole)
             return Shape("nut", a, thread, None, None, f"hex {s_flat:.3g}", None,
-                         f"across flats {s_flat:.2f} mm, hole Ø{2 * r_hole:.2f}, height {L:.2f}")
+                         f"across flats {s_flat:.2f} mm, hole Ø{2 * r_hole:.2f}, height {L:.2f}",
+                         evidence, uncertain)
     # washer: a thin ring with a hole through
     outer = [s for s in shafts if abs(s.radius - R) < 0.05 * R]
     if through and outer and not outer_hex:

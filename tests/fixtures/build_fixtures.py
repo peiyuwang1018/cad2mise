@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import cadquery as cq
+import numpy as np
 
 
 def screw(d, length, head_d, head_h):
@@ -142,8 +143,26 @@ def slide():
     return a
 
 
+def nuts():
+    """Three M3 nuts on M3 screws through a plate. Hexagons are 5.5 mm across flats (ISO 4032 M3).
+    "ISO 7040 - M3:1" has its hole at the minor diameter, Ø2.46, which is also within 2 % of M2.5;
+    "nut a" is unnamed with the same geometry; "nut b" is unnamed with a Ø2.0 hole that fits neither
+    the flats nor its screw."""
+    plate = cq.Workplane("XY").box(60, 20, 4, centered=(True, True, False))
+    for x in (-20, 0, 20):
+        plate = plate.cut(cq.Workplane("XY").center(x, 0).circle(1.6).extrude(4))
+    a = cq.Assembly(name="nuts")
+    a.add(plate, name="plate")
+    flats = 5.5 / np.cos(np.radians(30))
+    for x, hole, name in ((-20, 2.46, "ISO 7040 - M3:1"), (0, 2.46, "nut a"), (20, 2.0, "nut b")):
+        a.add(screw(3, 8, 5.5, 3).translate((x, 0, 4)), name=f"ISO 4762 - M3 x 8:{int(x) + 30}")
+        nut = cq.Workplane("XY").polygon(6, flats).circle(hole / 2).extrude(2.4).translate((x, 0, -2.4))
+        a.add(nut, name=name)
+    return a
+
+
 FIXTURES = {"housing_example": housing_example, "motor_bracket": motor_bracket, "tool_access": tool_access,
-            "pivot": pivot, "slide": slide}
+            "pivot": pivot, "slide": slide, "nuts": nuts}
 
 
 def build(out_dir):
