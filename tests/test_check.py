@@ -47,3 +47,23 @@ def test_slide_moves(fixtures):
     S = {k for k in w.solid} | set(w.needs)
     cl = w.motion_clusters(S)
     assert len(cl) == 1 and abs(abs(cl[0]["axis"][0]) - 1) < 1e-3   # the plate slides along x
+
+
+def test_three_valued_status(fixtures):
+    """Every check carries a status and the evidence it rests on; preferences are named terms. A
+    tool found blocked only by the sampled screen is 'unknown' (and blocks the planner by default),
+    not 'infeasible'."""
+    from cad2mise.check import _judge
+    w = load_world(str(fixtures["housing_example"]), {})
+    r = check_sequence(w, steps_from_sequence(w, {"sequence": ["*housing", "*bearing", "*end_cap", "*plate"]}))
+    for st in r["steps"]:
+        assert st["status"] in ("feasible", "unknown", "infeasible")
+        for m in st["checks"]:
+            assert m["status"] in ("feasible", "unknown", "infeasible") and m["evidence"]["level"] in ("L0", "L1")
+    assert sum(r["summary"]["feasibility"].values()) == len(r["steps"])
+    m = {"check": "tool", "level": "error", "text": {}, "data": {"no_access": ["x"]}}
+    _judge(m, w)
+    assert m["status"] == "unknown" and m["blocking"]
+    m = {"check": "hold", "level": "warn", "text": {}}
+    _judge(m, w)
+    assert m["status"] == "feasible" and m["prefs"][0]["kind"] == "curable"

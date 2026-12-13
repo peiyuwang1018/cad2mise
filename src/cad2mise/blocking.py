@@ -53,6 +53,7 @@ class BlockingAnalyzer:
         self.meshes = meshes
         self.bounds = [m.bounds for m in meshes]
         rng = np.random.default_rng(seed)
+        self.samples, self.seed = samples, seed
         self.points = []
         for m in meshes:
             pts, fidx = trimesh.sample.sample_surface(m, samples, seed=int(rng.integers(1 << 31)))

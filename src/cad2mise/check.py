@@ -651,6 +651,65 @@ def load_world(step: str, config: dict, contact_tol: float = 0.2, cache_dir: str
 
 # --------------------------------------------------------------------------------------------- checks
 
+# What each check rests on. L0: topology and the relation graph; L1: sampled rays, the stability
+# linear programme, a sampled tool model (fast screening, sensitive to sampling); L2: exact B-rep
+# checks (verify.py); L3: a physical trial. A negative L1 result on tool access is not proof.
+EVIDENCE = {
+    "insert": ("L1", "straight translations along the candidate directions (axes, faces, the preferred "
+                     "direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces"),
+    "connect": ("L0", "contacts and fasteners in the relation graph"),
+    "fastener": ("L1", "fastener path along its axis, or sideways for a nut or washer; rays"),
+    "tool": ("L1", "tool modelled as a clear cylinder or wrench sectors around the axis; rays"),
+    "hold": ("L1", "gravity, friction 0.3, linear programme on sampled contacts"),
+    "lookahead": ("L1", "the same insert and tool checks, repeated for the parts still to come"),
+    "size": ("L0", "shape, part name and mating fastener"),
+}
+
+
+def _judge(m: dict, w: "World") -> None:
+    """Split a check message into feasibility and preference.
+
+    status   feasible | infeasible | unknown. Infeasible: within the stated motions and tools, every
+             candidate was excluded. Unknown: the evidence is not enough to decide (a model problem,
+             a size that does not agree, or a tool found blocked only by the sampled L1 screen).
+    blocking an unknown that the planner treats as a rejection unless told otherwise (it used to be
+             an error): tool access and later-fastener access found impossible at L1.
+    prefs    named preference terms the step incurs; 'curable' ones may get better by waiting (a part
+             that needs holding), 'sunk' ones cannot (blocking only grows)."""
+    data, check, level = m.get("data", {}), m["check"], m["level"]
+    level_ev, method = EVIDENCE.get(check, ("L1", ""))
+    prefs: list[dict] = []
+    status, blocking = "feasible", False
+    if check == "tool":
+        if data.get("no_access"):
+            status, blocking = "unknown", True     # an L1 negative: unverified
+        elif level == "warn" and not m.get("intrinsic"):
+            prefs.append({"term": "tool_limited", "kind": "sunk"})
+        if data.get("model"):
+            status = "unknown"
+    elif check == "lookahead":
+        if data.get("kind") == "tool_or_shim" and not data.get("shims"):
+            status, blocking = "unknown", True
+        elif level == "error":
+            status = "infeasible"
+    elif check == "size":
+        status = "unknown"
+    elif check == "fastener" and data.get("model"):
+        status = "unknown"
+        prefs.append({"term": "model_clash", "kind": "sunk"})
+    elif level == "error":
+        status = "infeasible"
+    elif level == "warn" and not m.get("intrinsic"):
+        prefs.append({"term": f"{check}_warning", "kind": "curable" if check == "hold" else "sunk"})
+    m["status"] = status
+    if blocking:
+        m["blocking"] = True
+    if prefs:
+        m["prefs"] = prefs
+    m["evidence"] = {"level": level_ev, "method": method,
+                     **({"samples": w.analyzer.samples} if level_ev == "L1" and hasattr(w.analyzer, "samples") else {})}
+
+
 def _msg(level: str, check: str, zh: str, en: str, **data) -> dict:
     return {"check": check, "level": level, "text": {"zh": zh, "en": en}, **({"data": data} if data else {})}
 
@@ -1396,7 +1455,8 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
         if (a in fs and b in S3) or (b in fs and a in S3):
             if not (a in S and b in S):
                 msgs.append(_msg("warn", "fastener", f"CAD 里 {w.items[a].label} 和 {w.items[b].label} 相互干涉，请检查模型",
-                                 f"in the CAD, {w.items[a].label} and {w.items[b].label} overlap: check the model"))
+                                 f"in the CAD, {w.items[a].label} and {w.items[b].label} overlap: check the model",
+                                 model=[w.ids[a], w.ids[b]]))
     seen_msg = set()
     placed = set(S2)
     # put the fasteners in an order that works: each one that can go in with what is placed by then,
@@ -1444,7 +1504,17 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
         order = sorted(counts.items(), key=lambda x: GRADE[x[0]])
         msgs.append(_msg({0: "ok", 1: "warn", 2: "error"}[worst], "tool",
                          "工具：" + "，".join(f"{c} 个{GRADE_ZH[g]}" for g, c in order),
-                         "tools: " + ", ".join(f"{c} {g}" for g, c in order), details=details))
+                         "tools: " + ", ".join(f"{c} {g}" for g, c in order), details=details,
+                         no_access=[w.ids[f] for f, t in grades if t["grade"] == "impossible"],
+                         model=[w.ids[f] for f, t in grades if t.get("model")] or None,
+                         blockers={w.ids[f]: [w.ids[j] for j in t.get("blockers", [])] for f, t in grades
+                                   if t["grade"] != "easy"}))
+    uncertain = [f for f in fs if w.items[f].fastener.size_uncertain]
+    if uncertain:
+        names = "; ".join(sorted({w.items[f].label for f in uncertain}))
+        msgs.append(_msg("info", "size", f"规格不确定（形状、名称、配对螺钉不一致）：{names}",
+                         f"size uncertain (shape, name and mating fastener disagree): {names}",
+                         evidence={w.ids[f]: w.items[f].fastener.size_evidence for f in uncertain}))
         if worst == 1 and all(g == "easy" for g in grades_cost):
             msgs[-1]["intrinsic"] = True
     if len(fs) > 12:
@@ -1481,7 +1551,8 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
         if new_stuck:
             names = ", ".join(sorted({short(w.ids[r]) for r in new_stuck}, key=natural))
             msgs.append(_msg("error", "lookahead", f"装上 {w.items[k].label} 之后，{names} 就装不进去了",
-                             f"once {w.items[k].label} is in, {names} can no longer get in"))
+                             f"once {w.items[k].label} is in, {names} can no longer get in",
+                             kind="stuck", parts=[w.ids[r] for r in new_stuck]))
         bad_tool, degraded = [], []
         new = S3 - S
         for f in set(w.needs) - done_f - set(fs):
@@ -1519,7 +1590,11 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
             msgs.append(_msg("error", "lookahead",
                              f"装上 {w.items[k].label} 之后，后面的 {len(bad_tool)} 个紧固件或垫片就够不到、放不进了（{'; '.join(names)}）",
                              f"once {w.items[k].label} is in, the tool can no longer reach {len(bad_tool)} later "
-                             f"fastener(s) ({'; '.join(names)})", fasteners=[w.ids[f] for f in bad_tool]))
+                             f"fastener(s) ({'; '.join(names)})", fasteners=[w.ids[f] for f in bad_tool],
+                             kind="tool_or_shim",
+                             shims=[w.ids[f] for f in bad_tool if w.items[f].fastener.type == "washer"]))
+    for m in msgs:
+        _judge(m, w)
     new_state = state.copy()
     new_state.S, new_state.done_f, new_state.up, new_state.turns = S3, done_f | set(fs), up, turns
     new_state.loose_since, new_state.bad_tool_seen, new_state.n = loose_since, bad_tool_seen, n
@@ -1531,6 +1606,8 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
                       **({"directions": {w.ids[m]: v for m, v in member_dirs.items()}} if len(group) > 1 else {}),
                       **({"subassembly": True} if st.get("rigid") and len(group) > 1 else {}),
                       "fasteners": [w.ids[f] for f in fs], "level": level,
+                      "status": ("infeasible" if any(m["status"] == "infeasible" for m in msgs)
+                                 else "unknown" if any(m["status"] == "unknown" for m in msgs) else "feasible"),
                       "direction": [round(float(x), 4) for x in d] if d is not None else None,
                       **({"moved": ins.get("data", {}).get("moved", [])} if cfg else {}),
                       "checks": msgs})
@@ -1559,6 +1636,7 @@ def summarise(w: World, state: "SeqState", out_steps: list[dict]) -> dict:
         "steps": len(out_steps),
         "error_steps": sum(s["level"] == "error" for s in out_steps),
         "warn_steps": sum(s["level"] == "warn" for s in out_steps),
+        "feasibility": {v: sum(s.get("status") == v for s in out_steps) for v in ("feasible", "unknown", "infeasible")},
         "errors": {}, "warnings": {},
         "turns": state.turns,
         "loose_at_end": [w.ids[k] for k in w.solid if k in S and final.get(k) == "loose"],

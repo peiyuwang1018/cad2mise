@@ -230,12 +230,12 @@ def cost(w: World, rec: dict, prev: list[int], vmax: float, remaining: set[int] 
     terms: list[tuple[str, float]] = []
     held = False
     for m in rec["checks"]:
-        if m["level"] == "warn" and not m.get("intrinsic"):
+        for p in m.get("prefs", ()):       # preferences only: feasibility was decided before
             if st.get("rigid") and m["check"] == "hold":
                 if held:
                     continue        # a sub-assembly built on the bench is one body: one hand holds it
                 held = True
-            terms.append((f"warning: {m['check']}", COST["warn_sunk"] if m["check"] in SUNK else COST["warn"]))
+            terms.append((f"warning: {m['check']}", COST["warn_sunk"] if p["kind"] == "sunk" else COST["warn"]))
     loose = [k for k, s in st["status"].items() if s == "loose" and k != w.base]
     unstable = sum(1 for m in rec["checks"] if m["check"] == "hold" and m["level"] == "warn")
     if st.get("rigid") and loose:
@@ -270,14 +270,22 @@ def cost(w: World, rec: dict, prev: list[int], vmax: float, remaining: set[int] 
     return sum(v for _, v in terms), [f"{name} {v:+.1f}" for name, v in terms]
 
 
+def admissible(rec: dict, allow_unknown: bool = False) -> bool:
+    """A step may be taken unless it is infeasible, or rests on an unknown that blocks: tool access
+    found impossible only by the sampled screen. allow_unknown lets those through (they stay marked)."""
+    if rec["status"] == "infeasible":
+        return False
+    return allow_unknown or not any(m["status"] == "unknown" and m.get("blocking") for m in rec["checks"])
+
+
 def _first_error(rec: dict, lang: str) -> str:
     for m in rec["checks"]:
-        if m["level"] == "error":
+        if m["status"] == "infeasible" or (m["status"] == "unknown" and m.get("blocking")):
             return m["text"][lang]
     return ""
 
 
-def plan_forward(w: World, lookahead: bool = True, log=print) -> dict:
+def plan_forward(w: World, lookahead: bool = True, log=print, allow_unknown: bool = False) -> dict:
     """Forward search with backtracking. Returns the checked result (as check_sequence) plus the
     choices made at every step: chosen group, cost terms, rejected candidates and why."""
     solids = set(w.solid)
@@ -298,7 +306,7 @@ def plan_forward(w: World, lookahead: bool = True, log=print) -> dict:
         for g, rigid in candidates(w, state, remaining):
             rec, new = check_step(w, state, {"items": g, "fasteners": None, "rigid": rigid}, planned, lookahead)
             evaluated += 1
-            if rec["level"] == "error":
+            if not admissible(rec, allow_unknown):
                 rejected.append((g, rec))
                 continue
             c, terms = cost(w, rec, prev, vmax, remaining)
@@ -361,7 +369,7 @@ def _score(r: dict, size: float = 0.0) -> tuple:
     return (not p["complete"], -placed if not p["complete"] else 0, s["error_steps"], s["warn_steps"], total)
 
 
-def choose_base(step: str, config: dict, tol: float, w: World, lookahead: bool = True, n: int = 5):
+def choose_base(step: str, config: dict, tol: float, w: World, lookahead: bool = True, n: int = 5, allow_unknown: bool = False):
     """No base given: try the parts most connected to the rest (then the biggest) as the base and keep
     the plan that is complete with the fewest problems and the lowest cost."""
     def degree(k):
@@ -373,7 +381,7 @@ def choose_base(step: str, config: dict, tol: float, w: World, lookahead: bool =
     for k in cands:
         wk = load_world(step, dict(config, base=w.ids[k]), tol)
         print(f"base candidate {short(w.ids[k])} ({degree(k)} parts touching):")
-        r = plan_forward(wk, lookahead=lookahead, log=lambda *a: None)
+        r = plan_forward(wk, lookahead=lookahead, log=lambda *a: None, allow_unknown=allow_unknown)
         p = r["planner"]
         print(f"  {'complete' if p['complete'] else 'incomplete'}, {len(r['steps'])} steps, "
               f"{r['summary']['error_steps']} with errors, {r['summary']['warn_steps']} with warnings, "
@@ -412,6 +420,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("-o", "--out", required=True, help="output directory")
     ap.add_argument("--lang", default="zh", choices=["zh", "en"])
     ap.add_argument("--no-lookahead", action="store_true")
+    ap.add_argument("--allow-unknown", action="store_true",
+                    help="let steps through whose only problem is an unverified (L1) tool access failure")
     ap.add_argument("--contact-tol", type=float, default=0.2)
     args = ap.parse_args(argv)
     config = _config(args.config)
@@ -420,9 +430,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(w.solid)} parts and units, {len(w.needs)} fasteners")
     if config.get("base"):
         print(f"base {short(w.ids[w.base])} (from the configuration)")
-        r = plan_forward(w, lookahead=not args.no_lookahead)
+        r = plan_forward(w, lookahead=not args.no_lookahead, allow_unknown=args.allow_unknown)
     else:
-        w, r = choose_base(args.step, config, args.contact_tol, w, lookahead=not args.no_lookahead)
+        w, r = choose_base(args.step, config, args.contact_tol, w, lookahead=not args.no_lookahead,
+                           allow_unknown=args.allow_unknown)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     plan = plan_from_check(w, r, None, args.step)
