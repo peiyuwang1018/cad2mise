@@ -1,0 +1,157 @@
+{
+ "case": {
+  "nut": "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:8",
+  "bases": [
+   "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+   "gripper_with_connector:1/Gripper_New:1/Finger_Base:2"
+  ],
+  "after_step": 9,
+  "removal_direction": [
+   -0.0,
+   -1.0,
+   0.0
+  ]
+ },
+ "L1": {
+  "2000": {
+   "axial": {
+    "none": {
+     "free": 20
+    },
+    "Finger_Base:1": {
+     "free": 20
+    },
+    "Finger_Base:2": {
+     "blocked": 20
+    }
+   },
+   "tool": {
+    "none": {
+     "easy (socket)": 20
+    },
+    "Finger_Base:1": {
+     "easy (socket)": 20
+    },
+    "Finger_Base:2": {
+     "limited (open-end wrench, flipped)": 3,
+     "easy (open-end wrench)": 4,
+     "limited (pliers from the side)": 12,
+     "impossible (wrench)": 1
+    }
+   }
+  },
+  "6000": {
+   "axial": {
+    "none": {
+     "free": 20
+    },
+    "Finger_Base:1": {
+     "free": 20
+    },
+    "Finger_Base:2": {
+     "blocked": 20
+    }
+   },
+   "tool": {
+    "none": {
+     "easy (socket)": 20
+    },
+    "Finger_Base:1": {
+     "easy (socket)": 20
+    },
+    "Finger_Base:2": {
+     "impossible (wrench)": 11,
+     "limited (pliers from the side)": 9
+    }
+   }
+  },
+  "12000": {
+   "axial": {
+    "none": {
+     "free": 20
+    },
+    "Finger_Base:1": {
+     "free": 20
+    },
+    "Finger_Base:2": {
+     "blocked": 20
+    }
+   },
+   "tool": {
+    "none": {
+     "easy (socket)": 20
+    },
+    "Finger_Base:1": {
+     "easy (socket)": 20
+    },
+    "Finger_Base:2": {
+     "impossible (wrench)": 19,
+     "limited (pliers from the side)": 1
+    }
+   }
+  }
+ },
+ "L2": {
+  "none": {
+   "sweep": {
+    "status": "feasible",
+    "free_travel_mm": 30.0,
+    "blockers": {}
+   },
+   "socket": {
+    "status": "feasible",
+    "tool": {
+     "kind": "socket",
+     "od": 8.2,
+     "id": 4.0,
+     "len": 40.0,
+     "assumed": true
+    },
+    "blockers_mm3": {}
+   }
+  },
+  "Finger_Base:1": {
+   "sweep": {
+    "status": "feasible",
+    "free_travel_mm": 30.0,
+    "blockers": {}
+   },
+   "socket": {
+    "status": "feasible",
+    "tool": {
+     "kind": "socket",
+     "od": 8.2,
+     "id": 4.0,
+     "len": 40.0,
+     "assumed": true
+    },
+    "blockers_mm3": {}
+   }
+  },
+  "Finger_Base:2": {
+   "sweep": {
+    "status": "infeasible",
+    "free_travel_mm": 4.336,
+    "blockers": {
+     "Finger_Base:2": {
+      "overlap_mm3": 189.115,
+      "free_travel_mm": 4.336
+     }
+    }
+   },
+   "socket": {
+    "status": "infeasible",
+    "tool": {
+     "kind": "socket",
+     "od": 8.2,
+     "id": 4.0,
+     "len": 40.0,
+     "assumed": true
+    },
+    "blockers_mm3": {
+     "Finger_Base:2": 506.888
+    }
+   }
+  }
+ }
+}
