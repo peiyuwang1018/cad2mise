@@ -1,6 +1,6 @@
 {
  "schema": "cad2mise/assembly_plan",
- "version": "0.2-m3.5",
+ "version": "0.2-m3.7",
  "units": "mm",
  "source": {
   "file": "remibot_simplified_with_gripper.step"
@@ -247,8 +247,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:1'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -272,8 +284,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:2'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -297,8 +321,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:3'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -322,8 +358,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:4'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -347,8 +395,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:5'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -372,8 +432,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:6'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -398,8 +470,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:7'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -424,8 +508,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -449,8 +545,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:9'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -474,8 +582,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:10'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -499,8 +619,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:11'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -524,8 +656,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:12'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -549,8 +693,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:13'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -574,8 +730,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:14'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -599,8 +767,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:15'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -624,8 +804,20 @@
     "length": 6.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:16'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -649,8 +841,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:1'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -674,8 +878,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:2'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -699,8 +915,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:3'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:1+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -724,8 +952,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:4'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -749,8 +989,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 1.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:5'",
+      [
+       2.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MGN7R:2+2",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -774,8 +1026,20 @@
     "length": 10.0,
     "standard": "ISO 4762",
     "tool": "hex key 3 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:1'",
+      [
+       4.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     0.0,
     1.0,
@@ -799,8 +1063,20 @@
     "length": 10.0,
     "standard": "ISO 4762",
     "tool": "hex key 3 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:2'",
+      [
+       4.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     0.0,
     1.0,
@@ -824,8 +1100,20 @@
     "length": 10.0,
     "standard": "ISO 4762",
     "tool": "hex key 3 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:3'",
+      [
+       4.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     0.0,
     1.0,
@@ -849,8 +1137,20 @@
     "length": 10.0,
     "standard": "ISO 4762",
     "tool": "hex key 3 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:4'",
+      [
+       4.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/零部件1:1"
+   ],
    "removal_direction": [
     0.0,
     1.0,
@@ -946,8 +1246,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:1'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -971,8 +1283,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:2'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -996,8 +1320,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:3'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1021,8 +1357,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:4'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1047,8 +1395,20 @@
     "length": 20.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1073,8 +1433,20 @@
     "length": 20.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1099,8 +1471,20 @@
     "length": 20.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1125,8 +1509,20 @@
     "length": 20.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1146,11 +1542,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 7040",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:1'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:2"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1170,11 +1597,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 7040",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:2'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:1"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1194,11 +1652,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 7040",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:3'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:4"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1218,11 +1707,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 7040",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:4'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的:3"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1246,8 +1766,20 @@
     "length": 16.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:1'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -1271,8 +1803,20 @@
     "length": 16.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:2'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:2"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -1296,8 +1840,20 @@
     "length": 20.0,
     "standard": "ISO 4762",
     "tool": "hex key 2 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1'",
+      [
+       2.5
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -1321,8 +1877,20 @@
     "length": 20.0,
     "standard": "ISO 4762",
     "tool": "hex key 2 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2'",
+      [
+       2.5
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -1346,8 +1914,20 @@
     "length": 20.0,
     "standard": "ISO 4762",
     "tool": "hex key 2 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:3'",
+      [
+       2.5
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -1371,8 +1951,20 @@
     "length": 20.0,
     "standard": "ISO 4762",
     "tool": "hex key 2 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:4'",
+      [
+       2.5
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Servo:1/=>[0:1:1:15]+1",
+    "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -1442,8 +2034,20 @@
     "length": 10.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1469,8 +2073,20 @@
     "length": 10.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1496,8 +2112,20 @@
     "length": 10.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2"
+   ],
    "removal_direction": [
     -1.0,
     -0.0,
@@ -1523,8 +2151,20 @@
     "length": 10.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2"
+   ],
    "removal_direction": [
     -1.0,
     -0.0,
@@ -1544,11 +2184,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:1'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:4"
+   ],
    "removal_direction": [
     1.0,
     0.0,
@@ -1568,11 +2239,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:2'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:3"
+   ],
    "removal_direction": [
     1.0,
     0.0,
@@ -1592,11 +2294,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:3'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:2"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1616,11 +2349,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:4'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的:1"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1640,11 +2404,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:5'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1664,11 +2459,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:6'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1688,11 +2514,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:7'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5"
+   ],
    "removal_direction": [
     -1.0,
     0.0,
@@ -1712,11 +2569,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:8'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10"
+   ],
    "removal_direction": [
     1.0,
     0.0,
@@ -1736,11 +2624,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:9'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9"
+   ],
    "removal_direction": [
     1.0,
     0.0,
@@ -1760,11 +2679,42 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 4032",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '六角普通螺母 ISO 4032 - M3 钢 6 平的:10'",
+      [
+       3.0
+      ]
+     ],
+     [
+      "on 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8"
+   ],
    "removal_direction": [
     1.0,
     0.0,
@@ -1790,8 +2740,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:5'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1817,8 +2779,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:6'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1844,8 +2818,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:7'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:1",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1"
+   ],
    "removal_direction": [
     1.0,
     -0.0,
@@ -1871,8 +2857,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:8'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2"
+   ],
    "removal_direction": [
     -1.0,
     -0.0,
@@ -1898,8 +2896,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:9'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2"
+   ],
    "removal_direction": [
     -1.0,
     -0.0,
@@ -1925,8 +2935,20 @@
     "length": 12.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的:10'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2"
+   ],
    "removal_direction": [
     -1.0,
     -0.0,
@@ -1950,8 +2972,20 @@
     "length": 16.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:3'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -1975,8 +3009,20 @@
     "length": 16.0,
     "standard": "ISO 4762",
     "tool": "hex key 2.5 mm",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "name '内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的:4'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/Finger_Base:2",
+    "gripper_with_connector:1/Gripper_New:1/Slider_Connector:1"
+   ],
    "removal_direction": [
     0.0,
     -1.0,
@@ -2141,11 +3187,36 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 7040",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:1",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:2"
+   ],
    "removal_direction": [
     0.0,
     1.0,
@@ -2165,11 +3236,36 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 7040",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:6'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:2",
+    "gripper_with_connector:1/Gripper_New:1/Middle_Link:1"
+   ],
    "removal_direction": [
     0.0,
     1.0,
@@ -2269,11 +3365,35 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 7040",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:7'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:3"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -2292,11 +3412,35 @@
    ],
    "fastener": {
     "type": "nut",
-    "thread": 2.5,
+    "thread": 3.0,
     "standard": "ISO 7040",
     "tool": "wrench",
-    "source": "shape"
+    "source": "shape",
+    "size_evidence": [
+     [
+      "across flats 5.50 mm",
+      [
+       3.0
+      ]
+     ],
+     [
+      "hole Ø2.53 (nominal or minor diameter)",
+      [
+       2.5,
+       3.0
+      ]
+     ],
+     [
+      "name '有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:8'",
+      [
+       3.0
+      ]
+     ]
+    ]
    },
+   "fastens": [
+    "gripper_with_connector:1/Gripper_New:1/MSB04-10:4"
+   ],
    "removal_direction": [
     -0.0,
     -1.0,
@@ -2872,7 +4016,7 @@
   },
   "backtracks": 0,
   "evaluated": 98,
-  "seconds": 42.7,
+  "seconds": 62.2,
   "complete": true
  }
 }

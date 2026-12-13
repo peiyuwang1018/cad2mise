@@ -130,7 +130,11 @@
 <tbody>
 <tr>
 <td>版本</td>
-<td>2026-12-12，<code>src/cad2mise/check.py</code>，命令 <code>cad2mise-check</code></td>
+<td>2026-12-13（0.2-m3.7），<code>src/cad2mise/check.py</code>，命令 <code>cad2mise-check</code>；精确验证 <code>cad2mise-verify</code>（§7）</td>
+</tr>
+<tr>
+<td>基线</td>
+<td>0.2-m3.6 的计划、检查结果和成绩冻结在 <code>eval/baseline-m3.6/</code>，以后的改动都和它比</td>
 </tr>
 <tr>
 <td>用在哪里</td>
@@ -349,6 +353,82 @@
 <li><strong>连杆要和轴系一起装。</strong>连杆夹在曲柄和连接件之间，两侧都隔着滚针保持架，本身不和任何零件直接接触。只有连同保持架和台阶螺钉作为一组放入，才不算悬空。这正是“每个轴系一起装好”的意思。</li>
 <li><strong>连杆要在机构动过之后才放得进去。</strong>在 CAD 的位形下，连杆被曲柄和连接件的槽封住了。把连接件沿导轨推开 4 mm，它就能从侧面进去。不需要子装配体，也不需要改顺序。</li>
 </ul>
+<h2 id="status-values">4.5 三种结论与证据等级（12-13）</h2>
+<p>每条检查结论现在都带三样东西：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td><strong>可行</strong>：找到了通过检查的做法。<strong>不可行</strong>：在写明的运动和工具范围内，所有候选都被排除。<strong>未知</strong>：证据不足以下结论</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>结论依据的等级和方法。L0：关系图和拓扑；L1：表面采样的射线、稳定性线性规划、采样的工具模型（快速筛选，对采样敏感）；L2：B-rep 精确计算（§7）；L3：实物试装</td>
+</tr>
+<tr>
+<td><code>prefs</code></td>
+<td>这一步带来的偏好项（需要扶住、工具受限、机构要推开等），只影响代价，不影响可行性</td>
+</tr>
+</tbody>
+</table>
+<p>归入"未知"的情况：
+- 工具只被 L1 采样判为够不到（见下面的稳定性测试）；
+- 螺钉在 CAD 里互相重叠；
+- 紧固件规格的证据互相矛盾。</p>
+<p>规划器拒绝"不可行"的步骤；工具类的"未知"默认也拒绝，这和以前的行为一致；加 <code>--allow-unknown</code> 时放行，但仍然标着。代价只由 <code>prefs</code> 计算。改动后夹爪的计划与基线完全相同。</p>
+<p><strong>稳定性测试（<code>tools/diagnose_stability.py</code>，结果在 <code>eval/diagnostics/gripper-nut.json</code>）。</strong>取夹爪 M3 计划第 9 步后的状态，去掉第 6 步的一颗锁紧螺母，再分别加入两个手指基座，只改变采样密度和随机种子，每种 20 次：</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>螺母能否沿轴线装入（L1）</td>
+<td>所有密度、所有种子结论一致：基座 1 不挡，基座 2 挡</td>
+</tr>
+<tr>
+<td>工具等级（L1）</td>
+<td>装上基座 2 后，"完全够不到"的比例随密度变化（见下表），结论不稳定</td>
+</tr>
+<tr>
+<td>连续直线扫掠（L2）</td>
+<td>基座 2：螺母沿拆出方向只能移动 4.34 mm；基座 1：30 mm 内不碰</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">每个网格的采样点数</th>
+<th>装上基座 2 后的工具等级（20 次）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2000</td>
+<td>顺手（开口扳手）4，受限（翻面开口扳手）3，受限（钳子侧夹）12，够不到 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">6000</td>
+<td>受限（钳子侧夹）9，够不到 11</td>
+</tr>
+<tr>
+<td style="text-align: right;">12000</td>
+<td>受限（钳子侧夹）1，够不到 19</td>
+</tr>
+</tbody>
+</table>
+<p>L2 的套筒包络（尺寸为假设值：外径 8.2 mm、内径 4 mm、长 40 mm）给出：基座 2 挡住套筒（干涉 506.9 mm³），基座 1 不挡。</p>
+<p>所以规划器在这个例子上的决定（手指基座 2 让这颗螺母"更难装"，记 +10）依据的是稳定的轴向判断：轴向一旦受阻，代码就不再给这颗螺母评工具等级。不稳定的是工具等级本身，这正是把它归入"未知"的原因。</p>
 <h2 id="limits">5. 局限</h2>
 <table>
 <thead>
@@ -381,8 +461,8 @@
 </tr>
 <tr>
 <td>工具用几何近似</td>
-<td>扳手形状、手的空间都是粗略的</td>
-<td>用实际遇到的情况校准</td>
+<td>扳手形状、手的空间都是粗略的；L1 的工具等级对采样敏感（§4.5）</td>
+<td>关键决定用 L2 验证（§7），工具尺寸换成实测值</td>
 </tr>
 </tbody>
 </table>
@@ -399,7 +479,35 @@ cad2mise-check<span class="w"> </span>local/remibot_simplified_with_gripper.step
 <li>第三条检查手写的顺序，写出 <code>check.json</code> 和一份 <code>assembly_plan.json</code>，可以直接用播放器打开：<code>viewer/?dir=../local/out_ref/</code>。</li>
 <li>第一次运行时读取 STEP、建立关系图，结果缓存在 STEP 旁边的 <code>.cad2mise-world-*.pkl</code>。STEP 或配置变了缓存会自动失效。</li>
 <li>只要有一步出错，命令的返回码就是 1。</li>
-</ul></div>
+</ul>
+<h2 id="verify">7. 精确验证：cad2mise-verify（12-13）</h2>
+<p>检查器靠表面采样的射线快速筛选大量候选步骤。对影响决定的少数问题，<code>cad2mise-verify</code> 直接在 CAD 实体上精确计算：</p>
+<table>
+<thead>
+<tr>
+<th>子命令</th>
+<th>回答的问题</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>translation</code></td>
+<td>一个零件（螺母、销）沿某个方向直线移动一段距离，会不会进入给定的零件？能走多远？</td>
+<td>零件沿方向的扫掠体 = 不平行于运动方向的各个面的棱柱 + 起点和终点处的零件本身；逐个和障碍零件做 OpenCascade 布尔求交；二分法求自由行程，精度 0.05 mm。在原位就和它重叠的零件（啮合的螺纹、压装）视为配合件，跳过</td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td>一个工具包络（套筒的管状体、内六角扳手的直杆）放在紧固件轴线上，会不会碰到零件？</td>
+<td>把包络建成实体，和障碍零件布尔求交</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cad2mise-verify<span class="w"> </span>local/remibot_simplified_with_gripper.step<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--plan<span class="w"> </span>wiki/assets/plans/gripper-m3/assembly_plan.json<span class="w"> </span>--after<span class="w"> </span><span class="m">9</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--without<span class="w"> </span><span class="s2">"&lt;螺母 id&gt;"</span><span class="w"> </span>--add<span class="w"> </span><span class="s2">"&lt;手指基座 id&gt;"</span><span class="w"> </span>translation<span class="w"> </span>--move<span class="w"> </span><span class="s2">"&lt;螺母 id&gt;"</span><span class="w"> </span>--length<span class="w"> </span><span class="m">30</span>
+</code></pre></div></div>
+<p>每个结果都写明适用范围：只验证这一条直线路径、这一个朝向；没有验证曲线路径、旋转、手、L 形扳手手柄的转动、开口扳手，以及摩擦。公差取 0，即按名义几何。工具尺寸目前是按规格推算的假设值，结果里标着 <code>assumed</code>，要换成实际使用的工具。一条路径被挡，只排除这一条路径。</p></div>
       </article>
       </div>
       <div class="article-foot"><a href="https://github.com/peiyuwang1018/cad2mise/edit/main/wiki/pages/checker.md">编辑本页 ↗</a><a href="planner.html">下一章 · 正向规划器（M3） →</a></div>
