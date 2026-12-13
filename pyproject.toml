@@ -30,6 +30,7 @@ cad2mise = "cad2mise.cli:main"
 cad2mise-eval = "cad2mise.evaluate:main"
 cad2mise-check = "cad2mise.check:main"
 cad2mise-plan = "cad2mise.forward:main"
+cad2mise-verify = "cad2mise.verify:main"
 
 [project.urls]
 Repository = "https://github.com/peiyuwang1018/cad2mise"
