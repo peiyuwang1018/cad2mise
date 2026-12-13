@@ -1,0 +1,730 @@
+{
+ "schema": "cad2mise/check",
+ "version": "0.2-m3.5",
+ "base": "Gantry:1/A/B Drives:1/A Drive:1/A Drive Frame Lower:1",
+ "steps": [
+  {
+   "index": 1,
+   "item": "Gantry:1/A/B Drives:1/A Drive:1/A Drive Frame Lower:1",
+   "label": "A Drive Frame Lower",
+   "fasteners": [
+    "Gantry:1/A/B Drives:1/A Drive:1/M5x10 BHCS (11):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M5x10 BHCS (12):1"
+   ],
+   "level": "ok",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "基件",
+      "en": "base"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "基件",
+      "en": "base"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：2 个顺手",
+      "en": "tools: 2 easy"
+     },
+     "data": {
+      "details": []
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "item": "Gantry:1/A/B Drives:1/A Drive:1/A Drive Frame Upper:1",
+   "label": "A Drive Frame Upper",
+   "with": [
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (7):1/F695 ZZ (10):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (7):1/F695 ZZ (6):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M3 Threaded Insert (5):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M3 Threaded Insert (14):1"
+   ],
+   "directions": {
+    "Gantry:1/A/B Drives:1/A Drive:1/A Drive Frame Upper:1": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (7):1/F695 ZZ (10):1": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (7):1/F695 ZZ (6):1": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "fasteners": [
+    "Gantry:1/A/B Drives:1/A Drive:1/M5x10 BHCS (13):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M5x10 BHCS (14):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M5x30 BHCS (6):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (7):1/M5 1mm Shim (8):2",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (7):1/M5 1mm Shim (9):1"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 M3 Threaded Insert (5):1, M3 Threaded Insert (14):1 压入或热熔进 A Drive Frame Upper:1",
+      "en": "prepared on the bench: M3 Threaded Insert (5):1, M3 Threaded Insert (14):1 pressed or heat-set into A Drive Frame Upper:1 first"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "A Drive Frame Upper:1：沿首选方向放入（拆出方向 +z，压住它的 6 颗螺钉的轴线，钉头一侧）",
+      "en": "A Drive Frame Upper:1：goes in along its preferred direction (removal +z: axis of the 6 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "−x",
+       "+y",
+       "+z",
+       "(0.87, -0.00, 0.50)",
+       "(-0.64, -0.77, -0.00)",
+       "(0.64, 0.77, 0.00)",
+       "(-0.00, 0.87, 0.50)"
+      ],
+      "preferred": "+z"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (10):1：可以放入（可行方向 +y）",
+      "en": "F695 ZZ (10):1：can go in (free directions +y)"
+     },
+     "data": {
+      "free": [
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (6):1：可以放入（可行方向 +y）",
+      "en": "F695 ZZ (6):1：can go in (free directions +y)"
+     },
+     "data": {
+      "free": [
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 5 个零件，手扶住直到紧固件装好；接触 A Drive Frame Lower:1；由 M5 1mm Shim (9)、M5x30 BHCS (6) 穿过连到已装部分",
+      "en": "5 parts put in together and held until fastened; touches A Drive Frame Lower:1; joined to the rest by M5 1mm Shim (9), M5x30 BHCS (6) passing through"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M5 1mm Shim (8) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M5 1mm Shim (8) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：5 个顺手",
+      "en": "tools: 5 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "A Drive Frame Upper:1：已固定",
+      "en": "A Drive Frame Upper:1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (10):1：已固定",
+      "en": "F695 ZZ (10):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (6):1：已固定",
+      "en": "F695 ZZ (6):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (5):1：已固定",
+      "en": "M3 Threaded Insert (5):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (14):1：已固定",
+      "en": "M3 Threaded Insert (14):1：fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "item": "Gantry:1/A/B Drives:1/A Drive:1/Z Belt Clamp Upper (1):1",
+   "label": "Z Belt Clamp Upper (1)",
+   "fasteners": [
+    "Gantry:1/A/B Drives:1/A Drive:1/M5x16 BHCS (9):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M5x16 BHCS (10):1"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 +z，压住它的 2 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal +z: axis of the 2 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x",
+       "+y",
+       "−y",
+       "+z"
+      ],
+      "preferred": "+z"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 A Drive Frame Upper:1；由 M5x16 BHCS (10)、M5x16 BHCS (9) 穿过连到已装部分",
+      "en": "touches A Drive Frame Upper:1; joined to the rest by M5x16 BHCS (10), M5x16 BHCS (9) passing through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：2 个顺手",
+      "en": "tools: 2 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已固定",
+      "en": "fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "item": "Gantry:1/A/B Drives:1/A Drive:1/NEMA17 Black:2",
+   "label": "NEMA17 Black",
+   "fasteners": [
+    "Gantry:1/A/B Drives:1/A Drive:1/M3x30 SHCS (5):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M3x30 SHCS (6):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M3x30 SHCS (7):1"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 −z）",
+      "en": "can go in (free directions −z)"
+     },
+     "data": {
+      "free": [
+       "−z"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 A Drive Frame Lower:1；由 M3x30 SHCS (5)、M3x30 SHCS (6)、M3x30 SHCS (7) 穿过连到已装部分",
+      "en": "touches A Drive Frame Lower:1; joined to the rest by M3x30 SHCS (5), M3x30 SHCS (6), M3x30 SHCS (7) passing through"
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 +z 变为 −z",
+      "en": "work turned: insertion side changes from +z to −z"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：3 个顺手",
+      "en": "tools: 3 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已固定",
+      "en": "fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "item": "Gantry:1/A/B Drives:1/A Drive:1/GT2 20T 6mm (1):1",
+   "label": "GT2 20T 6mm (1)",
+   "fasteners": [],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "可以放入（可行方向 +z）",
+      "en": "can go in (free directions +z)"
+     },
+     "data": {
+      "free": [
+       "+z"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 NEMA17 Black:2",
+      "en": "touches NEMA17 Black:2"
+     },
+     "data": {
+      "touches": [
+       "Gantry:1/A/B Drives:1/A Drive:1/NEMA17 Black:2"
+      ]
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 −z 变为 +z",
+      "en": "work turned: insertion side changes from −z to +z"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "还没有固定，工件 +z 朝上时能放稳",
+      "en": "not fixed yet; rests with +z up"
+     }
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "item": "Gantry:1/A/B Drives:1/A Drive:1/Cable Cover:1",
+   "label": "Cable Cover",
+   "with": [
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (6):1/F695 ZZ (8):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (6):1/F695 ZZ (5):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (8):1/F695 ZZ (9):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (8):1/F695 ZZ (7):1"
+   ],
+   "directions": {
+    "Gantry:1/A/B Drives:1/A Drive:1/Cable Cover:1": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (6):1/F695 ZZ (8):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (6):1/F695 ZZ (5):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (8):1/F695 ZZ (9):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (8):1/F695 ZZ (7):1": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fasteners": [
+    "Gantry:1/A/B Drives:1/A Drive:1/M3x12 SHCS (2):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M3x12 SHCS (3):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/M5x30 BHCS (4):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (6):1/M5 1mm Shim (6):2",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (6):1/M5 1mm Shim (7):1",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (8):1/M5 1mm Shim (10):2",
+    "Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (8):1/M5 1mm Shim (11):1"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "Cable Cover:1：沿首选方向放入（拆出方向 +z，压住它的 3 颗螺钉的轴线，钉头一侧）",
+      "en": "Cable Cover:1：goes in along its preferred direction (removal +z: axis of the 3 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+z",
+       "(0.55, -0.46, 0.70)"
+      ],
+      "preferred": "+z"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (8):1：可以放入（可行方向 +x, +y）",
+      "en": "F695 ZZ (8):1：can go in (free directions +x, +y)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (5):1：可以放入（可行方向 +x, +y）",
+      "en": "F695 ZZ (5):1：can go in (free directions +x, +y)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (9):1：可以放入（可行方向 +x, +y）",
+      "en": "F695 ZZ (9):1：can go in (free directions +x, +y)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (7):1：可以放入（可行方向 +x, +y）",
+      "en": "F695 ZZ (7):1：can go in (free directions +x, +y)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 5 个零件，手扶住直到紧固件装好；接触 A Drive Frame Lower:1, A Drive Frame Upper:1, M3 Threaded Insert (5):1, M3 Threaded Insert (14):1；由 M3x12 SHCS (2)、M3x12 SHCS (3)、M5 1mm Shim (11)、M5 1mm Shim (6)、M5x30 BHCS (4) 穿过连到已装部分",
+      "en": "5 parts put in together and held until fastened; touches A Drive Frame Lower:1, A Drive Frame Upper:1, M3 Threaded Insert (5):1, M3 Threaded Insert (14):1; joined to the rest by M3x12 SHCS (2), M3x12 SHCS (3), M5 1mm Shim (11), M5 1mm Shim (6), M5x30 BHCS (4) passing through"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M5 1mm Shim (6) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M5 1mm Shim (6) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M5 1mm Shim (7) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M5 1mm Shim (7) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M5 1mm Shim (10) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M5 1mm Shim (10) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：7 个顺手",
+      "en": "tools: 7 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "Cable Cover:1：已固定",
+      "en": "Cable Cover:1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (8):1：已固定",
+      "en": "F695 ZZ (8):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (5):1：已固定",
+      "en": "F695 ZZ (5):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (9):1：已固定",
+      "en": "F695 ZZ (9):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (7):1：已固定",
+      "en": "F695 ZZ (7):1：fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "item": "Gantry:1/A/B Drives:1/A Drive:1/Chain Retainer Bracket:1/=>[0:1:1:43]",
+   "label": "SOLID",
+   "with": [
+    "Gantry:1/A/B Drives:1/A Drive:1/Chain Retainer Bracket:1/M3 Threaded Insert (108):1"
+   ],
+   "directions": {
+    "Gantry:1/A/B Drives:1/A Drive:1/Chain Retainer Bracket:1/=>[0:1:1:43]": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fasteners": [],
+   "level": "warn",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 M3 Threaded Insert (108):1 压入或热熔进 =>[0:1:1:43]",
+      "en": "prepared on the bench: M3 Threaded Insert (108):1 pressed or heat-set into =>[0:1:1:43] first"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "从 +y 一侧移到位置前，再沿 −x 放入最后 15 mm",
+      "en": "comes from the +y side, then the last 15 mm along −x"
+     },
+     "data": {
+      "free": [],
+      "two_stage": [
+       15.0,
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 2 个零件，手扶住直到紧固件装好；接触 A Drive Frame Lower:1, A Drive Frame Upper:1",
+      "en": "2 parts put in together and held until fastened; touches A Drive Frame Lower:1, A Drive Frame Upper:1"
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 +z 变为 +x",
+      "en": "work turned: insertion side changes from +z to +x"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "=>[0:1:1:43]：还没有固定，工件 +x 朝上时能放稳",
+      "en": "=>[0:1:1:43]：not fixed yet; rests with +x up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "M3 Threaded Insert (108):1：还没有固定，也放不稳，需要扶住",
+      "en": "M3 Threaded Insert (108):1：not fixed and does not rest: needs holding"
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "steps": 7,
+  "error_steps": 0,
+  "warn_steps": 1,
+  "errors": {},
+  "warnings": {
+   "hold": 1
+  },
+  "turns": 3,
+  "loose_at_end": [
+   "Gantry:1/A/B Drives:1/A Drive:1/Chain Retainer Bracket:1/M3 Threaded Insert (108):1",
+   "Gantry:1/A/B Drives:1/A Drive:1/Chain Retainer Bracket:1/=>[0:1:1:43]",
+   "Gantry:1/A/B Drives:1/A Drive:1/GT2 20T 6mm (1):1"
+  ],
+  "parts_missing": [],
+  "fasteners_unused": []
+ },
+ "planner": {
+  "name": "forward rule planner (M3)",
+  "cost": {
+   "warn": 10.0,
+   "warn_sunk": 1.0,
+   "loose": 3.0,
+   "loose_unstable": 6.0,
+   "turn": 4.0,
+   "limited": 0.5,
+   "many_fasteners": 1.0,
+   "continuity": -3.0,
+   "tied": -1.0,
+   "size": -2.0,
+   "repeat": -3.0,
+   "glue_early": 12.0,
+   "degrades_tool": 10.0
+  },
+  "backtracks": 15,
+  "evaluated": 128,
+  "seconds": 28.3,
+  "complete": true,
+  "base_candidates": [
+   "Gantry:1/A/B Drives:1/A Drive:1/A Drive Frame Upper:1",
+   "Gantry:1/A/B Drives:1/A Drive:1/A Drive Frame Lower:1",
+   "Gantry:1/A/B Drives:1/A Drive:1/Cable Cover:1",
+   "Gantry:1/A/B Drives:1/A Drive:1/Chain Retainer Bracket:1/=>[0:1:1:43]",
+   "Gantry:1/A/B Drives:1/A Drive:1/NEMA17 Black:2"
+  ],
+  "base_chosen": "Gantry:1/A/B Drives:1/A Drive:1/A Drive Frame Lower:1"
+ }
+}

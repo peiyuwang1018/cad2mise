@@ -1,0 +1,708 @@
+{
+ "schema": "cad2mise/check",
+ "version": "0.2-m3.5",
+ "base": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+ "steps": [
+  {
+   "index": 1,
+   "item": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+   "label": "COMPOUND body2",
+   "with": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Tensioner:1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (16):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (26):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (27):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (28):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (29):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (30):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (36):1"
+   ],
+   "directions": {},
+   "fasteners": [],
+   "level": "warn",
+   "direction": null,
+   "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 Belt Tensioner:1, M3 Threaded Insert (16):1, M3 Threaded Insert (26):1, M3 Threaded Insert (27):1, M3 Threaded Insert (28):1, M3 Threaded Insert (29):1, M3 Threaded Insert (30):1, M3 Threaded Insert (36):1 压入或热熔进 body2",
+      "en": "prepared on the bench: Belt Tensioner:1, M3 Threaded Insert (16):1, M3 Threaded Insert (26):1, M3 Threaded Insert (27):1, M3 Threaded Insert (28):1, M3 Threaded Insert (29):1, M3 Threaded Insert (30):1, M3 Threaded Insert (36):1 pressed or heat-set into body2 first"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "基件",
+      "en": "base"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "Belt Tensioner:1：还没有固定，也放不稳，需要扶住",
+      "en": "Belt Tensioner:1：not fixed and does not rest: needs holding"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (16):1：已固定",
+      "en": "M3 Threaded Insert (16):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (26):1：已固定",
+      "en": "M3 Threaded Insert (26):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (27):1：已固定",
+      "en": "M3 Threaded Insert (27):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (28):1：已固定",
+      "en": "M3 Threaded Insert (28):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (29):1：已固定",
+      "en": "M3 Threaded Insert (29):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (30):1：已固定",
+      "en": "M3 Threaded Insert (30):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (36):1：已固定",
+      "en": "M3 Threaded Insert (36):1：fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "item": "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+   "label": "SOLID",
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (107):1"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 −z，压住它的 3 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal −z: axis of the 3 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x",
+       "+y",
+       "−y",
+       "−z",
+       "(0.00, 0.99, -0.13)",
+       "(0.99, -0.00, -0.13)"
+      ],
+      "preferred": "−z"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 body2, M3 Threaded Insert (16):1；由 M3x8 SHCS (107) 穿过连到已装部分",
+      "en": "touches body2, M3 Threaded Insert (16):1; joined to the rest by M3x8 SHCS (107) passing through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：1 个顺手",
+      "en": "tools: 1 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已固定",
+      "en": "fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "item": "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1",
+   "label": "NEMA17 Stepper",
+   "with": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "directions": {
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "subassembly": true,
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (17):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (18):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (3):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (5):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (6):1"
+   ],
+   "level": "warn",
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "先在台面上组装 NEMA17 Stepper:1, GT2 16T:1, Z Motor Mount:1，再整体放入（可行方向 −y, −z等 1 个斜向）",
+      "en": "built on the bench first (NEMA17 Stepper:1, GT2 16T:1, Z Motor Mount:1), then put in as one piece (free directions −y, −z and 1 oblique)"
+     },
+     "data": {
+      "free": [
+       "−y",
+       "−z",
+       "(-0.71, -0.71, 0.00)"
+      ],
+      "subassembly": [
+       "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1",
+       "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1",
+       "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 3 个零件，手扶住直到紧固件装好；接触 Belt Tensioner:1；由 M5x10 BHCS (17) 穿过连到已装部分",
+      "en": "3 parts put in together and held until fastened; touches Belt Tensioner:1; joined to the rest by M5x10 BHCS (17) passing through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：5 个顺手",
+      "en": "tools: 5 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "NEMA17 Stepper:1：还没有固定，也放不稳，需要扶住",
+      "en": "NEMA17 Stepper:1：not fixed and does not rest: needs holding"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "GT2 16T:1：还没有固定，工件 −z 朝上时能放稳",
+      "en": "GT2 16T:1：not fixed yet; rests with −z up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "Z Motor Mount:1：还没有固定，工件 −z 朝上时能放稳",
+      "en": "Z Motor Mount:1：not fixed yet; rests with −z up"
+     }
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "item": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+   "label": "5x60 Shaft - With Flat (1)",
+   "with": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+    "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1"
+   ],
+   "directions": {
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "subassembly": true,
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (26):4",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (27):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (28):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (29):1"
+   ],
+   "level": "warn",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "先在台面上组装 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1, GT2 188mm Belt Loop:1，再整体放入（可行方向 +x）",
+      "en": "built on the bench first (5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1, GT2 188mm Belt Loop:1), then put in as one piece (free directions +x)"
+     },
+     "data": {
+      "free": [
+       "+x"
+      ],
+      "subassembly": [
+       "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+       "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3",
+       "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+       "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1",
+       "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1",
+       "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+       "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 7 个零件，手扶住直到紧固件装好；接触 body2, GT2 16T:1",
+      "en": "7 parts put in together and held until fastened; touches body2, GT2 16T:1"
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 −z 变为 +x",
+      "en": "work turned: insertion side changes from −z to +x"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M5 1mm Shim (26) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M5 1mm Shim (26) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M5 1mm Shim (27) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M5 1mm Shim (27) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：4 个顺手",
+      "en": "tools: 4 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "5x60 Shaft - With Flat (1):1：还没有固定，工件 +x 朝上时能放稳",
+      "en": "5x60 Shaft - With Flat (1):1：not fixed yet; rests with +x up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "625 2RS (1):3：还没有固定，工件 +x 朝上时能放稳",
+      "en": "625 2RS (1):3：not fixed yet; rests with +x up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "625 2RS (2):1：还没有固定，工件 +x 朝上时能放稳",
+      "en": "625 2RS (2):1：not fixed yet; rests with +x up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "625 2RS:1：还没有固定，工件 +x 朝上时能放稳",
+      "en": "625 2RS:1：not fixed yet; rests with +x up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "GT2 20T 9mm (2):1：还没有固定，工件 +x 朝上时能放稳",
+      "en": "GT2 20T 9mm (2):1：not fixed yet; rests with +x up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "GT2 80T Pulley Powge:1：还没有固定，工件 +x 朝上时能放稳",
+      "en": "GT2 80T Pulley Powge:1：not fixed yet; rests with +x up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "info",
+     "text": {
+      "zh": "GT2 188mm Belt Loop:1：还没有固定，工件 +x 朝上时能放稳",
+      "en": "GT2 188mm Belt Loop:1：not fixed yet; rests with +x up"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "已经 3 步以上没有固定：Belt Tensioner:1",
+      "en": "loose for 3 steps or more: Belt Tensioner:1"
+     }
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "item": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+   "label": "COMPOUND body1",
+   "with": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (35):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (37):1"
+   ],
+   "directions": {
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (94):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (106):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (2):11",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (3):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (6):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (7):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (8):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (9):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (14):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (15):1"
+   ],
+   "level": "ok",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 M3 Threaded Insert (35):1, M3 Threaded Insert (37):1 压入或热熔进 body1",
+      "en": "prepared on the bench: M3 Threaded Insert (35):1, M3 Threaded Insert (37):1 pressed or heat-set into body1 first"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 +x，压住它的 6 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal +x: axis of the 6 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+x"
+      ],
+      "preferred": "+x"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 3 个零件，手扶住直到紧固件装好；接触 body2, =>[0:1:1:572], 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1；由 M3x40 SHCS (2)、M3x40 SHCS (3)、M3x40 SHCS (6)、M3x40 SHCS (7)、M3x40 SHCS (8)、M3x40 SHCS (9)、M3x8 SHCS (106)、M3x8 SHCS (94) 穿过连到已装部分",
+      "en": "3 parts put in together and held until fastened; touches body2, =>[0:1:1:572], 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1; joined to the rest by M3x40 SHCS (2), M3x40 SHCS (3), M3x40 SHCS (6), M3x40 SHCS (7), M3x40 SHCS (8), M3x40 SHCS (9), M3x8 SHCS (106), M3x8 SHCS (94) passing through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：10 个顺手",
+      "en": "tools: 10 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "body1：已固定",
+      "en": "body1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (35):1：已固定",
+      "en": "M3 Threaded Insert (35):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (37):1：已固定",
+      "en": "M3 Threaded Insert (37):1：fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "item": "Z Assembly:1/Z Belt Drive A:3/Rubber Foot (3):1",
+   "label": "Rubber Foot (3)",
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5x16 BHCS (14):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5 Hex Nut (13):1"
+   ],
+   "level": "warn",
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 −z，压住它的 1 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal −z: axis of the 1 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "−z"
+      ],
+      "preferred": "−z"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "接触 =>[0:1:1:572]；由 M5x16 BHCS (14) 穿过连到已装部分",
+      "en": "touches =>[0:1:1:572]; joined to the rest by M5x16 BHCS (14) passing through"
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 +x 变为 −z",
+      "en": "work turned: insertion side changes from +x to −z"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M5 Hex Nut (13) 从侧面推进六角槽里，再拧螺钉",
+      "en": "M5 Hex Nut (13) slides sideways into its hexagonal slot, then the screw is turned"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：2 个顺手",
+      "en": "tools: 2 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已固定",
+      "en": "fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "已经 3 步以上没有固定：GT2 16T:1, NEMA17 Stepper:1, Z Motor Mount:1",
+      "en": "loose for 3 steps or more: GT2 16T:1, NEMA17 Stepper:1, Z Motor Mount:1"
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "steps": 6,
+  "error_steps": 0,
+  "warn_steps": 4,
+  "errors": {},
+  "warnings": {
+   "hold": 4
+  },
+  "turns": 2,
+  "loose_at_end": [
+   "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1",
+   "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1",
+   "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Tensioner:1",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+   "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1"
+  ],
+  "parts_missing": [],
+  "fasteners_unused": []
+ },
+ "planner": {
+  "name": "forward rule planner (M3)",
+  "cost": {
+   "warn": 10.0,
+   "warn_sunk": 1.0,
+   "loose": 3.0,
+   "loose_unstable": 6.0,
+   "turn": 4.0,
+   "limited": 0.5,
+   "many_fasteners": 1.0,
+   "continuity": -3.0,
+   "tied": -1.0,
+   "size": -2.0,
+   "repeat": -3.0,
+   "glue_early": 12.0,
+   "degrades_tool": 10.0
+  },
+  "backtracks": 0,
+  "evaluated": 41,
+  "seconds": 22.5,
+  "complete": true,
+  "base_candidates": [
+   "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+   "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+   "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3"
+  ],
+  "base_chosen": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2"
+ }
+}

@@ -1,0 +1,1222 @@
+{
+ "schema": "cad2mise/assembly_plan",
+ "version": "0.2-m3.5",
+ "units": "mm",
+ "source": {
+  "file": "model.step"
+ },
+ "base": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+ "items": [
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1",
+   "label": "GT2 16T",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1",
+   "label": "NEMA17 Stepper",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (3):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (5):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (6):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1",
+   "label": "Z Motor Mount",
+   "kind": "made",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Tensioner:1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (17):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (18):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (3):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (5):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (6):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (3):1",
+   "label": "M3x8 SHCS (3)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (3):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (5):1",
+   "label": "M3x8 SHCS (5)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (5):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (6):1",
+   "label": "M3x8 SHCS (6)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (6):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Tensioner:1",
+   "label": "Belt Tensioner",
+   "kind": "made",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Tensioner:1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (17):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (94):1",
+   "label": "M3x8 SHCS (94)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (94):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (35):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (106):1",
+   "label": "M3x8 SHCS (106)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (106):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (37):1",
+    "Z Assembly:1/Z Belt Drive A:3/Rubber Foot (3):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (107):1",
+   "label": "M3x8 SHCS (107)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (107):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (16):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5 Hex Nut (13):1",
+   "label": "M5 Hex Nut (13)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5 Hex Nut (13):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5x16 BHCS (14):1"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 5.0,
+    "tool": "wrench",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5x16 BHCS (14):1",
+   "label": "M5x16 BHCS (14)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5x16 BHCS (14):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5 Hex Nut (13):1",
+    "Z Assembly:1/Z Belt Drive A:3/Rubber Foot (3):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 5.0,
+    "length": 16.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+   "label": "SOLID",
+   "kind": "made",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (106):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (107):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (94):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5 Hex Nut (13):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5x16 BHCS (14):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (16):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (35):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (37):1",
+    "Z Assembly:1/Z Belt Drive A:3/Rubber Foot (3):1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+   "label": "5x60 Shaft - With Flat (1)",
+   "kind": "made",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (26):4",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (27):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (28):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (29):1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3",
+   "label": "625 2RS (1)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1",
+   "label": "GT2 20T 9mm (2)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (27):1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (26):4",
+   "label": "M5 1mm Shim (26)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (26):4"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (29):1"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 5.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+   "label": "GT2 80T Pulley Powge",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (29):1",
+    "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1",
+   "label": "625 2RS",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (27):1",
+   "label": "M5 1mm Shim (27)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (27):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (28):1"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 5.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+   "label": "625 2RS (2)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (26):4",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (28):1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (28):1",
+   "label": "M5 1mm Shim (28)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (28):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (27):1"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 5.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (29):1",
+   "label": "M5 1mm Shim (29)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (29):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (26):4"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 5.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1",
+   "label": "GT2 188mm Belt Loop",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (2):11",
+   "label": "M3x40 SHCS (2)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (2):11"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (27):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (16):1",
+   "label": "M3 Threaded Insert (16)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (16):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (107):1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (3):1",
+   "label": "M3x40 SHCS (3)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (3):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (29):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (26):1",
+   "label": "M3 Threaded Insert (26)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (26):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (7):1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (6):1",
+   "label": "M3x40 SHCS (6)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (6):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (36):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (27):1",
+   "label": "M3 Threaded Insert (27)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (27):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (2):11"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (28):1",
+   "label": "M3 Threaded Insert (28)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (28):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (9):1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (7):1",
+   "label": "M3x40 SHCS (7)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (7):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (26):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (8):1",
+   "label": "M3x40 SHCS (8)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (8):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (30):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (29):1",
+   "label": "M3 Threaded Insert (29)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (29):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (3):1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (30):1",
+   "label": "M3 Threaded Insert (30)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (30):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (8):1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (9):1",
+   "label": "M3x40 SHCS (9)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (9):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (28):1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (35):1",
+   "label": "M3 Threaded Insert (35)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (35):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (94):1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (36):1",
+   "label": "M3 Threaded Insert (36)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (36):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (6):1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (37):1",
+   "label": "M3 Threaded Insert (37)",
+   "kind": "purchased",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (37):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (106):1"
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (17):1",
+   "label": "M5x10 BHCS (17)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (17):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Tensioner:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 5.0,
+    "length": 10.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (18):1",
+   "label": "M5x10 BHCS (18)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (18):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 5.0,
+    "length": 10.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (14):1",
+   "label": "M5x40 SHCS (14)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (14):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 5.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 4 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (15):1",
+   "label": "M5x40 SHCS (15)",
+   "kind": "fastener",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (15):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 5.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 4 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/Rubber Foot (3):1",
+   "label": "Rubber Foot (3)",
+   "kind": "made",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/Rubber Foot (3):1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (106):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5x16 BHCS (14):1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+   "label": "COMPOUND body1",
+   "kind": "made",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (35):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (37):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (2):11",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (3):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (6):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (7):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (8):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (9):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (14):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (15):1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+   "label": "COMPOUND body2",
+   "kind": "made",
+   "parts": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2"
+   ],
+   "touches": [
+    "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Tensioner:1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (16):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (26):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (27):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (28):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (29):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (30):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (36):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (2):11",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (3):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (6):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (7):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (8):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (9):1"
+   ]
+  }
+ ],
+ "constraints": [],
+ "order": [],
+ "steps": [
+  {
+   "index": 1,
+   "item": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+   "with": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Tensioner:1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (16):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (26):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (27):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (28):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (29):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (30):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (36):1"
+   ],
+   "label": "COMPOUND body2 + Belt Tensioner + M3 Threaded Insert (16) + M3 Threaded Insert (26) + M3 Threaded Insert (27) + M3 Threaded Insert (28) + M3 Threaded Insert (29) + M3 Threaded Insert (30) + M3 Threaded Insert (36)",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Place COMPOUND body2 + Belt Tensioner + M3 Threaded Insert (16) + M3 Threaded Insert (26) + M3 Threaded Insert (27) + M3 Threaded Insert (28) + M3 Threaded Insert (29) + M3 Threaded Insert (30) + M3 Threaded Insert (36) as the base.",
+    "zh": "放好基件 COMPOUND body2 + Belt Tensioner + M3 Threaded Insert (16) + M3 Threaded Insert (26) + M3 Threaded Insert (27) + M3 Threaded Insert (28) + M3 Threaded Insert (29) + M3 Threaded Insert (30) + M3 Threaded Insert (36)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +7.2：warning: hold +10.0；1 part(s) not fixed +6.0；8 part(s) tied after the step -8.0；size -0.8"
+    ],
+    "en": [
+     "cost +7.2: warning: hold +10.0; 1 part(s) not fixed +6.0; 8 part(s) tied after the step -8.0; size -0.8"
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "item": "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+   "label": "SOLID",
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (107):1"
+   ],
+   "tools": [
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit SOLID, then fasten with 1 × M3x8 SHCS (107) (hex key 2.5 mm).",
+    "zh": "装上 SOLID，再用 1 × M3x8 SHCS (107) 固定 (hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -4.5：touches the previous step -3.0；1 part(s) tied after the step -1.0；size -0.5",
+     "其他可行的候选：NEMA17 Stepper:1, GT2 16T:1, Z Motor Mount:1（+14.2），NEMA17 Stepper:1, GT2 16T:1, Z Motor Mount:1, GT2 188mm Belt Loop:1（+15.8），5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1, GT2 188mm Belt Loop:1（+18.8）",
+     "不选 body1：装上 M3 Threaded Insert (37) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了",
+     "不选 625 2RS (1):3：装上 625 2RS (1) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了",
+     "不选 625 2RS (2):1：装上 625 2RS (2) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了"
+    ],
+    "en": [
+     "cost -4.5: touches the previous step -3.0; 1 part(s) tied after the step -1.0; size -0.5",
+     "other feasible candidates: NEMA17 Stepper:1, GT2 16T:1, Z Motor Mount:1 (+14.2), NEMA17 Stepper:1, GT2 16T:1, Z Motor Mount:1, GT2 188mm Belt Loop:1 (+15.8), 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1, GT2 188mm Belt Loop:1 (+18.8)",
+     "not body1: once M3 Threaded Insert (37) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in",
+     "not 625 2RS (1):3: once 625 2RS (1) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in",
+     "not 625 2RS (2):1: once 625 2RS (2) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "item": "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/NEMA17 Stepper:1",
+   "with": [
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/Z Motor Mount:1"
+   ],
+   "subassembly": true,
+   "label": "NEMA17 Stepper + GT2 16T + Z Motor Mount",
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (17):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x10 BHCS (18):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (3):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (5):1",
+    "Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/M3x8 SHCS (6):1"
+   ],
+   "tools": [
+    "hex key 2.5 mm",
+    "hex key 3 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit NEMA17 Stepper + GT2 16T + Z Motor Mount, then fasten with 1 × M5x10 BHCS (17); 1 × M5x10 BHCS (18); 1 × M3x8 SHCS (3); 1 × M3x8 SHCS (5); 1 × M3x8 SHCS (6) (hex key 2.5 mm, hex key 3 mm).",
+    "zh": "装上 NEMA17 Stepper + GT2 16T + Z Motor Mount，再用 1 × M5x10 BHCS (17); 1 × M5x10 BHCS (18); 1 × M3x8 SHCS (3); 1 × M3x8 SHCS (5); 1 × M3x8 SHCS (6) 固定 (hex key 2.5 mm, hex key 3 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +14.2：warning: hold +10.0；1 part(s) not fixed +6.0；size -1.8",
+     "其他可行的候选：NEMA17 Stepper:1, GT2 16T:1, Z Motor Mount:1, GT2 188mm Belt Loop:1（+15.8），5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1, GT2 188mm Belt Loop:1（+21.8）",
+     "不选 body1：装上 M3 Threaded Insert (37) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了",
+     "不选 625 2RS (1):3：装上 625 2RS (1) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了",
+     "不选 625 2RS (2):1：装上 625 2RS (2) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了"
+    ],
+    "en": [
+     "cost +14.2: warning: hold +10.0; 1 part(s) not fixed +6.0; size -1.8",
+     "other feasible candidates: NEMA17 Stepper:1, GT2 16T:1, Z Motor Mount:1, GT2 188mm Belt Loop:1 (+15.8), 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1, GT2 188mm Belt Loop:1 (+21.8)",
+     "not body1: once M3 Threaded Insert (37) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in",
+     "not 625 2RS (1):3: once 625 2RS (1) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in",
+     "not 625 2RS (2):1: once 625 2RS (2) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "item": "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+   "with": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS:1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+    "Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1"
+   ],
+   "subassembly": true,
+   "label": "5x60 Shaft - With Flat (1) + 625 2RS (1) + 625 2RS (2) + 625 2RS + GT2 20T 9mm (2) + GT2 80T Pulley Powge + GT2 188mm Belt Loop",
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (26):4",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (27):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (28):1",
+    "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/M5 1mm Shim (29):1"
+   ],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit 5x60 Shaft - With Flat (1) + 625 2RS (1) + 625 2RS (2) + 625 2RS + GT2 20T 9mm (2) + GT2 80T Pulley Powge + GT2 188mm Belt Loop, then fasten with 1 × M5 1mm Shim (26); 1 × M5 1mm Shim (27); 1 × M5 1mm Shim (28); 1 × M5 1mm Shim (29).",
+    "zh": "装上 5x60 Shaft - With Flat (1) + 625 2RS (1) + 625 2RS (2) + 625 2RS + GT2 20T 9mm (2) + GT2 80T Pulley Powge + GT2 188mm Belt Loop，再用 1 × M5 1mm Shim (26); 1 × M5 1mm Shim (27); 1 × M5 1mm Shim (28); 1 × M5 1mm Shim (29) 固定。"
+   },
+   "why": {
+    "zh": [
+     "代价 +11.8：warning: hold +10.0；1 part(s) not fixed +6.0；touches the previous step -3.0；size -1.2",
+     "其他可行的候选：GT2 188mm Belt Loop:1（+25.9）",
+     "不选 body1：装上 M3 Threaded Insert (37) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了",
+     "不选 625 2RS (1):3：装上 625 2RS (1) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了",
+     "不选 625 2RS (2):1：装上 625 2RS (2) 之后，5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 就装不进去了"
+    ],
+    "en": [
+     "cost +11.8: warning: hold +10.0; 1 part(s) not fixed +6.0; touches the previous step -3.0; size -1.2",
+     "other feasible candidates: GT2 188mm Belt Loop:1 (+25.9)",
+     "not body1: once M3 Threaded Insert (37) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in",
+     "not 625 2RS (1):3: once 625 2RS (1) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (2):1, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in",
+     "not 625 2RS (2):1: once 625 2RS (2) is in, 5x60 Shaft - With Flat (1):1, 625 2RS (1):3, 625 2RS:1, GT2 20T 9mm (2):1, GT2 80T Pulley Powge:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "item": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+   "with": [
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (35):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3 Threaded Insert (37):1"
+   ],
+   "label": "COMPOUND body1 + M3 Threaded Insert (35) + M3 Threaded Insert (37)",
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (94):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M3x8 SHCS (106):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (2):11",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (3):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (6):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (7):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (8):1",
+    "Z Assembly:1/Z Belt Drive A:3/M3x40 SHCS (9):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (14):1",
+    "Z Assembly:1/Z Belt Drive A:3/M5x40 SHCS (15):1"
+   ],
+   "tools": [
+    "hex key 2.5 mm",
+    "hex key 4 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit COMPOUND body1 + M3 Threaded Insert (35) + M3 Threaded Insert (37), then fasten with 1 × M3x8 SHCS (94); 1 × M3x8 SHCS (106); 1 × M3x40 SHCS (2); 1 × M3x40 SHCS (3); 1 × M3x40 SHCS (6); 1 × M3x40 SHCS (7); 1 × M3x40 SHCS (8); 1 × M3x40 SHCS (9); 1 × M5x40 SHCS (14); 1 × M5x40 SHCS (15) (hex key 2.5 mm, hex key 4 mm).",
+    "zh": "装上 COMPOUND body1 + M3 Threaded Insert (35) + M3 Threaded Insert (37)，再用 1 × M3x8 SHCS (94); 1 × M3x8 SHCS (106); 1 × M3x40 SHCS (2); 1 × M3x40 SHCS (3); 1 × M3x40 SHCS (6); 1 × M3x40 SHCS (7); 1 × M3x40 SHCS (8); 1 × M3x40 SHCS (9); 1 × M5x40 SHCS (14); 1 × M5x40 SHCS (15) 固定 (hex key 2.5 mm, hex key 4 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -8.0：touches the previous step -3.0；3 part(s) tied after the step -3.0；size -2.0",
+     "不选 Rubber Foot (3):1：装上 Rubber Foot (3) 之后，后面的 1 个紧固件或垫片就够不到、放不进了（M3x8 SHCS (106)）"
+    ],
+    "en": [
+     "cost -8.0: touches the previous step -3.0; 3 part(s) tied after the step -3.0; size -2.0",
+     "not Rubber Foot (3):1: once Rubber Foot (3) is in, the tool can no longer reach 1 later fastener(s) (M3x8 SHCS (106))"
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "item": "Z Assembly:1/Z Belt Drive A:3/Rubber Foot (3):1",
+   "label": "Rubber Foot (3)",
+   "fasteners": [
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5x16 BHCS (14):1",
+    "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/M5 Hex Nut (13):1"
+   ],
+   "tools": [
+    "hex key 3 mm",
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Rubber Foot (3), then fasten with 1 × M5x16 BHCS (14); 1 × M5 Hex Nut (13) (hex key 3 mm, wrench).",
+    "zh": "装上 Rubber Foot (3)，再用 1 × M5x16 BHCS (14); 1 × M5 Hex Nut (13) 固定 (hex key 3 mm, wrench)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +8.1：warning: hold +10.0；1 part(s) tied after the step -1.0；size -0.9"
+    ],
+    "en": [
+     "cost +8.1: warning: hold +10.0; 1 part(s) tied after the step -1.0; size -0.9"
+    ]
+   }
+  }
+ ],
+ "warnings": [],
+ "note": "planned forward by cad2mise-plan (0.2, M3)",
+ "planner": {
+  "name": "forward rule planner (M3)",
+  "cost": {
+   "warn": 10.0,
+   "warn_sunk": 1.0,
+   "loose": 3.0,
+   "loose_unstable": 6.0,
+   "turn": 4.0,
+   "limited": 0.5,
+   "many_fasteners": 1.0,
+   "continuity": -3.0,
+   "tied": -1.0,
+   "size": -2.0,
+   "repeat": -3.0,
+   "glue_early": 12.0,
+   "degrades_tool": 10.0
+  },
+  "backtracks": 0,
+  "evaluated": 41,
+  "seconds": 22.5,
+  "complete": true,
+  "base_candidates": [
+   "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2",
+   "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body1",
+   "Z Assembly:1/Z Belt Drive A:3/Base Plate:1/=>[0:1:1:572]",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1",
+   "Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/625 2RS (1):3"
+  ],
+  "base_chosen": "Z Assembly:1/Z Belt Drive A:3/=>[0:1:1:605]/body2"
+ }
+}

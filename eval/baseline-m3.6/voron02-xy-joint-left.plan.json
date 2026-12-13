@@ -1,0 +1,841 @@
+{
+ "schema": "cad2mise/assembly_plan",
+ "version": "0.2-m3.5",
+ "units": "mm",
+ "source": {
+  "file": "model.step"
+ },
+ "base": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+ "items": [
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1",
+   "label": "Spacers body1",
+   "kind": "made",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):8",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ],
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2",
+   "label": "Spacers body2",
+   "kind": "made",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1",
+   "label": "XY Joint Left Upper",
+   "kind": "made",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):7",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x10 Self Tapper (2):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+   "label": "XY Joint Left Lower",
+   "kind": "made",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):9",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x10 Self Tapper (2):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:5",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:7",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:8",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x6 BHCS (4):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x10 Self Tapper (2):2",
+   "label": "M2x10 Self Tapper (2)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x10 Self Tapper (2):2"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 10.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):3",
+   "label": "M3x12 BHCS (3)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):3"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):5",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3",
+   "label": "M3x25 BHCS",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):7",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 25.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:6",
+   "label": "M2x6 FHCS",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:6"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 10642",
+    "tool": "hex key 1.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x6 BHCS (4):2",
+   "label": "M3x6 BHCS (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x6 BHCS (4):2"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 6.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):4",
+   "label": "M3x12 BHCS (3)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):4"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:7",
+   "label": "M2x6 FHCS",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:7"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 10642",
+    "tool": "hex key 1.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:8",
+   "label": "M2x6 FHCS",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:8"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 10642",
+    "tool": "hex key 1.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:5",
+   "label": "M2x6 FHCS",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:5"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.0,
+    "length": 6.0,
+    "standard": "ISO 10642",
+    "tool": "hex key 1.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4",
+   "label": "M3x25 BHCS",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):8",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):9",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 25.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3",
+   "label": "F623-RS (2)",
+   "kind": "purchased",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):3",
+   "label": "M3 Washer (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):3"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):7",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 3.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):4",
+   "label": "F623-RS (2)",
+   "kind": "purchased",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):4"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):4",
+   "label": "M3 Washer (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):4"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 3.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):1",
+   "label": "F623-RS (2)",
+   "kind": "purchased",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):1"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):2",
+   "label": "F623-RS (2)",
+   "kind": "purchased",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):2"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4"
+   ],
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):1",
+   "label": "M3 Washer (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):1"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):8",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 3.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):2",
+   "label": "M3 Washer (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):2"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):9",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 3.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):7",
+   "label": "M3 Washer (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):7"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 3.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):9",
+   "label": "M3 Washer (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):9"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 3.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):8",
+   "label": "M3 Washer (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):8"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 3.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):6",
+   "label": "M3 Washer (4)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):6"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2"
+   ],
+   "fastener": {
+    "type": "washer",
+    "thread": 3.0,
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):3",
+   "label": "M3 Threaded Insert (4)",
+   "kind": "purchased",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):3"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):4",
+   "label": "M3 Threaded Insert (4)",
+   "kind": "purchased",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):4"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):4",
+   "label": "M3 Hexnut (7)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):4"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x6 BHCS (4):2"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "tool": "wrench",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):5",
+   "label": "M3 Hexnut (7)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):5"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):3"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "tool": "wrench",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):6",
+   "label": "M3 Hexnut (7)",
+   "kind": "fastener",
+   "parts": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):6"
+   ],
+   "touches": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):4"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 3.0,
+    "tool": "wrench",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  }
+ ],
+ "constraints": [],
+ "order": [],
+ "steps": [
+  {
+   "index": 1,
+   "item": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+   "with": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):4"
+   ],
+   "label": "XY Joint Left Lower + 2 × M3 Threaded Insert (4)",
+   "fasteners": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:5",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:7",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:8",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x6 BHCS (4):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):4"
+   ],
+   "tools": [
+    "hex key 1.5 mm",
+    "hex key 2 mm",
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Place XY Joint Left Lower + 2 × M3 Threaded Insert (4) as the base, then fit 4 × M2x6 FHCS; 1 × M3x6 BHCS (4); 1 × M3 Hexnut (7) (hex key 1.5 mm, hex key 2 mm, wrench).",
+    "zh": "放好基件 XY Joint Left Lower + 2 × M3 Threaded Insert (4)，再装 4 × M2x6 FHCS; 1 × M3x6 BHCS (4); 1 × M3 Hexnut (7) (hex key 1.5 mm, hex key 2 mm, wrench)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +29.0：warning: hold +10.0；warning: hold +10.0；2 part(s) not fixed +12.0；1 part(s) tied after the step -1.0；size -2.0"
+    ],
+    "en": [
+     "cost +29.0: warning: hold +10.0; warning: hold +10.0; 2 part(s) not fixed +12.0; 1 part(s) tied after the step -1.0; size -2.0"
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "item": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1",
+   "with": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2"
+   ],
+   "label": "XY Joint Left Upper + 2 × F623-RS (2) + Spacers body2",
+   "fasteners": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x10 Self Tapper (2):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):7",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):5",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):6"
+   ],
+   "tools": [
+    "hex key 2 mm",
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit XY Joint Left Upper + 2 × F623-RS (2) + Spacers body2, then fasten with 1 × M2x10 Self Tapper (2); 2 × M3x12 BHCS (3); 1 × M3x25 BHCS; 4 × M3 Washer (4); 2 × M3 Hexnut (7) (hex key 2 mm, wrench).",
+    "zh": "装上 XY Joint Left Upper + 2 × F623-RS (2) + Spacers body2，再用 1 × M2x10 Self Tapper (2); 2 × M3x12 BHCS (3); 1 × M3x25 BHCS; 4 × M3 Washer (4); 2 × M3 Hexnut (7) 固定 (hex key 2 mm, wrench)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -8.8：touches the previous step -3.0；4 part(s) tied after the step -4.0；size -1.8",
+     "其他可行的候选：XY Joint Left Upper:1, body1, F623-RS (2):1, F623-RS (2):2（-8.8），XY Joint Left Upper:1（-5.8），body2（+12.9）"
+    ],
+    "en": [
+     "cost -8.8: touches the previous step -3.0; 4 part(s) tied after the step -4.0; size -1.8",
+     "other feasible candidates: XY Joint Left Upper:1, body1, F623-RS (2):1, F623-RS (2):2 (-8.8), XY Joint Left Upper:1 (-5.8), body2 (+12.9)"
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "item": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1",
+   "with": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):2"
+   ],
+   "label": "Spacers body1 + 2 × F623-RS (2)",
+   "fasteners": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):8",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):9"
+   ],
+   "tools": [
+    "hex key 2 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Spacers body1 + 2 × F623-RS (2), then fasten with 1 × M3x25 BHCS; 4 × M3 Washer (4) (hex key 2 mm).",
+    "zh": "装上 Spacers body1 + 2 × F623-RS (2)，再用 1 × M3x25 BHCS; 4 × M3 Washer (4) 固定 (hex key 2 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -6.1：touches the previous step -3.0；3 part(s) tied after the step -3.0；size -0.1",
+     "其他可行的候选：body1（+12.9）"
+    ],
+    "en": [
+     "cost -6.1: touches the previous step -3.0; 3 part(s) tied after the step -3.0; size -0.1",
+     "other feasible candidates: body1 (+12.9)"
+    ]
+   }
+  }
+ ],
+ "warnings": [],
+ "note": "planned forward by cad2mise-plan (0.2, M3)",
+ "planner": {
+  "name": "forward rule planner (M3)",
+  "cost": {
+   "warn": 10.0,
+   "warn_sunk": 1.0,
+   "loose": 3.0,
+   "loose_unstable": 6.0,
+   "turn": 4.0,
+   "limited": 0.5,
+   "many_fasteners": 1.0,
+   "continuity": -3.0,
+   "tied": -1.0,
+   "size": -2.0,
+   "repeat": -3.0,
+   "glue_early": 12.0,
+   "degrades_tool": 10.0
+  },
+  "backtracks": 0,
+  "evaluated": 7,
+  "seconds": 1.5,
+  "complete": true,
+  "base_candidates": [
+   "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+   "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1",
+   "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2",
+   "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1",
+   "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3"
+  ],
+  "base_chosen": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+ }
+}

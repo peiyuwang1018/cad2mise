@@ -1,0 +1,431 @@
+{
+ "schema": "cad2mise/check",
+ "version": "0.2-m3.5",
+ "base": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+ "steps": [
+  {
+   "index": 1,
+   "item": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+   "label": "XY Joint Left Lower",
+   "with": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Threaded Inserts (6):1/M3 Threaded Insert (4):4"
+   ],
+   "directions": {},
+   "fasteners": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:5",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:7",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x6 FHCS:8",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x6 BHCS (4):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):4"
+   ],
+   "level": "warn",
+   "direction": null,
+   "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 M3 Threaded Insert (4):3, M3 Threaded Insert (4):4 压入或热熔进 XY Joint Left Lower:1",
+      "en": "prepared on the bench: M3 Threaded Insert (4):3, M3 Threaded Insert (4):4 pressed or heat-set into XY Joint Left Lower:1 first"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "基件",
+      "en": "base"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：6 个顺手",
+      "en": "tools: 6 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "M3 Threaded Insert (4):3：还没有固定，也放不稳，需要扶住",
+      "en": "M3 Threaded Insert (4):3：not fixed and does not rest: needs holding"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "warn",
+     "text": {
+      "zh": "M3 Threaded Insert (4):4：还没有固定，也放不稳，需要扶住",
+      "en": "M3 Threaded Insert (4):4：not fixed and does not rest: needs holding"
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "item": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1",
+   "label": "XY Joint Left Upper",
+   "with": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2"
+   ],
+   "directions": {
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):4": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fasteners": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M2x10 Self Tapper (2):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x12 BHCS (3):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):3",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/M3 Washer (4):4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):6",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):7",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):5",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Nuts (23):2/M3 Hexnut (7):6"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "XY Joint Left Upper:1：沿首选方向放入（拆出方向 +z，压住它的 4 颗螺钉的轴线，钉头一侧）",
+      "en": "XY Joint Left Upper:1：goes in along its preferred direction (removal +z: axis of the 4 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x",
+       "+y",
+       "−y",
+       "+z"
+      ],
+      "preferred": "+z"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F623-RS (2):3：可以放入（可行方向 +x, −y）",
+      "en": "F623-RS (2):3：can go in (free directions +x, −y)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−y"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F623-RS (2):4：可以放入（可行方向 +x, +y, −y）",
+      "en": "F623-RS (2):4：can go in (free directions +x, +y, −y)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "+y",
+       "−y"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "body2：可以放入（可行方向 +x, +y, −y）",
+      "en": "body2：can go in (free directions +x, +y, −y)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "+y",
+       "−y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 4 个零件，手扶住直到紧固件装好；接触 XY Joint Left Lower:1；由 M2x10 Self Tapper (2)、M3x25 BHCS 穿过连到已装部分",
+      "en": "4 parts put in together and held until fastened; touches XY Joint Left Lower:1; joined to the rest by M2x10 Self Tapper (2), M3x25 BHCS passing through"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M3 Washer (4) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M3 Washer (4) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：10 个顺手",
+      "en": "tools: 10 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "XY Joint Left Upper:1：已固定",
+      "en": "XY Joint Left Upper:1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F623-RS (2):3：已固定",
+      "en": "F623-RS (2):3：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F623-RS (2):4：已固定",
+      "en": "F623-RS (2):4：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "body2：已固定",
+      "en": "body2：fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "item": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1",
+   "label": "Spacers body1",
+   "with": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):2"
+   ],
+   "directions": {
+    "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/F623-RS (2):2": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fasteners": [
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Screws (14):1/M3x25 BHCS:4",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):1",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (1) (1):1/M3 Washer (4):2",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):8",
+    "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/Washers (3):1/M3 Washer (4):9"
+   ],
+   "level": "ok",
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "body1：可以放入（可行方向 −x, +y）",
+      "en": "body1：can go in (free directions −x, +y)"
+     },
+     "data": {
+      "free": [
+       "−x",
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F623-RS (2):1：可以放入（可行方向 +x, −x, +y）",
+      "en": "F623-RS (2):1：can go in (free directions +x, −x, +y)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x",
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F623-RS (2):2：可以放入（可行方向 −x, +y）",
+      "en": "F623-RS (2):2：can go in (free directions −x, +y)"
+     },
+     "data": {
+      "free": [
+       "−x",
+       "+y"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 3 个零件，手扶住直到紧固件装好；接触 XY Joint Left Upper:1；由 M3x25 BHCS 穿过连到已装部分",
+      "en": "3 parts put in together and held until fastened; touches XY Joint Left Upper:1; joined to the rest by M3x25 BHCS passing through"
+     }
+    },
+    {
+     "check": "orient",
+     "level": "info",
+     "text": {
+      "zh": "工件转向：放入方向由 +z 变为 −x",
+      "en": "work turned: insertion side changes from +z to −x"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M3 Washer (4) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M3 Washer (4) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：5 个顺手",
+      "en": "tools: 5 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "body1：已固定",
+      "en": "body1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F623-RS (2):1：已固定",
+      "en": "F623-RS (2):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F623-RS (2):2：已固定",
+      "en": "F623-RS (2):2：fixed"
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "steps": 3,
+  "error_steps": 0,
+  "warn_steps": 1,
+  "errors": {},
+  "warnings": {
+   "hold": 2
+  },
+  "turns": 1,
+  "loose_at_end": [],
+  "parts_missing": [],
+  "fasteners_unused": []
+ },
+ "planner": {
+  "name": "forward rule planner (M3)",
+  "cost": {
+   "warn": 10.0,
+   "warn_sunk": 1.0,
+   "loose": 3.0,
+   "loose_unstable": 6.0,
+   "turn": 4.0,
+   "limited": 0.5,
+   "many_fasteners": 1.0,
+   "continuity": -3.0,
+   "tied": -1.0,
+   "size": -2.0,
+   "repeat": -3.0,
+   "glue_early": 12.0,
+   "degrades_tool": 10.0
+  },
+  "backtracks": 0,
+  "evaluated": 7,
+  "seconds": 1.5,
+  "complete": true,
+  "base_candidates": [
+   "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1",
+   "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Upper:1",
+   "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body2",
+   "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/Spacers:1/body1",
+   "Gantry:1/X Axis:1/XY Joint Left:1/Hardware (11):1/Bearing Stacks (4):1/F623 Stack (4):1/F623-RS (2):3"
+  ],
+  "base_chosen": "Gantry:1/X Axis:1/XY Joint Left:1/Printed Parts (11):1/XY Joint Left Lower:1"
+ }
+}

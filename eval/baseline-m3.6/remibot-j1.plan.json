@@ -1,0 +1,3255 @@
+{
+ "schema": "cad2mise/assembly_plan",
+ "version": "0.2-m3.5",
+ "units": "mm",
+ "source": {
+  "file": "model.step"
+ },
+ "base": "Base_TEST:1",
+ "items": [
+  {
+   "id": "MA-p-45-36:4/=>[0:1:1:354]+152",
+   "label": "MA-p-45-36 (unit of 153)",
+   "kind": "purchased",
+   "parts": [
+    "MA-p-45-36:4/=>[0:1:1:354]",
+    "MA-p-45-36:4/Cover AK40_AK45 v12:1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/=>[0:1:1:353]",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/530480810:1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/530480650:1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/2200980471:1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/2200980471:2",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (97):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (48):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (47):1/Uproszczony prymityw (50):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (47):1/Uproszczony prymityw (49):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (45):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (3):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (18):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (98):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (96):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (107):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (17):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (110):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (55):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (52):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (51):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (54):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (53):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (56):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (61):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (60):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (58):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (59):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (10):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (7):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (64):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (62):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (63):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (111):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (106):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (6):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (57):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (9):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (8):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (142):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (143):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (137):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (114):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (141):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (113):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (115):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (136):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (112):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/CHIP-LED0603:1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/CHIP-LED0603:2",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/CHIP-LED0603:3",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (37):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (24):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (27):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (26):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (35):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (36):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (31):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (30):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (41):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (42):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (23):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (38):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (127):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (129):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (116):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (125):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (135):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (134):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (132):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (128):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (126):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (130):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (133):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (117):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (118):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (139):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (122):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (124):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (131):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (120):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (140):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (119):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (121):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (138):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (123):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (1):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (1):2",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (14):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (103):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (66):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (79):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (102):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (29):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (91):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (19):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (89):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (68):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (73):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (109):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (15):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (67):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (75):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (13):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (80):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (95):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (13):2",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (71):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (72):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (69):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (5):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (25):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (43):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (87):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (101):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (100):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (104):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (32):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (82):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (65):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (81):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (83):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (4):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (108):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (12):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (74):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (21):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (33):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (78):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (93):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (16):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (76):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (85):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (70):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (86):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (44):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (94):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (84):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (2):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (39):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (90):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (20):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (77):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (22):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (28):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (34):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (88):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (99):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (92):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (105):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (11):1",
+    "MA-p-45-36:4/MD20_HW_v1.0:1/MD20 v2:1/Packages:1/Uproszczony prymityw (40):1"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:10",
+    "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:9",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:27",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:28",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:29",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:30",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:31",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:32",
+    "零部件54:1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "AWC-16-5M100:1/AWC-16-5M100-idler_body:1+4",
+   "label": "AWC-16-5M100-idler_body (unit of 5)",
+   "kind": "purchased",
+   "parts": [
+    "AWC-16-5M100:1/AWC-16-5M100-idler_body:1",
+    "AWC-16-5M100:1/606-ZZ:1",
+    "AWC-16-5M100:1/FA32(0):1",
+    "AWC-16-5M100:1/FA32(0):2",
+    "AWC-16-5M100:1/CIRCLIP-17:1"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain:1",
+    "零部件52:1",
+    "零部件53:1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "AXK4060:1/=>[0:1:1:7]+2",
+   "label": "COMPOUND (unit of 3)",
+   "kind": "purchased",
+   "parts": [
+    "AXK4060:1/=>[0:1:1:7]",
+    "AXK4060:1/零部件7:1",
+    "AXK4060:1/零部件7:2"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:6",
+    "J1_Bearing_Mount:1",
+    "Link1:1/body1",
+    "Link1:1/body2",
+    "Link1:1/body3"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "J1_Output_Shaft:1",
+   "label": "J1_Output_Shaft",
+   "kind": "made",
+   "parts": [
+    "J1_Output_Shaft:1"
+   ],
+   "touches": [
+    "6808ZZ:1",
+    "6808ZZ:2",
+    "Base_TEST:1",
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:7",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:3",
+    "Link1:1/body2"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "J1_Bearing_Mount:1",
+   "label": "J1_Bearing_Mount",
+   "kind": "purchased",
+   "parts": [
+    "J1_Bearing_Mount:1"
+   ],
+   "touches": [
+    "6808ZZ:1",
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Base_TEST:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:6"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "6808ZZ:1",
+   "label": "6808ZZ",
+   "kind": "purchased",
+   "parts": [
+    "6808ZZ:1"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "J1_Bearing_Mount:1",
+    "J1_Output_Shaft:1",
+    "Link1:1/body2"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Link1:1/body1",
+   "label": "Link1 body1",
+   "kind": "made",
+   "parts": [
+    "Link1:1/body1"
+   ],
+   "touches": [
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:17",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:18",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:21",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:25",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:26",
+    "Link1:1/body2"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Link1:1/body2",
+   "label": "Link1 body2",
+   "kind": "made",
+   "parts": [
+    "Link1:1/body2"
+   ],
+   "touches": [
+    "6808ZZ:1",
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:17",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:18",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:19",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:20",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:21",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:22",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:23",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:24",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:25",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:26",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:7",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:3",
+    "J1_Output_Shaft:1",
+    "Link1:1/body1",
+    "Link1:1/body3"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Link1:1/body3",
+   "label": "Link1 body3",
+   "kind": "made",
+   "parts": [
+    "Link1:1/body3"
+   ],
+   "touches": [
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:19",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:20",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:22",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:23",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:24",
+    "Link1:1/body2"
+   ],
+   "removal_direction": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Base_TEST:1",
+    "J1_Bearing_Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Base_TEST:1",
+    "J1_Bearing_Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Base_TEST:1",
+    "J1_Bearing_Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:4",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:4"
+   ],
+   "touches": [
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Base_TEST:1",
+    "J1_Bearing_Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:5",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:5"
+   ],
+   "touches": [
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Base_TEST:1",
+    "J1_Bearing_Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:6",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:6"
+   ],
+   "touches": [
+    "AXK4060:1/=>[0:1:1:7]+2",
+    "Base_TEST:1",
+    "J1_Bearing_Mount:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:2",
+    "J1_Output_Shaft:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:1",
+    "J1_Output_Shaft:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:1",
+    "J1_Output_Shaft:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:4",
+    "J1_Output_Shaft:1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 30.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:3",
+    "J1_Output_Shaft:1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 30.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:2",
+    "J1_Output_Shaft:1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 30.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "零部件45:1",
+   "label": "零部件45",
+   "kind": "made",
+   "parts": [
+    "零部件45:1"
+   ],
+   "touches": [
+    "6808ZZ:2",
+    "Base_TEST:1",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:1",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:2",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:3",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:4",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:5",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:4"
+   ],
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "6808ZZ:2",
+   "label": "6808ZZ",
+   "kind": "purchased",
+   "parts": [
+    "6808ZZ:2"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "J1_Output_Shaft:1",
+    "零部件45:1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+   "label": "AW32-5M100-A-H10_a",
+   "kind": "made",
+   "parts": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1"
+   ],
+   "touches": [
+    "6808ZZ:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:7",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:8",
+    "J1_Output_Shaft:1",
+    "beltcover:2",
+    "零部件53:1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+   "label": "AW32-5M100-A-H10_a",
+   "kind": "made",
+   "parts": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:10",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:11",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:12",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:13",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:14",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:15",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:16",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:9",
+    "MA-p-45-36:4/=>[0:1:1:354]+152",
+    "beltcover:1",
+    "零部件53:1"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "beltcover:1",
+   "label": "beltcover",
+   "kind": "made",
+   "parts": [
+    "beltcover:1"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:10",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:11",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:12",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:13",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:14",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:15",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:16",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:9"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "beltcover:2",
+   "label": "beltcover",
+   "kind": "made",
+   "parts": [
+    "beltcover:2"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:7",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:8"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "零部件52:1",
+   "label": "零部件52",
+   "kind": "made",
+   "parts": [
+    "零部件52:1"
+   ],
+   "touches": [
+    "AWC-16-5M100:1/AWC-16-5M100-idler_body:1+4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain:1"
+   ],
+   "removal_direction": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "零部件53:1",
+   "label": "零部件53",
+   "kind": "made",
+   "parts": [
+    "零部件53:1"
+   ],
+   "touches": [
+    "AWC-16-5M100:1/AWC-16-5M100-idler_body:1+4",
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1"
+   ],
+   "removal_direction": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "零部件54:1",
+   "label": "零部件54",
+   "kind": "made",
+   "parts": [
+    "零部件54:1"
+   ],
+   "touches": [
+    "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:10",
+    "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:9",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:6",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "removal_direction": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "AWC-16-5M100:1/AWC-16-5M100-idler_body:1+4",
+    "Base_TEST:1",
+    "Prevailing Torque Type Hexagon Regular Nut ISO 7040 - M6 Steel 6 Plain:1",
+    "零部件52:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 6.0,
+    "length": 40.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Prevailing Torque Type Hexagon Regular Nut ISO 7040 - M6 Steel 6 Plain:1",
+   "label": "Prevailing Torque Type Hexagon Regular Nut ISO 7040 - M6 Steel 6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Prevailing Torque Type Hexagon Regular Nut ISO 7040 - M6 Steel 6 Plain:1"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain:1"
+   ],
+   "fastener": {
+    "type": "nut",
+    "thread": 5.0,
+    "standard": "ISO 7040",
+    "tool": "wrench",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:4",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:4"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 10.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 6.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 6.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 6.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:4",
+   "label": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:4"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 6.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:5",
+   "label": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:5"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 6.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:6",
+   "label": "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:6"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "零部件45:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 6.0,
+    "standard": "ISO 7380",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:4",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:4"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:5",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:5"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:6",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:6"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:7",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:7"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:8",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:8"
+   ],
+   "touches": [
+    "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:9",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:9"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:10",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:10"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:11",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:11"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:12",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:12"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:13",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:13"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:14",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:14"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:15",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:15"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:16",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:16"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "beltcover:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:3",
+    "J1_Output_Shaft:1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:3",
+    "J1_Output_Shaft:1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "J1_Output_Shaft:1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:7",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:7"
+   ],
+   "touches": [
+    "J1_Output_Shaft:1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 4.0,
+    "length": 16.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 3 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:2",
+    "J1_Output_Shaft:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 25.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:1",
+    "J1_Output_Shaft:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 25.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:2",
+    "J1_Output_Shaft:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 25.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:4",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:4"
+   ],
+   "touches": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:1",
+    "J1_Output_Shaft:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 25.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "Link1:1/body1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "Link1:1/body1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "Link1:1/body2",
+    "Link1:1/body3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:4",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:4"
+   ],
+   "touches": [
+    "Link1:1/body2",
+    "Link1:1/body3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:17",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:17"
+   ],
+   "touches": [
+    "Link1:1/body1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:18",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:18"
+   ],
+   "touches": [
+    "Link1:1/body1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:19",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:19"
+   ],
+   "touches": [
+    "Link1:1/body2",
+    "Link1:1/body3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:20",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:20"
+   ],
+   "touches": [
+    "Link1:1/body2",
+    "Link1:1/body3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:21",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:21"
+   ],
+   "touches": [
+    "Link1:1/body1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:22",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:22"
+   ],
+   "touches": [
+    "Link1:1/body2",
+    "Link1:1/body3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:23",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:23"
+   ],
+   "touches": [
+    "Link1:1/body2",
+    "Link1:1/body3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:24",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:24"
+   ],
+   "touches": [
+    "Link1:1/body2",
+    "Link1:1/body3"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:25",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:25"
+   ],
+   "touches": [
+    "Link1:1/body1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:26",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:26"
+   ],
+   "touches": [
+    "Link1:1/body1",
+    "Link1:1/body2"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    1.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:9",
+   "label": "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:9"
+   ],
+   "touches": [
+    "MA-p-45-36:4/=>[0:1:1:354]+152",
+    "零部件54:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 10642",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:10",
+   "label": "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:10"
+   ],
+   "touches": [
+    "MA-p-45-36:4/=>[0:1:1:354]+152",
+    "零部件54:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 10642",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:5",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:5"
+   ],
+   "touches": [
+    "MA-p-45-36:4/=>[0:1:1:354]+152",
+    "零部件54:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:6",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:6"
+   ],
+   "touches": [
+    "MA-p-45-36:4/=>[0:1:1:354]+152",
+    "零部件54:1"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 12.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:1",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:1"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:2",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:2"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:3",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:3"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:4",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:4"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:5",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:5"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:6",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:6"
+   ],
+   "touches": [
+    "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 2.5,
+    "length": 20.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:27",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:27"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:28",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:28"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:29",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:29"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:30",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:30"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:31",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:31"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:32",
+   "label": "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain",
+   "kind": "fastener",
+   "parts": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:32"
+   ],
+   "touches": [
+    "Base_TEST:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152"
+   ],
+   "fastener": {
+    "type": "screw",
+    "thread": 3.0,
+    "length": 8.0,
+    "standard": "ISO 4762",
+    "tool": "hex key 2.5 mm",
+    "source": "shape"
+   },
+   "removal_direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "Base_TEST:1",
+   "label": "Base_TEST",
+   "kind": "made",
+   "parts": [
+    "Base_TEST:1"
+   ],
+   "touches": [
+    "6808ZZ:1",
+    "6808ZZ:2",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:1",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:2",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:3",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:4",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:5",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:27",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:28",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:29",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:30",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:31",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:32",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain:1",
+    "J1_Bearing_Mount:1",
+    "J1_Output_Shaft:1",
+    "MA-p-45-36:4/=>[0:1:1:354]+152",
+    "Prevailing Torque Type Hexagon Regular Nut ISO 7040 - M6 Steel 6 Plain:1",
+    "零部件45:1"
+   ]
+  }
+ ],
+ "constraints": [],
+ "order": [],
+ "steps": [
+  {
+   "index": 1,
+   "item": "Base_TEST:1",
+   "label": "Base_TEST",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Place Base_TEST as the base.",
+    "zh": "放好基件 Base_TEST。"
+   },
+   "why": {
+    "zh": [
+     "代价 -3.0：1 part(s) tied after the step -1.0；size -2.0"
+    ],
+    "en": [
+     "cost -3.0: 1 part(s) tied after the step -1.0; size -2.0"
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "item": "MA-p-45-36:4/=>[0:1:1:354]+152",
+   "label": "MA-p-45-36 (unit of 153)",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:27",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:28",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:29",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:30",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:31",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:32"
+   ],
+   "tools": [
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit MA-p-45-36 (unit of 153), then fasten with 6 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain (hex key 2.5 mm).",
+    "zh": "装上 MA-p-45-36 (unit of 153)，再用 6 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain 固定 (hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -4.9：touches the previous step -3.0；1 part(s) tied after the step -1.0；size -0.9",
+     "其他可行的候选：AWC-16-5M100-idler_body:1+4, 零部件52:1（-2.0），AW32-5M100-A-H10_a:1, 6808ZZ:2, 零部件45:1（-1.2），零部件45:1, 6808ZZ:2（-1.1）",
+     "不选 6808ZZ:1：装上 6808ZZ 之后，J1_Output_Shaft:1 就装不进去了",
+     "不选 J1_Bearing_Mount:1：装上 J1_Bearing_Mount 之后，6808ZZ:1 就装不进去了",
+     "不选 零部件45:1：装上 零部件45 之后，6808ZZ:2 就装不进去了"
+    ],
+    "en": [
+     "cost -4.9: touches the previous step -3.0; 1 part(s) tied after the step -1.0; size -0.9",
+     "other feasible candidates: AWC-16-5M100-idler_body:1+4, 零部件52:1 (-2.0), AW32-5M100-A-H10_a:1, 6808ZZ:2, 零部件45:1 (-1.2), 零部件45:1, 6808ZZ:2 (-1.1)",
+     "not 6808ZZ:1: once 6808ZZ is in, J1_Output_Shaft:1 can no longer get in",
+     "not J1_Bearing_Mount:1: once J1_Bearing_Mount is in, 6808ZZ:1 can no longer get in",
+     "not 零部件45:1: once 零部件45 is in, 6808ZZ:2 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "item": "零部件54:1",
+   "label": "零部件54",
+   "fasteners": [
+    "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:9",
+    "Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain:10",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:6"
+   ],
+   "tools": [
+    "hex key 2 mm",
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit 零部件54, then fasten with 2 × Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain; 2 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain (hex key 2 mm, hex key 2.5 mm).",
+    "zh": "装上 零部件54，再用 2 × Hexagon Socket Countersunk Head Screw ISO 10642 - M3 x 12 Steel 8.8 Plain; 2 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain 固定 (hex key 2 mm, hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -4.6：touches the previous step -3.0；1 part(s) tied after the step -1.0；size -0.6",
+     "其他可行的候选：AW32-5M100-A-H10_a:1（-4.2），AWC-16-5M100-idler_body:1+4, 零部件52:1（-2.0），AW32-5M100-A-H10_a:1, 6808ZZ:2, 零部件45:1（+1.8）",
+     "不选 6808ZZ:1：装上 6808ZZ 之后，J1_Output_Shaft:1 就装不进去了",
+     "不选 J1_Bearing_Mount:1：装上 J1_Bearing_Mount 之后，6808ZZ:1 就装不进去了",
+     "不选 零部件45:1：装上 零部件45 之后，6808ZZ:2 就装不进去了"
+    ],
+    "en": [
+     "cost -4.6: touches the previous step -3.0; 1 part(s) tied after the step -1.0; size -0.6",
+     "other feasible candidates: AW32-5M100-A-H10_a:1 (-4.2), AWC-16-5M100-idler_body:1+4, 零部件52:1 (-2.0), AW32-5M100-A-H10_a:1, 6808ZZ:2, 零部件45:1 (+1.8)",
+     "not 6808ZZ:1: once 6808ZZ is in, J1_Output_Shaft:1 can no longer get in",
+     "not J1_Bearing_Mount:1: once J1_Bearing_Mount is in, 6808ZZ:1 can no longer get in",
+     "not 零部件45:1: once 零部件45 is in, 6808ZZ:2 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "item": "AWC-16-5M100:1/AWC-16-5M100-idler_body:1+4",
+   "with": [
+    "零部件52:1"
+   ],
+   "subassembly": true,
+   "label": "AWC-16-5M100-idler_body (unit of 5) + 零部件52",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain:1",
+    "Prevailing Torque Type Hexagon Regular Nut ISO 7040 - M6 Steel 6 Plain:1"
+   ],
+   "tools": [
+    "hex key 5 mm",
+    "wrench"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit AWC-16-5M100-idler_body (unit of 5) + 零部件52, then fasten with 1 × Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain; 1 × Prevailing Torque Type Hexagon Regular Nut ISO 7040 - M6 Steel 6 Plain (hex key 5 mm, wrench).",
+    "zh": "装上 AWC-16-5M100-idler_body (unit of 5) + 零部件52，再用 1 × Hexagon Socket Head Cap Screw ISO 4762 - M6 x 40 Steel 4.6 Plain; 1 × Prevailing Torque Type Hexagon Regular Nut ISO 7040 - M6 Steel 6 Plain 固定 (hex key 5 mm, wrench)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -2.0：2 part(s) tied after the step -2.0；size -0.0",
+     "其他可行的候选：AW32-5M100-A-H10_a:1（-1.2），AW32-5M100-A-H10_a:1, 6808ZZ:2, 零部件45:1（+1.8），零部件45:1, 6808ZZ:2（+1.9）",
+     "不选 6808ZZ:1：装上 6808ZZ 之后，J1_Output_Shaft:1 就装不进去了",
+     "不选 J1_Bearing_Mount:1：装上 J1_Bearing_Mount 之后，6808ZZ:1 就装不进去了",
+     "不选 零部件45:1：装上 零部件45 之后，6808ZZ:2 就装不进去了"
+    ],
+    "en": [
+     "cost -2.0: 2 part(s) tied after the step -2.0; size -0.0",
+     "other feasible candidates: AW32-5M100-A-H10_a:1 (-1.2), AW32-5M100-A-H10_a:1, 6808ZZ:2, 零部件45:1 (+1.8), 零部件45:1, 6808ZZ:2 (+1.9)",
+     "not 6808ZZ:1: once 6808ZZ is in, J1_Output_Shaft:1 can no longer get in",
+     "not J1_Bearing_Mount:1: once J1_Bearing_Mount is in, 6808ZZ:1 can no longer get in",
+     "not 零部件45:1: once 零部件45 is in, 6808ZZ:2 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "item": "HTD5M32T_act:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+   "label": "AW32-5M100-A-H10_a",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain:6"
+   ],
+   "tools": [
+    "hex key 2 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit AW32-5M100-A-H10_a, then fasten with 6 × Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain (hex key 2 mm).",
+    "zh": "装上 AW32-5M100-A-H10_a，再用 6 × Hexagon Socket Head Cap Screw ISO 4762 - M2.5 x 20 Steel 4.6 Plain 固定 (hex key 2 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -1.2：1 part(s) tied after the step -1.0；size -0.3",
+     "其他可行的候选：J1_Output_Shaft:1（+2.8），6808ZZ:2（+3.0），零部件53:1（+32.9）",
+     "不选 6808ZZ:1：装上 6808ZZ 之后，J1_Output_Shaft:1 就装不进去了",
+     "不选 J1_Bearing_Mount:1：装上 J1_Bearing_Mount 之后，6808ZZ:1 就装不进去了",
+     "不选 零部件45:1：装上 零部件45 之后，6808ZZ:2 就装不进去了"
+    ],
+    "en": [
+     "cost -1.2: 1 part(s) tied after the step -1.0; size -0.3",
+     "other feasible candidates: J1_Output_Shaft:1 (+2.8), 6808ZZ:2 (+3.0), 零部件53:1 (+32.9)",
+     "not 6808ZZ:1: once 6808ZZ is in, J1_Output_Shaft:1 can no longer get in",
+     "not J1_Bearing_Mount:1: once J1_Bearing_Mount is in, 6808ZZ:1 can no longer get in",
+     "not 零部件45:1: once 零部件45 is in, 6808ZZ:2 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "item": "J1_Output_Shaft:1",
+   "label": "J1_Output_Shaft",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:2"
+   ],
+   "tools": [
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit J1_Output_Shaft, then fasten with 3 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain; 1 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain (hex key 2.5 mm).",
+    "zh": "装上 J1_Output_Shaft，再用 3 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 16 Steel 4.6 Plain; 1 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain 固定 (hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +2.8：1 part(s) not fixed +3.0；size -0.2",
+     "其他可行的候选：6808ZZ:2（+3.0），零部件53:1（+32.9）",
+     "不选 6808ZZ:1：装上 6808ZZ 之后，J1_Output_Shaft:1 就装不进去了",
+     "不选 J1_Bearing_Mount:1：装上 J1_Bearing_Mount 之后，6808ZZ:1 就装不进去了",
+     "不选 beltcover:1：装上 beltcover 之后，零部件53:1 就装不进去了"
+    ],
+    "en": [
+     "cost +2.8: 1 part(s) not fixed +3.0; size -0.2",
+     "other feasible candidates: 6808ZZ:2 (+3.0), 零部件53:1 (+32.9)",
+     "not 6808ZZ:1: once 6808ZZ is in, J1_Output_Shaft:1 can no longer get in",
+     "not J1_Bearing_Mount:1: once J1_Bearing_Mount is in, 6808ZZ:1 can no longer get in",
+     "not beltcover:1: once beltcover is in, 零部件53:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "item": "6808ZZ:1",
+   "label": "6808ZZ",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit 6808ZZ.",
+    "zh": "装上 6808ZZ。"
+   },
+   "why": {
+    "zh": [
+     "代价 -0.0：1 part(s) not fixed +3.0；touches the previous step -3.0；size -0.0",
+     "其他可行的候选：6808ZZ:2（-0.0），零部件53:1（+35.9）",
+     "不选 AW32-5M100-A-H10_a:1：装上 AW32-5M100-A-H10_a 之后，6808ZZ:2, 零部件45:1 就装不进去了",
+     "不选 J1_Bearing_Mount:1：装上 J1_Bearing_Mount 之后，6808ZZ:1 就装不进去了",
+     "不选 body2：装上 Link1 body2 之后，6808ZZ:1, =>[0:1:1:7]+2, J1_Bearing_Mount:1 就装不进去了"
+    ],
+    "en": [
+     "cost -0.0: 1 part(s) not fixed +3.0; touches the previous step -3.0; size -0.0",
+     "other feasible candidates: 6808ZZ:2 (-0.0), 零部件53:1 (+35.9)",
+     "not AW32-5M100-A-H10_a:1: once AW32-5M100-A-H10_a is in, 6808ZZ:2, 零部件45:1 can no longer get in",
+     "not J1_Bearing_Mount:1: once J1_Bearing_Mount is in, 6808ZZ:1 can no longer get in",
+     "not body2: once Link1 body2 is in, 6808ZZ:1, =>[0:1:1:7]+2, J1_Bearing_Mount:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 8,
+   "item": "J1_Bearing_Mount:1",
+   "label": "J1_Bearing_Mount",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:6"
+   ],
+   "tools": [
+    "hex key 3 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit J1_Bearing_Mount, then fasten with 6 × Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain (hex key 3 mm).",
+    "zh": "装上 J1_Bearing_Mount，再用 6 × Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain 固定 (hex key 3 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -4.2：touches the previous step -3.0；1 part(s) tied after the step -1.0；size -0.2",
+     "其他可行的候选：6808ZZ:2（-0.0），零部件53:1（+35.9）",
+     "不选 AW32-5M100-A-H10_a:1：装上 AW32-5M100-A-H10_a 之后，6808ZZ:2, 零部件45:1 就装不进去了",
+     "不选 body2：装上 Link1 body2 之后，=>[0:1:1:7]+2, J1_Bearing_Mount:1 就装不进去了",
+     "不选 beltcover:1：装上 beltcover 之后，零部件53:1 就装不进去了"
+    ],
+    "en": [
+     "cost -4.2: touches the previous step -3.0; 1 part(s) tied after the step -1.0; size -0.2",
+     "other feasible candidates: 6808ZZ:2 (-0.0), 零部件53:1 (+35.9)",
+     "not AW32-5M100-A-H10_a:1: once AW32-5M100-A-H10_a is in, 6808ZZ:2, 零部件45:1 can no longer get in",
+     "not body2: once Link1 body2 is in, =>[0:1:1:7]+2, J1_Bearing_Mount:1 can no longer get in",
+     "not beltcover:1: once beltcover is in, 零部件53:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 9,
+   "item": "AXK4060:1/=>[0:1:1:7]+2",
+   "label": "COMPOUND (unit of 3)",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit COMPOUND (unit of 3).",
+    "zh": "装上 COMPOUND (unit of 3)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +12.9：warning: hold +10.0；1 part(s) not fixed +6.0；touches the previous step -3.0；size -0.1",
+     "其他可行的候选：6808ZZ:2（+16.0），body2, =>[0:1:1:7]+2（+34.5），零部件53:1（+48.9）",
+     "不选 AW32-5M100-A-H10_a:1：装上 AW32-5M100-A-H10_a 之后，6808ZZ:2, 零部件45:1 就装不进去了",
+     "不选 body2：装上 Link1 body2 之后，=>[0:1:1:7]+2 就装不进去了",
+     "不选 beltcover:1：装上 beltcover 之后，零部件53:1 就装不进去了"
+    ],
+    "en": [
+     "cost +12.9: warning: hold +10.0; 1 part(s) not fixed +6.0; touches the previous step -3.0; size -0.1",
+     "other feasible candidates: 6808ZZ:2 (+16.0), body2, =>[0:1:1:7]+2 (+34.5), 零部件53:1 (+48.9)",
+     "not AW32-5M100-A-H10_a:1: once AW32-5M100-A-H10_a is in, 6808ZZ:2, 零部件45:1 can no longer get in",
+     "not body2: once Link1 body2 is in, =>[0:1:1:7]+2 can no longer get in",
+     "not beltcover:1: once beltcover is in, 零部件53:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 10,
+   "item": "6808ZZ:2",
+   "label": "6808ZZ",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit 6808ZZ.",
+    "zh": "装上 6808ZZ。"
+   },
+   "why": {
+    "zh": [
+     "代价 +16.0：warning: hold +10.0；1 part(s) not fixed +6.0；size -0.0",
+     "其他可行的候选：body2（+34.5），零部件53:1（+48.9）",
+     "不选 AW32-5M100-A-H10_a:1：装上 AW32-5M100-A-H10_a 之后，6808ZZ:2, 零部件45:1 就装不进去了",
+     "不选 body1：装上 Link1 body1 之后，body2 就装不进去了",
+     "不选 body3：装上 Link1 body3 之后，body2 就装不进去了"
+    ],
+    "en": [
+     "cost +16.0: warning: hold +10.0; 1 part(s) not fixed +6.0; size -0.0",
+     "other feasible candidates: body2 (+34.5), 零部件53:1 (+48.9)",
+     "not AW32-5M100-A-H10_a:1: once AW32-5M100-A-H10_a is in, 6808ZZ:2, 零部件45:1 can no longer get in",
+     "not body1: once Link1 body1 is in, body2 can no longer get in",
+     "not body3: once Link1 body3 is in, body2 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "item": "零部件45:1",
+   "label": "零部件45",
+   "fasteners": [
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:1",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:2",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:3",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:4",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:5",
+    "Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain:4"
+   ],
+   "tools": [
+    "hex key 2.5 mm",
+    "hex key 3 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit 零部件45, then fasten with 6 × Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain; 4 × Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain (hex key 2.5 mm, hex key 3 mm).",
+    "zh": "装上 零部件45，再用 6 × Hexagon Socket Button Head Screw ISO 7380-1 - M4 x 6 Steel 4.6 Plain; 4 × Hexagon Socket Head Cap Screw ISO 4762 - M4 x 10 Steel 4.6 Plain 固定 (hex key 2.5 mm, hex key 3 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -4.0：touches the previous step -3.0；1 part(s) tied after the step -1.0；size -0.1",
+     "其他可行的候选：body2（+24.5），零部件53:1（+35.9）",
+     "不选 AW32-5M100-A-H10_a:1：装上 AW32-5M100-A-H10_a 之后，零部件45:1 就装不进去了",
+     "不选 body1：装上 Link1 body1 之后，body2 就装不进去了",
+     "不选 body3：装上 Link1 body3 之后，body2 就装不进去了"
+    ],
+    "en": [
+     "cost -4.0: touches the previous step -3.0; 1 part(s) tied after the step -1.0; size -0.1",
+     "other feasible candidates: body2 (+24.5), 零部件53:1 (+35.9)",
+     "not AW32-5M100-A-H10_a:1: once AW32-5M100-A-H10_a is in, 零部件45:1 can no longer get in",
+     "not body1: once Link1 body1 is in, body2 can no longer get in",
+     "not body3: once Link1 body3 is in, body2 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 12,
+   "item": "HTD5M32T_pas:1/AW32-5M100-A-H10:1/AW32-5M100-A-H10_a:1",
+   "label": "AW32-5M100-A-H10_a",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain:4"
+   ],
+   "tools": [
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit AW32-5M100-A-H10_a, then fasten with 4 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain (hex key 2.5 mm).",
+    "zh": "装上 AW32-5M100-A-H10_a，再用 4 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 25 Steel 4.6 Plain 固定 (hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +18.8：warning: fastener +1.0；warning: fastener +1.0；warning: fastener +1.0；warning: hold +10.0；1 part(s) not fixed +6.0；size -0.2",
+     "其他可行的候选：零部件53:1（+28.9），body2（+37.5）",
+     "不选 body1：装上 Link1 body1 之后，body2 就装不进去了",
+     "不选 body3：装上 Link1 body3 之后，body2 就装不进去了",
+     "不选 beltcover:1：装上 beltcover 之后，零部件53:1 就装不进去了"
+    ],
+    "en": [
+     "cost +18.8: warning: fastener +1.0; warning: fastener +1.0; warning: fastener +1.0; warning: hold +10.0; 1 part(s) not fixed +6.0; size -0.2",
+     "other feasible candidates: 零部件53:1 (+28.9), body2 (+37.5)",
+     "not body1: once Link1 body1 is in, body2 can no longer get in",
+     "not body3: once Link1 body3 is in, body2 can no longer get in",
+     "not beltcover:1: once beltcover is in, 零部件53:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "item": "Link1:1/body2",
+   "label": "Link1 body2",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain:7",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain:3"
+   ],
+   "tools": [
+    "hex key 2.5 mm",
+    "hex key 3 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Link1 body2, then fasten with 2 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain; 1 × Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain; 3 × Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain (hex key 2.5 mm, hex key 3 mm).",
+    "zh": "装上 Link1 body2，再用 2 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 30 Steel 4.6 Plain; 1 × Hexagon Socket Head Cap Screw ISO 4762 - M4 x 16 Steel 4.6 Plain; 3 × Hexagon Socket Head Cap Screw ISO 4762 - M4 x 20 Steel 4.6 Plain 固定 (hex key 2.5 mm, hex key 3 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +18.5：warning: fastener +1.0；warning: fastener +1.0；warning: fastener +1.0；warning: hold +10.0；1 part(s) not fixed +6.0；size -0.5",
+     "其他可行的候选：零部件53:1（+25.9）",
+     "不选 body1：装上 Link1 body1 之后，body2 就装不进去了",
+     "不选 body3：装上 Link1 body3 之后，body2 就装不进去了",
+     "不选 beltcover:1：装上 beltcover 之后，零部件53:1 就装不进去了"
+    ],
+    "en": [
+     "cost +18.5: warning: fastener +1.0; warning: fastener +1.0; warning: fastener +1.0; warning: hold +10.0; 1 part(s) not fixed +6.0; size -0.5",
+     "other feasible candidates: 零部件53:1 (+25.9)",
+     "not body1: once Link1 body1 is in, body2 can no longer get in",
+     "not body3: once Link1 body3 is in, body2 can no longer get in",
+     "not beltcover:1: once beltcover is in, 零部件53:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 14,
+   "item": "Link1:1/body3",
+   "label": "Link1 body3",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:19",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:20",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:22",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:23",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:24",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:4"
+   ],
+   "tools": [
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Link1 body3, then fasten with 5 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain; 2 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain (hex key 2.5 mm).",
+    "zh": "装上 Link1 body3，再用 5 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain; 2 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain 固定 (hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 -0.2：1 part(s) not fixed +3.0；touches the previous step -3.0；size -0.2",
+     "其他可行的候选：body1（-0.1），零部件53:1（+15.9）",
+     "不选 beltcover:1：装上 beltcover 之后，零部件53:1 就装不进去了",
+     "不选 beltcover:2：装上 beltcover 之后，零部件53:1 就装不进去了"
+    ],
+    "en": [
+     "cost -0.2: 1 part(s) not fixed +3.0; touches the previous step -3.0; size -0.2",
+     "other feasible candidates: body1 (-0.1), 零部件53:1 (+15.9)",
+     "not beltcover:1: once beltcover is in, 零部件53:1 can no longer get in",
+     "not beltcover:2: once beltcover is in, 零部件53:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 15,
+   "item": "Link1:1/body1",
+   "label": "Link1 body1",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:17",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:18",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:21",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:25",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:26",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain:2"
+   ],
+   "tools": [
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit Link1 body1, then fasten with 5 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain; 2 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain (hex key 2.5 mm).",
+    "zh": "装上 Link1 body1，再用 5 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain; 2 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 12 Steel 4.6 Plain 固定 (hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +15.8：warning: hold +10.0；1 part(s) not fixed +6.0；size -0.1",
+     "其他可行的候选：零部件53:1（+28.9）",
+     "不选 beltcover:1：装上 beltcover 之后，零部件53:1 就装不进去了",
+     "不选 beltcover:2：装上 beltcover 之后，零部件53:1 就装不进去了"
+    ],
+    "en": [
+     "cost +15.8: warning: hold +10.0; 1 part(s) not fixed +6.0; size -0.1",
+     "other feasible candidates: 零部件53:1 (+28.9)",
+     "not beltcover:1: once beltcover is in, 零部件53:1 can no longer get in",
+     "not beltcover:2: once beltcover is in, 零部件53:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 16,
+   "item": "零部件53:1",
+   "label": "零部件53",
+   "fasteners": [],
+   "tools": [],
+   "after": [],
+   "text": {
+    "en": "Fit 零部件53.",
+    "zh": "装上 零部件53。"
+   },
+   "why": {
+    "zh": [
+     "代价 +28.9：warning: hold +10.0；warning: hold +10.0；1 part(s) not fixed +9.0；size -0.1",
+     "不选 beltcover:1：装上 beltcover 之后，零部件53:1 就装不进去了",
+     "不选 beltcover:2：装上 beltcover 之后，零部件53:1 就装不进去了"
+    ],
+    "en": [
+     "cost +28.9: warning: hold +10.0; warning: hold +10.0; 1 part(s) not fixed +9.0; size -0.1",
+     "not beltcover:1: once beltcover is in, 零部件53:1 can no longer get in",
+     "not beltcover:2: once beltcover is in, 零部件53:1 can no longer get in"
+    ]
+   }
+  },
+  {
+   "index": 17,
+   "item": "beltcover:1",
+   "label": "beltcover",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:9",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:10",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:11",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:12",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:13",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:14",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:15",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:16"
+   ],
+   "tools": [
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit beltcover, then fasten with 8 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain (hex key 2.5 mm).",
+    "zh": "装上 beltcover，再用 8 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain 固定 (hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +9.0：warning: hold +10.0；1 part(s) tied after the step -1.0；size -0.0",
+     "其他可行的候选：beltcover:2（+16.0）"
+    ],
+    "en": [
+     "cost +9.0: warning: hold +10.0; 1 part(s) tied after the step -1.0; size -0.0",
+     "other feasible candidates: beltcover:2 (+16.0)"
+    ]
+   }
+  },
+  {
+   "index": 18,
+   "item": "beltcover:2",
+   "label": "beltcover",
+   "fasteners": [
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:1",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:2",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:3",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:4",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:5",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:6",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:7",
+    "Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain:8"
+   ],
+   "tools": [
+    "hex key 2.5 mm"
+   ],
+   "after": [],
+   "text": {
+    "en": "Fit beltcover, then fasten with 8 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain (hex key 2.5 mm).",
+    "zh": "装上 beltcover，再用 8 × Hexagon Socket Head Cap Screw ISO 4762 - M3 x 8 Steel 4.6 Plain 固定 (hex key 2.5 mm)。"
+   },
+   "why": {
+    "zh": [
+     "代价 +13.0：warning: hold +10.0；1 part(s) not fixed +6.0；same part as the previous step -3.0；size -0.0"
+    ],
+    "en": [
+     "cost +13.0: warning: hold +10.0; 1 part(s) not fixed +6.0; same part as the previous step -3.0; size -0.0"
+    ]
+   }
+  }
+ ],
+ "warnings": [],
+ "note": "planned forward by cad2mise-plan (0.2, M3)",
+ "planner": {
+  "name": "forward rule planner (M3)",
+  "cost": {
+   "warn": 10.0,
+   "warn_sunk": 1.0,
+   "loose": 3.0,
+   "loose_unstable": 6.0,
+   "turn": 4.0,
+   "limited": 0.5,
+   "many_fasteners": 1.0,
+   "continuity": -3.0,
+   "tied": -1.0,
+   "size": -2.0,
+   "repeat": -3.0,
+   "glue_early": 12.0,
+   "degrades_tool": 10.0
+  },
+  "backtracks": 0,
+  "evaluated": 178,
+  "seconds": 57.4,
+  "complete": true
+ }
+}

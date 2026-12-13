@@ -1,0 +1,9 @@
+# Confirmed by Peiyu, 12 Dec 2026: bought units and base part.
+unit:
+  - "MA-p-45-36:4/*"        # J1 motor with its driver board
+  - "AWC-16-5M100:1/*"      # belt idler: body, flanges, 606 bearing, circlip
+  - "AXK4060:1/*"           # thrust needle bearing with its two washers
+base: "Base_TEST"
+split:
+  - "Link1:1"              # three bodies in the CAD, three separate pieces (Peiyu, 12 Dec 2026)
+joints: []                  # pulleys are bolted; the bolts are in the model

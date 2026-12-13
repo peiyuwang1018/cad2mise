@@ -1,0 +1,3 @@
+# No base, no bought units, no joint annotations: the planner chooses the base itself.
+unit: []
+joints: []

@@ -1,0 +1,314 @@
+{
+ "schema": "cad2mise/check",
+ "version": "0.2-m3.5",
+ "base": "Gantry:1/Front Idlers:1/Front Idler A:1/Front Idler A Bottom:1",
+ "steps": [
+  {
+   "index": 1,
+   "item": "Gantry:1/Front Idlers:1/Front Idler A:1/Front Idler A Bottom:1",
+   "label": "Front Idler A Bottom",
+   "fasteners": [],
+   "level": "ok",
+   "direction": null,
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "基件",
+      "en": "base"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "基件",
+      "en": "base"
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "item": "Gantry:1/Front Idlers:1/Front Idler A:1/Front Idler A Top:1",
+   "label": "Front Idler A Top",
+   "with": [
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/F695 ZZ (16):1",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/F695 ZZ (15):1",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/=>[0:1:1:328]",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/M3 Threaded Insert (15):1"
+   ],
+   "directions": {
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Front Idler A Top:1": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/F695 ZZ (16):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/F695 ZZ (15):1": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/=>[0:1:1:328]": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fasteners": [
+    "Gantry:1/Front Idlers:1/Front Idler A:1/M3x40 SHCS:29",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/M5x40 SHCS (10):1",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/M3 Washer (1):1",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/M5 1mm Shim (18):2",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/M5 1mm Shim (19):1",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/M5 Hex Nut (14):3"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "checks": [
+    {
+     "check": "prep",
+     "level": "info",
+     "text": {
+      "zh": "台面预装：先把 M3 Threaded Insert (15):1 压入或热熔进 =>[0:1:1:328]",
+      "en": "prepared on the bench: M3 Threaded Insert (15):1 pressed or heat-set into =>[0:1:1:328] first"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "Front Idler A Top:1：沿首选方向放入（拆出方向 +z，压住它的 1 颗螺钉的轴线，钉头一侧）",
+      "en": "Front Idler A Top:1：goes in along its preferred direction (removal +z: axis of the 1 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+z"
+      ],
+      "preferred": "+z"
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (16):1：可以放入（可行方向 +x, −x）",
+      "en": "F695 ZZ (16):1：can go in (free directions +x, −x)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (15):1：可以放入（可行方向 +x, −x）",
+      "en": "F695 ZZ (15):1：can go in (free directions +x, −x)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "−x"
+      ]
+     }
+    },
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "=>[0:1:1:328]：可以放入（可行方向 −x）",
+      "en": "=>[0:1:1:328]：can go in (free directions −x)"
+     },
+     "data": {
+      "free": [
+       "−x"
+      ]
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "一起装 5 个零件，手扶住直到紧固件装好；接触 Front Idler A Bottom:1；由 M3 Washer (1)、M3x40 SHCS、M5 1mm Shim (19)、M5x40 SHCS (10) 穿过连到已装部分",
+      "en": "5 parts put in together and held until fastened; touches Front Idler A Bottom:1; joined to the rest by M3 Washer (1), M3x40 SHCS, M5 1mm Shim (19), M5x40 SHCS (10) passing through"
+     }
+    },
+    {
+     "check": "fastener",
+     "level": "info",
+     "text": {
+      "zh": "M5 1mm Shim (18) 沿轴线放不进去，从侧面放进缝里，螺钉穿过时对正",
+      "en": "M5 1mm Shim (18) cannot come on along the axis: slid into its gap and lined up as the screw comes through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：6 个顺手",
+      "en": "tools: 6 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "Front Idler A Top:1：已固定",
+      "en": "Front Idler A Top:1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (16):1：已固定",
+      "en": "F695 ZZ (16):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "F695 ZZ (15):1：已固定",
+      "en": "F695 ZZ (15):1：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "=>[0:1:1:328]：已固定",
+      "en": "=>[0:1:1:328]：fixed"
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "M3 Threaded Insert (15):1：已固定",
+      "en": "M3 Threaded Insert (15):1：fixed"
+     }
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "item": "Gantry:1/Front Idlers:1/Front Idler A:1/Z Belt Clamp Upper (3):1",
+   "label": "Z Belt Clamp Upper (3)",
+   "fasteners": [
+    "Gantry:1/Front Idlers:1/Front Idler A:1/M5x16 BHCS (11):1",
+    "Gantry:1/Front Idlers:1/Front Idler A:1/M5x16 BHCS (12):1"
+   ],
+   "level": "ok",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "checks": [
+    {
+     "check": "insert",
+     "level": "ok",
+     "text": {
+      "zh": "沿首选方向放入（拆出方向 +z，压住它的 2 颗螺钉的轴线，钉头一侧）",
+      "en": "goes in along its preferred direction (removal +z: axis of the 2 screw(s) that clamp it, head side)"
+     },
+     "data": {
+      "free": [
+       "+x",
+       "+y",
+       "−y",
+       "+z"
+      ],
+      "preferred": "+z"
+     }
+    },
+    {
+     "check": "connect",
+     "level": "ok",
+     "text": {
+      "zh": "由 M5x16 BHCS (11)、M5x16 BHCS (12) 穿过连到已装部分",
+      "en": "joined to the rest by M5x16 BHCS (11), M5x16 BHCS (12) passing through"
+     }
+    },
+    {
+     "check": "tool",
+     "level": "ok",
+     "text": {
+      "zh": "工具：2 个顺手",
+      "en": "tools: 2 easy"
+     },
+     "data": {
+      "details": []
+     }
+    },
+    {
+     "check": "hold",
+     "level": "ok",
+     "text": {
+      "zh": "已固定",
+      "en": "fixed"
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "steps": 3,
+  "error_steps": 0,
+  "warn_steps": 0,
+  "errors": {},
+  "warnings": {},
+  "turns": 0,
+  "loose_at_end": [],
+  "parts_missing": [],
+  "fasteners_unused": []
+ },
+ "planner": {
+  "name": "forward rule planner (M3)",
+  "cost": {
+   "warn": 10.0,
+   "warn_sunk": 1.0,
+   "loose": 3.0,
+   "loose_unstable": 6.0,
+   "turn": 4.0,
+   "limited": 0.5,
+   "many_fasteners": 1.0,
+   "continuity": -3.0,
+   "tied": -1.0,
+   "size": -2.0,
+   "repeat": -3.0,
+   "glue_early": 12.0,
+   "degrades_tool": 10.0
+  },
+  "backtracks": 0,
+  "evaluated": 6,
+  "seconds": 0.3,
+  "complete": true,
+  "base_candidates": [
+   "Gantry:1/Front Idlers:1/Front Idler A:1/Front Idler A Bottom:1",
+   "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/=>[0:1:1:328]",
+   "Gantry:1/Front Idlers:1/Front Idler A:1/Front Idler A Top:1",
+   "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/F695 ZZ (15):1",
+   "Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/F695 ZZ (16):1"
+  ],
+  "base_chosen": "Gantry:1/Front Idlers:1/Front Idler A:1/Front Idler A Bottom:1"
+ }
+}

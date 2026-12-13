@@ -1,0 +1,25 @@
+# Project settings for the Remibot gripper: what to read, which parts form bought units, and what a
+# person knows that the geometry does not show.
+#
+#   cad2mise local/remibot_simplified_with_gripper.step -o local/out --config eval/gripper/config.yaml
+
+only: ["*Gripper_New:1/*"]
+unit: ["*Servo:1/*", "*MGN7*"]
+base: 零部件1
+
+# Joints the CAD cannot show.
+joints:
+  - type: bonded
+    a: "*/Gripper_New:1/Finger_Middle_Layer:*"
+    b: "*/Gripper_New:1/Finger_:*"
+    note: soft high-friction layer glued onto the middle layer (planned, 11 Dec 2026)
+  - type: revolute
+    a: "*/Gripper_New:1/Servo:1/*"
+    b: "*/Gripper_New:1/Servo_Crank_Arm:1"
+    note: servo output shaft, driven; the crank is screwed to the horn (the CAD has no horn joint)
+
+# Candidates a person has confirmed.
+confirm:
+  - type: press
+    a: "*/Gripper_New:1/零部件4:*"
+    note: flanged bronze bushing pressed in, which makes the assembly more definite (confirmed 11 Dec 2026)
