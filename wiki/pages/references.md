@@ -34,6 +34,20 @@ L. S. Homem de Mello, A. C. Sanderson, *AND/OR graph representation of assembly 
 - **做了什么：** 用 AND/OR 图紧凑地表示一个产品所有可能的装配计划，节点是子装配体，超边是把两个子装配体合在一起的操作。
 - **对本项目：** 0.2 输出的“偏序加模块”是 AND/OR 图里的一条路径。装配者不按计划顺序装时，监测要判断的是有没有违反先后关系，而不是有没有偏离某条固定顺序。
 
+### 12-13 补读：经典理论里的几块基石 {#classic-1213}
+
+| 工作 | 要点 | 对 cad2mise 的意义 | 阅读程度 |
+| --- | --- | --- | --- |
+| Bourjault 1984；De Fazio & Whitney 1987，*Simplified generation of all mechanical assembly sequences*，IEEE J. Robotics & Automation 3(6) | 联系图（liaison graph）加先后关系问题：每条联系问两个"能否在……之前"的问题，由回答推出全部可行顺序 | 先后关系本来就是"零件间的联系"层面的事实，不是一步步试出来的 | 摘要 |
+| Halperin, Latombe, Wilson 2000，*A general framework for assembly planning: the motion space approach*，Algorithmica | 把运动空间划分成单元，每个单元里阻挡关系不变；任何不和其余部分碰撞的刚性子集都能直接读出来，覆盖单步平移、多步平移和无穷小运动 | 子装配体（台面组件）是这个框架自然的输出，不需要我们逐类手写"轴组件、轴承座组件、螺钉串" | 摘要 |
+| Latombe & Wilson 1995，*Assembly sequencing with toleranced parts*，Sandia SAND94-3124 | 名义几何可行不等于实际可行；考虑公差后，求对所有公差内实例都可行的顺序 | 正好对应"零间隙横塞"和 0.25 mm 内缩的问题：应该是一条公差层面的规则，而不是补丁 | 摘要 |
+| Jones & Wilson 1996，*A survey of constraints in automated assembly planning*，ICRA；Jones, Wilson, Calton 1998，*On constraints in assembly planning*，IEEE T-RA | 把约束分成：必须满足的要求、要优化的指标、给规划器的建议；战略层与战术层；制造要求与规划器自身的需要 | 我们的代价表把"可行性存疑"和"偏好"混在一起，这正是要分开的地方 | 摘要 |
+| Wilson 1998，*Geometric reasoning about assembly tools*，Artificial Intelligence 98 | 工具的"使用体积"加放置约束，工具能否使用变成一次干涉查询；调研了上百种工具 | 我们的工具射线是它的简化版，方向是对的 | 摘要 |
+| Mantripragada & Whitney 1998，*The Datum Flow Chain*，Research in Engineering Design 10 | 把连接分成两类：传递定位约束的"配合"（mate）和只提供支撑的"接触"（contact）；装配顺序要和定位逻辑一致 | 从第一性原理看，装配是一步步建立定位约束的过程；连接类型应该是模型里的一等公民 | 摘要 |
+| Lee 1994，*Subassembly identification and evaluation for assembly planning*，IEEE T-SMC 24；Lee & Yi 1993 子装配体稳定性 | 从联系图递归分解为子装配体；不可分的零件先合并；按稳定性、方向性、可操作性评价，AO* 搜索 | 台面组件、"先合并不可分的零件"都是 30 年前就系统化的做法 | 摘要 |
+| Horváth, Kis, Kovács, Fekula 2021，*Assembly planning by disjunctive programming and geometrical reasoning*，SZTAKI | 上层用混合整数规划选任务、顺序、工具和夹具；下层做碰撞检测，碰撞变成"这几个对象至少一个不在场"的析取约束反馈给上层，循环到无碰撞 | 另一种架构：几何检查只负责产生约束和解释，搜索交给求解器 | 正文概述 |
+| Cebulla 2024，*Assembly Sequence Planning Using Deep Learning Approaches*，KIT 博士论文（Asfour 组） | 归纳先后关系的四个来源：专家、相似案例、CAD 可行性检查、学习预测；方法是拆卸法加 GNN 引导搜索、MCTS | 同在 KIT（H²T）；先后关系来源的分类可以直接用 | 前两章概述 |
+
 ## 2. 物理仿真规划 {#physics}
 
 ### Assemble Them All {#atl}
@@ -55,6 +69,7 @@ Y. Tian 等，*ASAP: Automated Sequence Planning for Complex Robotic Assembly wi
 F. A. von Arx, M. Schlafly, M. D. Fuge，2026-10。[arXiv:2610.09781](https://arxiv.org/abs/2610.09781)。阅读程度：摘要。
 
 - **做了什么：** 输入只有网格装配体，没有连接信息和紧固件标注；输出分步装配手册，或者装不出来时的失败报告和设计建议。序列由物理仿真中的拆卸得到，用体现装配友好性（DfA）原则的代价函数打分；多模态 LLM 负责写手册、标注工具和给出设计反馈。在 136 个 5–30 个零件的装配体上，比“总是先拆最外面的零件”的基线减少 35% 的模拟装配时间；工具选对的步骤占 88.6%。
+- **12-13 读了方法部分：** 拆卸法，在物理仿真里检查三件事：有无碰撞路径、工具能否施加、剩余部分在最多扶住两件时是否稳定。束搜索（k=4），代价是五项 DfA 指标（少翻面、自上而下、步间距离近、自由度不受限、少扶持）的加权和；权重先手定，再用 TPE 对一个机械臂时间代理指标优化。子装配体从拆卸检查得到的阻挡矩阵里枚举，只到两层。作者明确说：故意不用学习的策略，因为没有"顺序—人工时间"的数据，而可解释的代价项能追溯到 DfA 原则、能重新加权。局限：约 30 个零件以内，只有刚体，卡扣和靠摩擦的连接不处理，子装配体方向只限坐标轴。
 - **对本项目：** **目标和我们最接近，需要优先读全文。** 从摘要看，它没有提到活动件、安装位形和在线引导，这三点可能是 cad2mise 的差异所在，要读完正文再下结论。
 
 ## 3. LLM 与装配、CAD {#llm}
@@ -91,6 +106,15 @@ D. Timmermann，*KI-basierte dynamische Montageplanung und Demontageplanung von 
 | [BrickGPT](https://arxiv.org/abs/2505.05469)（2025） | 自回归生成乐高模型，推理时做有效性检查和物理感知的回滚，保证可搭建、稳定 | 摘要 |
 
 共同的经验是：LLM 单独一次给出的计划常常不可行，配上外部验证和反馈修正后好得多。
+
+### 面向人的装配说明 {#human}
+
+| 工作 | 要点 | 阅读程度 |
+| --- | --- | --- |
+| Agrawala 等 2003，*Designing effective step-by-step assembly instructions*，SIGGRAPH；Heiser 等 2004，认知设计原则的识别与验证 | 从认知心理学实验总结装配说明的原则，并据此自动生成步骤；和工厂说明书相比，装配时间平均少 35%，错误少 50% | 摘要 |
+| Wang 等 2022，*IKEA-Manual*，NeurIPS 数据集 | 102 件宜家家具的 3D 零件和官方说明书，标注了装配计划（层次结构）和步骤对应 | 摘要 |
+
+我们的用户是人，评价标准应该来自人写的说明书和人做的实验，而不是机械臂的时间。
 
 ## 4. 零件连接与其他 {#joints}
 
