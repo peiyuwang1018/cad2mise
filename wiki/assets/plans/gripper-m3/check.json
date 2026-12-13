@@ -1,6 +1,6 @@
 {
  "schema": "cad2mise/check",
- "version": "0.2-m3.5",
+ "version": "0.2-m3.7",
  "base": "gripper_with_connector:1/Gripper_New:1/零部件1:1",
  "steps": [
   {
@@ -9,6 +9,7 @@
    "label": "零部件1",
    "fasteners": [],
    "level": "ok",
+   "status": "feasible",
    "direction": null,
    "checks": [
     {
@@ -17,6 +18,12 @@
      "text": {
       "zh": "基件",
       "en": "base"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -25,6 +32,11 @@
      "text": {
       "zh": "基件",
       "en": "base"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     }
    ]
@@ -40,6 +52,7 @@
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的:4"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     1.0,
@@ -58,6 +71,12 @@
        "+y"
       ],
       "preferred": "+y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -66,6 +85,11 @@
      "text": {
       "zh": "接触 零部件1:1；由 内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的 穿过连到已装部分",
       "en": "touches 零部件1:1; joined to the rest by 内六角头螺钉 ISO 4762 - M4 x 10 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -76,7 +100,16 @@
       "en": "tools: 4 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -85,6 +118,12 @@
      "text": {
       "zh": "已固定",
       "en": "fixed"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -98,6 +137,7 @@
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:5"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     -1.0,
@@ -118,6 +158,12 @@
        "−y"
       ],
       "preferred": "−y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -126,6 +172,11 @@
      "text": {
       "zh": "接触 =>[0:1:1:15]+1, 零部件1:1；由 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 穿过连到已装部分",
       "en": "touches =>[0:1:1:15]+1, 零部件1:1; joined to the rest by 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -134,6 +185,12 @@
      "text": {
       "zh": "工件转向：放入方向由 +y 变为 −y",
       "en": "work turned: insertion side changes from +y to −y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -144,7 +201,16 @@
       "en": "tools: 2 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -153,6 +219,12 @@
      "text": {
       "zh": "已固定",
       "en": "fixed"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -167,6 +239,7 @@
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的:3"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     -1.0,
@@ -187,6 +260,12 @@
        "−y"
       ],
       "preferred": "−y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -195,6 +274,11 @@
      "text": {
       "zh": "接触 零部件1:1；由 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 穿过连到已装部分",
       "en": "touches 零部件1:1; joined to the rest by 内六角头螺钉 ISO 4762 - M2 x 12 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -205,7 +289,16 @@
       "en": "tools: 3 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -214,6 +307,12 @@
      "text": {
       "zh": "已固定",
       "en": "fixed"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -243,6 +342,7 @@
     "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的:8"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     -1.0,
@@ -255,6 +355,12 @@
      "text": {
       "zh": "台面预装：先把 零部件4:6 压入或热熔进 Slider_Connector:1",
       "en": "prepared on the bench: 零部件4:6 pressed or heat-set into Slider_Connector:1 first"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -270,6 +376,12 @@
        "−y"
       ],
       "preferred": "−y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -278,6 +390,11 @@
      "text": {
       "zh": "一起装 2 个零件，手扶住直到紧固件装好；接触 MGN7R:1+2, MGN7R:2+2；由 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 穿过连到已装部分",
       "en": "2 parts put in together and held until fastened; touches MGN7R:1+2, MGN7R:2+2; joined to the rest by 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -288,7 +405,16 @@
       "en": "tools: 8 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -297,6 +423,12 @@
      "text": {
       "zh": "Slider_Connector:1：已连上，可按设计活动",
       "en": "Slider_Connector:1：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -305,6 +437,12 @@
      "text": {
       "zh": "零部件4:6：已连上，可按设计活动",
       "en": "零部件4:6：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -338,6 +476,7 @@
     "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:8"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     -1.0,
@@ -356,6 +495,12 @@
        "−x",
        "−y"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -376,6 +521,12 @@
        "(-0.97, 0.00, 0.22)",
        "(0.78, 0.00, 0.62)"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -390,6 +541,12 @@
        "+y"
       ],
       "preferred": "+y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -398,6 +555,11 @@
      "text": {
       "zh": "一起装 3 个零件，手扶住直到紧固件装好；接触 Slider_Connector:1, 零部件4:6",
       "en": "3 parts put in together and held until fastened; touches Slider_Connector:1, 零部件4:6"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -408,7 +570,16 @@
       "en": "tools: 1 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -417,6 +588,12 @@
      "text": {
       "zh": "Middle_Link:1：已连上，可按设计活动",
       "en": "Middle_Link:1：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -425,6 +602,12 @@
      "text": {
       "zh": "5909K1:4：已连上，可按设计活动",
       "en": "5909K1:4：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -433,6 +616,12 @@
      "text": {
       "zh": "MSB04-10:4：已连上，可按设计活动",
       "en": "MSB04-10:4：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -472,6 +661,7 @@
     "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:6"
    ],
    "level": "warn",
+   "status": "feasible",
    "direction": [
     0.0,
     -1.0,
@@ -484,6 +674,12 @@
      "text": {
       "zh": "台面预装：先把 零部件4:3, 零部件4:4 压入或热熔进 Servo_Crank_Arm:1",
       "en": "prepared on the bench: 零部件4:3, 零部件4:4 pressed or heat-set into Servo_Crank_Arm:1 first"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -501,6 +697,12 @@
        "−z"
       ],
       "preferred": "−y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -518,6 +720,12 @@
        "(-0.58, 0.00, 0.82)",
        "(0.67, 0.00, 0.74)"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -532,6 +740,12 @@
        "−y"
       ],
       "preferred": "−y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -540,6 +754,11 @@
      "text": {
       "zh": "一起装 5 个零件，手扶住直到紧固件装好；接触 Middle_Link:1, =>[0:1:1:15]+1；由 内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的、有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 穿过连到已装部分",
       "en": "5 parts put in together and held until fastened; touches Middle_Link:1, =>[0:1:1:15]+1; joined to the rest by 内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的, 有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -549,7 +768,19 @@
       "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 沿轴线放不进去，只能从侧面塞进缝里扶住再拧：空间受限，应在挡住它的零件之前装",
       "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 cannot come on along the axis: it has to be pushed into the gap from the side and held while the screw is turned; cramped, it should go in before the parts in its way"
      },
-     "intrinsic": false
+     "intrinsic": false,
+     "status": "feasible",
+     "prefs": [
+      {
+       "term": "fastener_warning",
+       "kind": "sunk"
+      }
+     ],
+     "evidence": {
+      "level": "L1",
+      "method": "fastener path along its axis, or sideways for a nut or washer; rays",
+      "samples": 2000
+     }
     },
     {
      "check": "tool",
@@ -559,7 +790,16 @@
       "en": "tools: 5 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -568,6 +808,12 @@
      "text": {
       "zh": "Servo_Crank_Arm:1：已连上，可按设计活动",
       "en": "Servo_Crank_Arm:1：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -576,6 +822,12 @@
      "text": {
       "zh": "5909K1:1：已连上，可按设计活动",
       "en": "5909K1:1：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -584,6 +836,12 @@
      "text": {
       "zh": "MSB04-10:2：已连上，可按设计活动",
       "en": "MSB04-10:2：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -592,6 +850,12 @@
      "text": {
       "zh": "零部件4:3：已连上，可按设计活动",
       "en": "零部件4:3：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -600,6 +864,12 @@
      "text": {
       "zh": "零部件4:4：已连上，可按设计活动",
       "en": "零部件4:4：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -633,6 +903,7 @@
     "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5"
    ],
    "level": "warn",
+   "status": "feasible",
    "direction": [
     -1.0,
     0.0,
@@ -652,6 +923,12 @@
        "+z",
        "−z"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -673,6 +950,12 @@
        "(-1.00, 0.00, 0.06)",
        "(-0.67, 0.00, -0.74)"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -687,6 +970,12 @@
        "−y"
       ],
       "preferred": "−y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -695,6 +984,11 @@
      "text": {
       "zh": "一起装 3 个零件，手扶住直到紧固件装好；接触 Servo_Crank_Arm:1, 零部件4:4",
       "en": "3 parts put in together and held until fastened; touches Servo_Crank_Arm:1, 零部件4:4"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -703,6 +997,12 @@
      "text": {
       "zh": "工件转向：放入方向由 −y 变为 −x",
       "en": "work turned: insertion side changes from −y to −x"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -712,7 +1012,19 @@
       "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 沿轴线放不进去，只能从侧面塞进缝里扶住再拧：空间受限，应在挡住它的零件之前装",
       "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的 cannot come on along the axis: it has to be pushed into the gap from the side and held while the screw is turned; cramped, it should go in before the parts in its way"
      },
-     "intrinsic": false
+     "intrinsic": false,
+     "status": "feasible",
+     "prefs": [
+      {
+       "term": "fastener_warning",
+       "kind": "sunk"
+      }
+     ],
+     "evidence": {
+      "level": "L1",
+      "method": "fastener path along its axis, or sideways for a nut or washer; rays",
+      "samples": 2000
+     }
     },
     {
      "check": "tool",
@@ -728,7 +1040,31 @@
         "zh": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的：开口扳手（来回翻面） 受限；MSB04-10:1 头部用内六角扶住 顺手（受 Middle_Link:2, Servo_Crank_Arm:1 影响）",
         "en": "有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的: open-end wrench, flipped limited; hold MSB04-10:1 with a hex key: easy (in the way: Middle_Link:2, Servo_Crank_Arm:1)"
        }
-      ]
+      ],
+      "no_access": [],
+      "model": null,
+      "blockers": {
+       "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:5": [
+        "gripper_with_connector:1/Gripper_New:1/Servo_Crank_Arm:1",
+        "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:1",
+        "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:2",
+        "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:3",
+        "gripper_with_connector:1/Gripper_New:1/内六角头螺钉 ISO 4762 - M2.5 x 20 钢 4.6 平的:4",
+        "gripper_with_connector:1/Gripper_New:1/Middle_Link:2"
+       ]
+      }
+     },
+     "status": "feasible",
+     "prefs": [
+      {
+       "term": "tool_limited",
+       "kind": "sunk"
+      }
+     ],
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -737,6 +1073,12 @@
      "text": {
       "zh": "Middle_Link:2：已连上，可按设计活动",
       "en": "Middle_Link:2：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -745,6 +1087,12 @@
      "text": {
       "zh": "5909K1:2：已连上，可按设计活动",
       "en": "5909K1:2：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -753,6 +1101,12 @@
      "text": {
       "zh": "MSB04-10:1：已连上，可按设计活动",
       "en": "MSB04-10:1：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -795,6 +1149,7 @@
     "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:7"
    ],
    "level": "warn",
+   "status": "feasible",
    "direction": [
     0.0,
     -1.0,
@@ -808,6 +1163,12 @@
      "text": {
       "zh": "台面预装：先把 零部件4:5 压入或热熔进 Slider_Connector:2",
       "en": "prepared on the bench: 零部件4:5 pressed or heat-set into Slider_Connector:2 first"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -832,6 +1193,18 @@
         "amount": -45.0
        }
       ]
+     },
+     "status": "feasible",
+     "prefs": [
+      {
+       "term": "insert_warning",
+       "kind": "sunk"
+      }
+     ],
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -849,6 +1222,12 @@
        "(-0.97, -0.00, 0.22)",
        "(-0.78, 0.00, -0.62)"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -863,6 +1242,12 @@
        "+y"
       ],
       "preferred": "+y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -871,6 +1256,11 @@
      "text": {
       "zh": "一起装 4 个零件，手扶住直到紧固件装好；接触 MGN7R:1+2, MGN7R:2+2, Middle_Link:2；由 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 穿过连到已装部分",
       "en": "4 parts put in together and held until fastened; touches MGN7R:1+2, MGN7R:2+2, Middle_Link:2; joined to the rest by 内六角头螺钉 ISO 4762 - M2 x 6 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -879,6 +1269,12 @@
      "text": {
       "zh": "工件转向：放入方向由 −x 变为 −y",
       "en": "work turned: insertion side changes from −x to −y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -889,7 +1285,16 @@
       "en": "tools: 9 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -898,6 +1303,12 @@
      "text": {
       "zh": "Slider_Connector:2：已连上，可按设计活动",
       "en": "Slider_Connector:2：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -906,6 +1317,12 @@
      "text": {
       "zh": "5909K1:3：已连上，可按设计活动",
       "en": "5909K1:3：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -914,6 +1331,12 @@
      "text": {
       "zh": "MSB04-10:3：已连上，可按设计活动",
       "en": "MSB04-10:3：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     },
     {
@@ -922,6 +1345,12 @@
      "text": {
       "zh": "零部件4:5：已连上，可按设计活动",
       "en": "零部件4:5：tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -941,6 +1370,7 @@
     "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:4"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     -1.0,
@@ -959,6 +1389,12 @@
        "−y"
       ],
       "preferred": "−y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -967,6 +1403,11 @@
      "text": {
       "zh": "接触 Slider_Connector:2；由 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的 穿过连到已装部分",
       "en": "touches Slider_Connector:2; joined to the rest by 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -977,7 +1418,16 @@
       "en": "tools: 8 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -986,6 +1436,12 @@
      "text": {
       "zh": "已连上，可按设计活动",
       "en": "tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -1005,6 +1461,7 @@
     "gripper_with_connector:1/Gripper_New:1/有效力矩型六角普通螺母 ISO 7040 - M3 钢 6 平的:2"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     -1.0,
@@ -1023,6 +1480,12 @@
        "−y"
       ],
       "preferred": "−y"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -1031,6 +1494,11 @@
      "text": {
       "zh": "接触 Slider_Connector:1；由 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的 穿过连到已装部分",
       "en": "touches Slider_Connector:1; joined to the rest by 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 16 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 20 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -1041,7 +1509,16 @@
       "en": "tools: 8 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -1050,6 +1527,12 @@
      "text": {
       "zh": "已连上，可按设计活动",
       "en": "tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -1071,6 +1554,7 @@
     "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:10"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     -1.0,
     -0.0,
@@ -1093,6 +1577,12 @@
        3.0,
        "−y"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -1101,6 +1591,11 @@
      "text": {
       "zh": "接触 Finger_Base:2；由 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 穿过连到已装部分",
       "en": "touches Finger_Base:2; joined to the rest by 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -1109,6 +1604,12 @@
      "text": {
       "zh": "工件转向：放入方向由 −y 变为 −x",
       "en": "work turned: insertion side changes from −y to −x"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -1119,7 +1620,16 @@
       "en": "tools: 10 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -1128,6 +1638,12 @@
      "text": {
       "zh": "已连上，可按设计活动",
       "en": "tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -1149,6 +1665,7 @@
     "gripper_with_connector:1/Gripper_New:1/六角普通螺母 ISO 4032 - M3 钢 6 平的:7"
    ],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     1.0,
     -0.0,
@@ -1171,6 +1688,12 @@
        3.0,
        "−y"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -1179,6 +1702,11 @@
      "text": {
       "zh": "接触 Finger_Base:1；由 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的、内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 穿过连到已装部分",
       "en": "touches Finger_Base:1; joined to the rest by 内六角头螺钉 ISO 4762 - M3 x 10 钢 4.6 平的, 内六角头螺钉 ISO 4762 - M3 x 12 钢 4.6 平的 passing through"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -1187,6 +1715,12 @@
      "text": {
       "zh": "工件转向：放入方向由 −x 变为 +x",
       "en": "work turned: insertion side changes from −x to +x"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -1197,7 +1731,16 @@
       "en": "tools: 10 easy"
      },
      "data": {
-      "details": []
+      "details": [],
+      "no_access": [],
+      "model": null,
+      "blockers": {}
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "tool modelled as a clear cylinder or wrench sectors around the axis; rays",
+      "samples": 2000
      }
     },
     {
@@ -1206,6 +1749,12 @@
      "text": {
       "zh": "已连上，可按设计活动",
       "en": "tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -1216,6 +1765,7 @@
    "label": "Finger_",
    "fasteners": [],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     0.0,
@@ -1235,6 +1785,12 @@
        "+z",
        "−z"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -1248,6 +1804,11 @@
       "touches": [
        "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:1"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -1256,6 +1817,12 @@
      "text": {
       "zh": "工件转向：放入方向由 +x 变为 −z",
       "en": "work turned: insertion side changes from +x to −z"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "",
+      "samples": 2000
      }
     },
     {
@@ -1264,6 +1831,12 @@
      "text": {
       "zh": "已连上，可按设计活动",
       "en": "tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -1274,6 +1847,7 @@
    "label": "Finger_",
    "fasteners": [],
    "level": "ok",
+   "status": "feasible",
    "direction": [
     0.0,
     0.0,
@@ -1293,6 +1867,12 @@
        "+z",
        "−z"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "straight translations along the candidate directions (axes, faces, the preferred direction), two-stage paths 3/8/15 mm, mechanism moves; rays from sampled surfaces",
+      "samples": 2000
      }
     },
     {
@@ -1306,6 +1886,11 @@
       "touches": [
        "gripper_with_connector:1/Gripper_New:1/Finger_Middle_Layer:2"
       ]
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L0",
+      "method": "contacts and fasteners in the relation graph"
      }
     },
     {
@@ -1314,6 +1899,12 @@
      "text": {
       "zh": "已连上，可按设计活动",
       "en": "tied through a joint that is meant to move"
+     },
+     "status": "feasible",
+     "evidence": {
+      "level": "L1",
+      "method": "gravity, friction 0.3, linear programme on sampled contacts",
+      "samples": 2000
      }
     }
    ]
@@ -1323,6 +1914,11 @@
   "steps": 15,
   "error_steps": 0,
   "warn_steps": 3,
+  "feasibility": {
+   "feasible": 15,
+   "unknown": 0,
+   "infeasible": 0
+  },
   "errors": {},
   "warnings": {
    "fastener": 2,
@@ -1353,7 +1949,7 @@
   },
   "backtracks": 0,
   "evaluated": 98,
-  "seconds": 42.7,
+  "seconds": 62.2,
   "complete": true
  }
 }
