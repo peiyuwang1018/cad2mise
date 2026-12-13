@@ -1509,14 +1509,14 @@ def check_step(w: World, state: "SeqState", st: dict, planned: set[int], lookahe
                          model=[w.ids[f] for f, t in grades if t.get("model")] or None,
                          blockers={w.ids[f]: [w.ids[j] for j in t.get("blockers", [])] for f, t in grades
                                    if t["grade"] != "easy"}))
+        if worst == 1 and all(g == "easy" for g in grades_cost):
+            msgs[-1]["intrinsic"] = True
     uncertain = [f for f in fs if w.items[f].fastener.size_uncertain]
     if uncertain:
         names = "; ".join(sorted({w.items[f].label for f in uncertain}))
         msgs.append(_msg("info", "size", f"规格不确定（形状、名称、配对螺钉不一致）：{names}",
                          f"size uncertain (shape, name and mating fastener disagree): {names}",
                          evidence={w.ids[f]: w.items[f].fastener.size_evidence for f in uncertain}))
-        if worst == 1 and all(g == "easy" for g in grades_cost):
-            msgs[-1]["intrinsic"] = True
     if len(fs) > 12:
         msgs.append(_msg("warn", "fastener", f"这一步有 {len(fs)} 个紧固件", f"{len(fs)} fasteners in one step"))
     status = tie_status(w, S3)
